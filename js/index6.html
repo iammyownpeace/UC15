@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>vetor</h1>
+    <p id="teste1">conteudo do vetor 1: </p>
+    <p id="teste2">conteudo do vetor 2: </p>
+    <p id="teste3">segunda posição do vetor 1 é: </p>
+     <p id="teste4">segunda posição do vetor 2 é: </p>
+     <script type="text/javascript">
+        var cores1 = ['laranja', 'vermelho', 'preto', 'cinza'];
+        var cores2 = new Array('verde', 'amarelo', 'azul', 'branco');
+        document.getElementById('teste1').innerHTML  += cores1;
+        document.getElementById('teste2').innerHTML  += cores2;  
+        document.getElementById('teste3').innerHTML  += cores1[1];
+         document.getElementById('teste4').innerHTML += cores2[2];
+     </script>
+</body>
+</html>

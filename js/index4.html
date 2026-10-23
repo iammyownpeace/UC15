@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Operadores Incrementais</h1>
+    <p id="teste1">o valor é A: </p>
+    <p id="teste2">o valor é A: </p>
+    <p id="teste3">o valor é A: </p>
+    <p id="teste4">o valor é A: </p>
+     <p id="teste5">o valor é A: </p>
+      <p id="teste6">o valor é A: </p>
+    <script type="text/javascript">
+        var a = 1;
+        var b = 1;
+        var c =  '1';
+        var d = 2;
+      
+        for(var cont = 1; cont <= 3; cont++) {
+            c = c+ cont;
+        }
+ document.getElementById('teste1').innerHTML  += a == b;
+    document.getElementById('teste2').innerHTML  += a === c;  
+     document.getElementById('teste3').innerHTML  += a >= b;
+     document.getElementById('teste4').innerHTML += a >= d;
+     document.getElementById('teste5').innerHTML += a >= b;
+     document.getElementById('teste6').innerHTML += a <= c;
+    </script>
+</body>
+</html>
