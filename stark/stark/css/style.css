@@ -1,0 +1,400 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    color-scheme: dark;
+    font-family: 'Inter', sans-serif;
+    background: #08090c;
+    color: #e7e9ec;
+    --metal: #aeb6bf;
+    --vermelho: #ee303b;
+    --texto-suave: #969ba5;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 22% 48%, rgb(211 28 39 / 16%), transparent 31rem),
+        linear-gradient(135deg, #171a20 0%, #08090c 52%, #111318 100%);
+}
+
+body::before {
+    position: fixed;
+    inset: 0;
+    background-image: linear-gradient(rgb(255 255 255 / 2%) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(255 255 255 / 2%) 1px, transparent 1px);
+    background-size: 48px 48px;
+    content: '';
+    mask-image: linear-gradient(90deg, #000, transparent 78%);
+    pointer-events: none;
+}
+
+.pagina {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(420px, 520px);
+    align-items: center;
+    gap: clamp(40px, 8vw, 140px);
+    width: min(1180px, calc(100% - 64px));
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 64px 0;
+}
+
+.apresentacao {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-left: 5%;
+}
+
+.marca,
+.sobrelinha,
+.sinal,
+.status,
+.rodape-form {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    letter-spacing: .16em;
+}
+
+.marca {
+    color: #e7e9ec;
+    font-size: 23px;
+}
+
+.marca span {
+    margin-left: 7px;
+    color: var(--metal);
+    font-size: 11px;
+    letter-spacing: .15em;
+}
+
+.orbe {
+    position: relative;
+    display: grid;
+    width: clamp(190px, 23vw, 290px);
+    aspect-ratio: 1;
+    place-items: center;
+    margin: 55px 0 42px 20px;
+    border-radius: 50%;
+    background:
+        radial-gradient(ellipse at 33% 23%, rgb(255 255 255 / 78%) 0%, rgb(208 215 221 / 42%) 4%, transparent 19%),
+        radial-gradient(ellipse at 30% 25%, #aab2ba 0%, #5c646d 18%, #252a31 42%, #111419 66%, #050609 79%, #59616a 88%, #171a1f 100%);
+    box-shadow: inset -14px -18px 30px rgb(0 0 0 / 85%), inset 9px 8px 22px rgb(255 255 255 / 24%), 0 0 0 1px rgb(201 208 216 / 70%), 0 22px 55px rgb(0 0 0 / 55%), 0 0 60px rgb(238 48 59 / 18%);
+    animation: orbitar 7s ease-in-out infinite;
+}
+
+.orbe::before,
+.orbe::after,
+.orbe span {
+    position: absolute;
+    border-radius: 50%;
+    content: '';
+}
+
+.orbe::before {
+    inset: 9%;
+    border: 1px solid rgb(223 229 236 / 32%);
+    background: repeating-conic-gradient(from 8deg, transparent 0deg 27deg, rgb(220 226 232 / 15%) 28deg 29deg, transparent 30deg 45deg);
+    box-shadow: inset 0 0 22px rgb(0 0 0 / 80%), 0 0 10px rgb(0 0 0 / 70%);
+}
+
+.orbe::after {
+    inset: 36%;
+    border: 5px solid #25282d;
+    background: radial-gradient(circle at 36% 32%, #ffb0b0 0%, #ff3744 15%, #c70e20 42%, #48070d 73%, #12080a 100%);
+    box-shadow: 0 0 18px 4px rgb(255 29 45 / 68%), inset -4px -5px 8px #1b090b, inset 2px 2px 5px rgb(255 255 255 / 55%);
+}
+
+.orbe span {
+    z-index: 1;
+    width: 3%;
+    aspect-ratio: 1;
+    background: #fff0f0;
+    box-shadow: 0 0 12px 6px rgb(255 52 66 / 80%);
+}
+
+@keyframes orbitar {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-9px) rotate(2deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .orbe { animation: none; }
+}
+
+.chamada {
+    color: #e9e7e1;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(20px, 2.2vw, 27px);
+    font-weight: 700;
+    letter-spacing: .14em;
+}
+
+.chamada span {
+    color: var(--vermelho);
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 16px;
+    color: var(--texto-suave);
+    font-size: 12px;
+}
+
+.status-ponto {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--vermelho);
+    box-shadow: 0 0 10px rgb(238 48 59 / 80%);
+}
+
+.painel {
+    overflow: hidden;
+    border: 1px solid rgb(174 182 191 / 22%);
+    border-radius: 12px;
+    background: linear-gradient(145deg, rgb(34 37 43 / 97%), rgb(13 15 19 / 98%));
+    box-shadow: 0 28px 90px rgb(0 0 0 / 55%), 0 0 42px rgb(238 48 59 / 8%);
+}
+
+.painel-topo {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 30px;
+    border-bottom: 1px solid rgb(255 255 255 / 8%);
+    background: rgb(255 255 255 / 2%);
+}
+
+.sobrelinha {
+    color: var(--metal);
+    font-size: 12px;
+}
+
+.sinal {
+    color: #ff545d;
+    font-size: 10px;
+    letter-spacing: .1em;
+}
+
+form {
+    padding: 35px 38px 27px;
+}
+
+h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(31px, 3vw, 39px);
+    font-weight: 700;
+    letter-spacing: .01em;
+}
+
+.descricao {
+    margin-top: 7px;
+    margin-bottom: 28px;
+    color: var(--texto-suave);
+    font-size: 14px;
+}
+
+.campo {
+    min-width: 0;
+    margin-bottom: 19px;
+}
+
+.campo label {
+    display: block;
+    margin-bottom: 8px;
+    color: #dedbd3;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.campo label span {
+    color: var(--texto-suave);
+    font-weight: 400;
+}
+
+.campo input {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid #383a40;
+    border-radius: 5px;
+    outline: none;
+    background: #111319;
+    color: #e7e9ec;
+    font: inherit;
+    font-size: 14px;
+    transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.campo input::placeholder {
+    color: #696d76;
+}
+
+.campo input:focus {
+    border-color: var(--vermelho);
+    box-shadow: 0 0 0 3px rgb(238 48 59 / 13%);
+}
+
+.grade-campos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 52px;
+    margin-top: 7px;
+    padding: 0 17px 0 20px;
+    border: 1px solid #aeb6bf;
+    border-radius: 5px;
+    background: linear-gradient(100deg, #7f111b, #d32331 62%, #991924);
+    color: #f5f6f7;
+    cursor: pointer;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    transition: filter .18s ease, transform .18s ease;
+}
+
+button:hover {
+    filter: brightness(1.16);
+    transform: translateY(-1px);
+}
+
+button:focus-visible {
+    outline: 2px solid var(--metal);
+    outline-offset: 3px;
+}
+
+.seta {
+    color: #f0a7aa;
+    font-family: 'Inter', sans-serif;
+    font-size: 20px;
+}
+
+.rodape-form {
+    margin-top: 22px;
+    color: #737781;
+    font-size: 10px;
+    text-align: center;
+}
+
+.rodape-form span {
+    padding: 0 5px;
+    color: var(--vermelho);
+}
+
+@media (max-width: 850px) {
+    .pagina {
+        grid-template-columns: minmax(0, 1fr) minmax(360px, 470px);
+        gap: 32px;
+        width: min(100% - 40px, 720px);
+    }
+
+    .apresentacao {
+        padding-left: 0;
+    }
+
+    .orbe {
+        margin-left: 0;
+    }
+
+    .marca span {
+        display: block;
+        margin: 3px 0 0;
+    }
+
+    .painel-topo {
+        flex-direction: column;
+        gap: 6px;
+    }
+}
+
+@media (max-width: 650px) {
+    .pagina {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: center;
+        gap: 28px;
+        width: min(100% - 32px, 470px);
+        padding: 30px 0;
+    }
+
+    .apresentacao {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        column-gap: 18px;
+    }
+
+    .marca span {
+        display: inline;
+        margin-left: 6px;
+        font-size: 11px;
+    }
+
+    .orbe {
+        grid-column: 2;
+        grid-row: 1 / span 3;
+        width: 92px;
+        margin: 0;
+    }
+
+    .orbe::after {
+        border-width: 5px;
+    }
+
+    .chamada {
+        margin-top: 8px;
+        font-size: 16px;
+    }
+
+    .status {
+        margin-top: 8px;
+        font-size: 10px;
+    }
+
+    .painel-topo {
+        flex-direction: row;
+        padding: 16px 20px;
+    }
+
+    form {
+        padding: 26px 22px 22px;
+    }
+}
+
+@media (max-width: 380px) {
+    .marca {
+        font-size: 19px;
+    }
+
+    .marca span {
+        font-size: 9px;
+    }
+
+    .orbe {
+        width: 72px;
+    }
+
+    .grade-campos {
+        gap: 10px;
+    }
+}
