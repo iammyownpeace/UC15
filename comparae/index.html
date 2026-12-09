@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f7fc" />
+    <meta name="description" content="Uma demonstração de como comparar o total de um pedido: produto, entrega, taxas e descontos na mesma conta." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Comparaê — O mesmo desejo. Um total menor." />
+    <meta property="og:description" content="Compare exemplos de produto, entrega, taxas e descontos na mesma conta." />
+    <meta property="og:image" content="assets/hero-products.png" />
+    <link rel="canonical" href="./" />
+    <!-- Defina og:url e use URLs absolutas de compartilhamento quando o domínio oficial estiver escolhido. -->
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="preload" as="image" href="assets/hero-products.png" fetchpriority="high" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Comparaê",
+        "description": "Demonstração estática de comparação de totais ilustrativos."
+      }
+    </script>
+    <script src="js/main.js" defer></script>
+    <title>Comparaê — O mesmo desejo. Um total menor.</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <div class="demo-banner" role="note" aria-label="Aviso de demonstração">
+      <span>Uma experiência demonstrativa.</span>
+      <strong>Valores ilustrativos · sem consulta em tempo real</strong>
+    </div>
+
+    <header class="site-header">
+      <div class="nav-shell">
+        <a class="wordmark" href="#inicio" aria-label="Comparaê, início">
+          comparaê <img src="assets/brand-arrow.svg" width="20" height="20" alt="" />
+        </a>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menu">
+          <span></span><span></span><span></span>
+        </button>
+
+        <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+          <a href="#categorias">Categorias</a>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#entenda-total">Entenda o total</a>
+        </nav>
+
+        <button class="location-button" type="button" data-open-location aria-haspopup="dialog" aria-controls="location-dialog">
+          <img src="assets/map-pin.svg" width="18" height="18" alt="" />
+          <span><small>Comparar para · CEP 05422-001</small><strong>Pinheiros, São Paulo</strong></span>
+          <img src="assets/chevron-down.svg" width="14" height="14" alt="" />
+        </button>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <section class="hero" id="inicio" aria-labelledby="hero-title">
+        <div class="page-width hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><img src="assets/indicator.svg" width="6" height="6" alt="" /> Menos abas. Mais clareza.</p>
+            <h1 id="hero-title">O mesmo desejo.<br /><span>Um total menor.</span></h1>
+            <p class="hero-description">Do almoço ao próximo upgrade. Compare produto, entrega, taxas e descontos. Tudo na mesma conta.</p>
+
+            <div class="search-box" id="product-search" role="search">
+              <label class="visually-hidden" for="search-query">O que você quer encontrar?</label>
+              <img src="assets/search.svg" width="22" height="22" alt="" />
+              <input id="search-query" name="q" type="search" placeholder="O que você quer encontrar?" autocomplete="off" />
+              <button class="button button-primary" id="search-submit" type="button">Comparar <img src="assets/arrow-right.svg" width="18" height="18" alt="" /></button>
+            </div>
+            <p class="search-status" id="search-status" role="status" aria-live="polite">A busca mostra apenas os exemplos desta página.</p>
+
+            <div class="suggestions" aria-label="Sugestões de busca">
+              <span>Experimente</span>
+              <button type="button" data-search="Combo Big Mac">Combo Big Mac <span aria-hidden="true">↗</span></button>
+              <button type="button" data-search="McChicken">McChicken <span aria-hidden="true">↗</span></button>
+              <button type="button" data-search="iPhone 16">iPhone 16 <span aria-hidden="true">↗</span></button>
+              <button type="button" data-search="Ração para gatos">Ração para gatos <span aria-hidden="true">↗</span></button>
+            </div>
+          </div>
+
+          <div class="hero-art" data-liquid-reveal aria-label="Composição ilustrativa de produtos">
+            <img class="hero-photo" src="assets/hero-products.png" width="1200" height="896" alt="Composição ilustrativa com celular, controle de videogame, luminária e tigela para pet" fetchpriority="high" decoding="async" />
+            <div class="liquid-reveal-layer" aria-hidden="true">
+              <img class="liquid-reveal-photo" src="assets/hero-products.png" width="1200" height="896" alt="" />
+              <span class="liquid-lens"></span>
+            </div>
+            <svg class="liquid-filter" aria-hidden="true" focusable="false">
+              <filter id="liquid-warp" x="-10%" y="-10%" width="120%" height="120%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="7" result="liquidNoise" />
+                <feDisplacementMap in="SourceGraphic" in2="liquidNoise" scale="13" xChannelSelector="R" yChannelSelector="G" />
+              </filter>
+            </svg>
+            <div class="hero-proof-card">
+              <span class="round-check"><img src="assets/check-circle.svg" width="16" height="16" alt="" /></span>
+              <span>O total é que conta.</span>
+            </div>
+            <div class="hero-total-card">
+              <div class="hero-total-top"><strong>Mesmo combo. Três apps.</strong><img src="assets/icon-food.svg" width="16" height="16" alt="" /></div>
+              <span>Menor total neste exemplo · 99Food</span>
+              <strong class="hero-price">R$ 30,90</strong>
+              <small>Entrega e taxas incluídas · ilustrativo</small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="categories page-width" id="categorias" aria-labelledby="categories-title">
+        <div class="section-heading compact-heading">
+          <h2 id="categories-title">O que vamos comparar hoje?</h2>
+          <p>10 categorias. Um jeito mais claro de escolher.</p>
+        </div>
+        <div class="category-grid">
+          <a class="category-card is-active" href="#comida"><img src="assets/icon-category-food.svg" width="27" height="27" alt="" /><span>Comida</span></a>
+          <a class="category-card" href="#estilo"><img src="assets/icon-shirt.svg" width="27" height="27" alt="" /><span>Roupas</span></a>
+          <a class="category-card" href="#estilo"><img src="assets/icon-perfume.svg" width="27" height="27" alt="" /><span>Perfumes</span></a>
+          <a class="category-card" href="#casa"><img src="assets/icon-home.svg" width="27" height="27" alt="" /><span>Casa</span></a>
+          <a class="category-card" href="#tecnologia"><img src="assets/icon-game.svg" width="27" height="27" alt="" /><span>Games</span></a>
+          <a class="category-card" href="#tecnologia"><img src="assets/icon-phone.svg" width="27" height="27" alt="" /><span>Celulares</span></a>
+          <a class="category-card" href="#tecnologia"><img src="assets/icon-tablet.svg" width="27" height="27" alt="" /><span>Tablets</span></a>
+          <a class="category-card" href="#tecnologia"><img src="assets/icon-laptop.svg" width="27" height="27" alt="" /><span>Notebooks</span></a>
+          <a class="category-card" href="#casa"><img src="assets/icon-pets.svg" width="27" height="27" alt="" /><span>Pets</span></a>
+          <a class="category-card" href="#outros"><img src="assets/icon-other.svg" width="27" height="27" alt="" /><span>Outros</span></a>
+        </div>
+        <p class="section-note">Explore os exemplos abaixo. Busca, localização e filtros são demonstrações visuais.</p>
+      </section>
+
+      <section class="food-section section-band" id="comida" aria-labelledby="food-title">
+        <div class="page-width section-stack">
+          <div class="section-heading food-heading">
+            <div>
+              <p class="section-kicker">Bateu a fome</p>
+              <h2 id="food-title">Seu combo favorito. Três jeitos de pedir.</h2>
+              <p>O menor preço do produto nem sempre é o menor total. Veja o pedido da Ana, lado a lado.</p>
+            </div>
+            <a class="text-link" href="#entenda-total">Entenda a conta <span aria-hidden="true">↗</span></a>
+          </div>
+
+          <div class="filter-line" aria-label="Filtros demonstrativos">
+            <div class="filter-chips">
+              <span class="filter-chip"><img src="assets/map-pin.svg" width="18" height="18" alt="" /> Pinheiros, SP</span>
+              <span class="filter-chip"><img src="assets/clock.svg" width="15" height="15" alt="" /> Até 45 min</span>
+              <span class="filter-chip">Até R$ 50</span>
+              <span class="filter-chip filter-chip-selected"><img src="assets/check.svg" width="15" height="15" alt="" /> Com desconto</span>
+            </div>
+            <p class="sort-label">Ordenar por <strong>Menor total</strong><img src="assets/chevron-down.svg" width="14" height="14" alt="" /></p>
+          </div>
+
+          <div class="comparison-panel">
+            <div class="meal-header">
+              <div class="meal-photo-frame" data-liquid-reveal>
+                <img class="meal-photo" data-meal-image src="assets/comparison/big-mac-frame.jpg" width="480" height="320" loading="lazy" decoding="async" alt="Foto oficial do sanduíche Big Mac" />
+              </div>
+              <div class="meal-title" aria-live="polite" aria-atomic="true">
+                <h3 data-meal-title>Combo Big Mac</h3>
+                <p data-meal-description>Big Mac 160 g + batata 100 g + refrigerante 500 ml</p>
+                <small data-meal-note>McDonald’s · mesmo restaurante, porção e complementos nos três apps.</small>
+              </div>
+              <span class="equivalence"><img src="assets/check-circle.svg" width="16" height="16" alt="" /> Mesmo item</span>
+            </div>
+
+            <div class="offer-table" role="table" aria-label="Comparação ilustrativa do Combo Big Mac" data-meal-table>
+              <div class="offer-head" role="row">
+                <span role="columnheader">App / restaurante</span><span role="columnheader">Produto</span><span role="columnheader">Entrega</span><span role="columnheader">Taxas</span><span role="columnheader">Desconto</span><span role="columnheader">Prazo</span><span role="columnheader">Total a pagar</span>
+              </div>
+              <div class="offer-row winner" role="row" data-offer-row="99">
+                <div class="offer-merchant" role="cell"><span class="merchant-mark mark-99">99</span><span><strong>99Food</strong><small>McDonald’s · exemplo</small></span></div>
+                <span class="offer-cell" data-label="Produto" role="cell" data-offer-part="product">R$ 32,90</span>
+                <span class="offer-cell" data-label="Entrega" role="cell" data-offer-part="delivery">R$ 4,99</span>
+                <span class="offer-cell" data-label="Taxas" role="cell" data-offer-part="fees">R$ 1,01</span>
+                <span class="offer-cell discount" data-label="Desconto" role="cell" data-offer-part="discount"><span data-offer-discount>− R$ 8,00</span><small data-offer-coupon>ALMOCO8 · fictício</small></span>
+                <span class="offer-cell delivery-time" data-label="Prazo" role="cell" data-offer-part="time"><span data-offer-time>35–45 min</span><small>Simulado</small></span>
+                <span class="offer-total" role="cell"><small data-offer-label>Menor total</small><strong data-offer-total>R$ 30,90</strong></span>
+              </div>
+              <div class="offer-row" role="row" data-offer-row="keeta">
+                <div class="offer-merchant" role="cell"><span class="merchant-mark mark-keeta">K</span><span><strong>Keeta</strong><small>McDonald’s · exemplo</small></span></div>
+                <span class="offer-cell" data-label="Produto" role="cell" data-offer-part="product">R$ 31,90</span>
+                <span class="offer-cell" data-label="Entrega" role="cell" data-offer-part="delivery">R$ 3,99</span>
+                <span class="offer-cell" data-label="Taxas" role="cell" data-offer-part="fees">R$ 0,99</span>
+                <span class="offer-cell discount" data-label="Desconto" role="cell" data-offer-part="discount"><span data-offer-discount>− R$ 3,00</span><small data-offer-coupon>KEETA3 · fictício</small></span>
+                <span class="offer-cell delivery-time" data-label="Prazo" role="cell" data-offer-part="time"><span data-offer-time>30–40 min</span><small>Simulado</small></span>
+                <span class="offer-total" role="cell"><small data-offer-label>Neste exemplo</small><strong data-offer-total>R$ 33,88</strong></span>
+              </div>
+              <div class="offer-row" role="row" data-offer-row="ifood">
+                <div class="offer-merchant" role="cell"><span class="merchant-mark mark-ifood">iF</span><span><strong>iFood</strong><small>McDonald’s · exemplo</small></span></div>
+                <span class="offer-cell" data-label="Produto" role="cell" data-offer-part="product">R$ 29,90</span>
+                <span class="offer-cell" data-label="Entrega" role="cell" data-offer-part="delivery">R$ 7,99</span>
+                <span class="offer-cell" data-label="Taxas" role="cell" data-offer-part="fees">R$ 1,99</span>
+                <span class="offer-cell discount" data-label="Desconto" role="cell" data-offer-part="discount"><span data-offer-discount>− R$ 4,00</span><small data-offer-coupon>COMBO4 · fictício</small></span>
+                <span class="offer-cell delivery-time" data-label="Prazo" role="cell" data-offer-part="time"><span data-offer-time>30–45 min</span><small>Simulado</small></span>
+                <span class="offer-total" role="cell"><small data-offer-label>Neste exemplo</small><strong data-offer-total>R$ 35,88</strong></span>
+              </div>
+            </div>
+
+            <p class="meal-insight"><img src="assets/lightbulb.svg" width="18" height="18" alt="" /> <span data-meal-insight>O produto custa menos no iFood. Com entrega, taxas e cupom, o menor total deste exemplo fica no 99Food: R$ 30,90.</span></p>
+            <p class="fine-print">Simulado em R$. Cupons fictícios válidos para este pedido, sem assinatura, primeira compra ou mínimo adicional. Preços, prazos e disponibilidade não foram consultados. Os nomes das marcas identificam o exemplo e não indicam parceria ou endosso. Foto do <a data-meal-source-link href="https://www.mcdonalds.com.br/cardapio/sanduiches-de-carne-bovina/big-mac">cardápio oficial do McDonald’s</a>.</p>
+          </div>
+
+          <div class="snack-examples" aria-labelledby="snack-title">
+            <div class="snack-heading">
+              <div><p class="section-kicker">Mais opções de lanches</p><h3 id="snack-title">Tem mais Méqui para comparar.</h3></div>
+              <span class="snack-heading-note">99Food · Keeta · iFood</span>
+            </div>
+            <p class="snack-disclaimer">Fotos dos produtos no cardápio oficial. Os totais abaixo são exemplos fictícios: não foram consultados nos apps e não representam ofertas ou economia real. Use “Comparar este lanche” para abrir o mesmo item no quadro completo acima.</p>
+            <div class="snack-grid">
+              <article class="snack-card" data-searchable="mcchicken frango sanduiche lanche" data-comparison-option="mcchicken">
+                <a class="snack-photo-link" data-liquid-reveal href="https://www.mcdonalds.com.br/cardapio/sanduiches-de-frango/mcchicken" aria-label="Ver McChicken no cardápio oficial do McDonald’s">
+                  <img class="snack-photo" src="assets/comparison/mcchicken-frame.jpg" width="480" height="320" loading="lazy" decoding="async" alt="McChicken, sanduíche de frango do McDonald’s" />
+                  <span class="photo-credit">Foto: cardápio oficial ↗</span>
+                </a>
+                <div class="snack-card-body"><div class="snack-card-heading"><h4>McChicken</h4><span class="sample-label">Exemplo fictício</span></div>
+                  <div class="snack-total is-lowest" data-snack-total="99"><span><i class="merchant-mark mark-99">99</i>99Food</span><strong>R$ 26,90</strong></div>
+                  <div class="snack-total" data-snack-total="keeta"><span><i class="merchant-mark mark-keeta">K</i>Keeta</span><strong>R$ 28,88</strong></div>
+                  <div class="snack-total" data-snack-total="ifood"><span><i class="merchant-mark mark-ifood">iF</i>iFood</span><strong>R$ 32,88</strong></div>
+                  <p class="snack-lowest-note">Menor total neste exemplo · 99Food</p>
+                  <button class="snack-select" type="button" data-select-comparison="mcchicken" aria-pressed="false">Comparar este item <span aria-hidden="true">↗</span></button>
+                </div>
+              </article>
+
+              <article class="snack-card" data-searchable="quarterao quarterão carne sanduiche lanche" data-comparison-option="quarterao">
+                <a class="snack-photo-link" data-liquid-reveal href="https://www.mcdonalds.com.br/cardapio/sanduiches-de-carne-bovina/quarterao-com-queijo" aria-label="Ver Quarterão com Queijo no cardápio oficial do McDonald’s">
+                  <img class="snack-photo" src="assets/comparison/quarterao-frame.jpg" width="480" height="320" loading="lazy" decoding="async" alt="Quarterão com Queijo do McDonald’s" />
+                  <span class="photo-credit">Foto: cardápio oficial ↗</span>
+                </a>
+                <div class="snack-card-body"><div class="snack-card-heading"><h4>Quarterão com Queijo</h4><span class="sample-label">Exemplo fictício</span></div>
+                  <div class="snack-total" data-snack-total="99"><span><i class="merchant-mark mark-99">99</i>99Food</span><strong>R$ 37,90</strong></div>
+                  <div class="snack-total is-lowest" data-snack-total="keeta"><span><i class="merchant-mark mark-keeta">K</i>Keeta</span><strong>R$ 35,88</strong></div>
+                  <div class="snack-total" data-snack-total="ifood"><span><i class="merchant-mark mark-ifood">iF</i>iFood</span><strong>R$ 40,88</strong></div>
+                  <p class="snack-lowest-note">Menor total neste exemplo · Keeta</p>
+                  <button class="snack-select" type="button" data-select-comparison="quarterao" aria-pressed="false">Comparar este item <span aria-hidden="true">↗</span></button>
+                </div>
+              </article>
+
+              <article class="snack-card" data-searchable="duplo cheddar mcmelt carne lanche" data-comparison-option="duplo-cheddar">
+                <a class="snack-photo-link" data-liquid-reveal href="https://www.mcdonalds.com.br/cardapio/sanduiches-de-carne-bovina/duplo-cheddar-mcmelt" aria-label="Ver Duplo Cheddar McMelt no cardápio oficial do McDonald’s">
+                  <img class="snack-photo" src="assets/comparison/duplo-cheddar-mcmelt-frame.jpg" width="480" height="320" loading="lazy" decoding="async" alt="Duplo Cheddar McMelt do McDonald’s" />
+                  <span class="photo-credit">Foto: cardápio oficial ↗</span>
+                </a>
+                <div class="snack-card-body"><div class="snack-card-heading"><h4>Duplo Cheddar McMelt</h4><span class="sample-label">Exemplo fictício</span></div>
+                  <div class="snack-total" data-snack-total="99"><span><i class="merchant-mark mark-99">99</i>99Food</span><strong>R$ 39,90</strong></div>
+                  <div class="snack-total" data-snack-total="keeta"><span><i class="merchant-mark mark-keeta">K</i>Keeta</span><strong>R$ 41,88</strong></div>
+                  <div class="snack-total is-lowest" data-snack-total="ifood"><span><i class="merchant-mark mark-ifood">iF</i>iFood</span><strong>R$ 38,88</strong></div>
+                  <p class="snack-lowest-note">Menor total neste exemplo · iFood</p>
+                  <button class="snack-select" type="button" data-select-comparison="duplo-cheddar" aria-pressed="false">Comparar este item <span aria-hidden="true">↗</span></button>
+                </div>
+              </article>
+
+              <article class="snack-card" data-searchable="mccrispy frango sanduiche lanche" data-comparison-option="mccrispy">
+                <a class="snack-photo-link" data-liquid-reveal href="https://www.mcdonalds.com.br/cardapio/sanduiches-de-frango/mccrispy-chicken-deluxe" aria-label="Ver McCrispy Chicken Deluxe no cardápio oficial do McDonald’s">
+                  <img class="snack-photo" src="assets/comparison/mccrispy-frame.jpg" width="480" height="320" loading="lazy" decoding="async" alt="McCrispy Chicken Deluxe do McDonald’s" />
+                  <span class="photo-credit">Foto: cardápio oficial ↗</span>
+                </a>
+                <div class="snack-card-body"><div class="snack-card-heading"><h4>McCrispy Chicken Deluxe</h4><span class="sample-label">Exemplo fictício</span></div>
+                  <div class="snack-total" data-snack-total="99"><span><i class="merchant-mark mark-99">99</i>99Food</span><strong>R$ 34,90</strong></div>
+                  <div class="snack-total is-lowest" data-snack-total="keeta"><span><i class="merchant-mark mark-keeta">K</i>Keeta</span><strong>R$ 32,88</strong></div>
+                  <div class="snack-total" data-snack-total="ifood"><span><i class="merchant-mark mark-ifood">iF</i>iFood</span><strong>R$ 36,88</strong></div>
+                  <p class="snack-lowest-note">Menor total neste exemplo · Keeta</p>
+                  <button class="snack-select" type="button" data-select-comparison="mccrispy" aria-pressed="false">Comparar este item <span aria-hidden="true">↗</span></button>
+                </div>
+              </article>
+
+              <article class="snack-card" data-searchable="mcnuggets nuggets frango acompanhamento" data-comparison-option="mcnuggets">
+                <a class="snack-photo-link" data-liquid-reveal href="https://www.mcdonalds.com.br/cardapio/acompanhamentos/chicken-mcnuggets-10-unidades" aria-label="Ver Chicken McNuggets no cardápio oficial do McDonald’s">
+                  <img class="snack-photo" src="assets/comparison/mcnuggets-frame.jpg" width="480" height="320" loading="lazy" decoding="async" alt="Porção de Chicken McNuggets do McDonald’s" />
+                  <span class="photo-credit">Foto: cardápio oficial ↗</span>
+                </a>
+                <div class="snack-card-body"><div class="snack-card-heading"><h4>Chicken McNuggets · 10 un.</h4><span class="sample-label">Exemplo fictício</span></div>
+                  <div class="snack-total" data-snack-total="99"><span><i class="merchant-mark mark-99">99</i>99Food</span><strong>R$ 26,90</strong></div>
+                  <div class="snack-total is-lowest" data-snack-total="keeta"><span><i class="merchant-mark mark-keeta">K</i>Keeta</span><strong>R$ 24,88</strong></div>
+                  <div class="snack-total" data-snack-total="ifood"><span><i class="merchant-mark mark-ifood">iF</i>iFood</span><strong>R$ 31,88</strong></div>
+                  <p class="snack-lowest-note">Menor total neste exemplo · Keeta</p>
+                  <button class="snack-select" type="button" data-select-comparison="mcnuggets" aria-pressed="false">Comparar este item <span aria-hidden="true">↗</span></button>
+                </div>
+              </article>
+
+              <article class="snack-card" data-searchable="mcfritas fritas batata acompanhamento" data-comparison-option="mcfritas">
+                <a class="snack-photo-link" data-liquid-reveal href="https://www.mcdonalds.com.br/cardapio/acompanhamentos/mcfritas-grande" aria-label="Ver McFritas Grande no cardápio oficial do McDonald’s">
+                  <img class="snack-photo" src="assets/comparison/mcfritas-frame.jpg" width="480" height="320" loading="lazy" decoding="async" alt="Porção de McFritas Grande do McDonald’s" />
+                  <span class="photo-credit">Foto: cardápio oficial ↗</span>
+                </a>
+                <div class="snack-card-body"><div class="snack-card-heading"><h4>McFritas Grande</h4><span class="sample-label">Exemplo fictício</span></div>
+                  <div class="snack-total" data-snack-total="99"><span><i class="merchant-mark mark-99">99</i>99Food</span><strong>R$ 17,90</strong></div>
+                  <div class="snack-total is-lowest" data-snack-total="keeta"><span><i class="merchant-mark mark-keeta">K</i>Keeta</span><strong>R$ 17,88</strong></div>
+                  <div class="snack-total" data-snack-total="ifood"><span><i class="merchant-mark mark-ifood">iF</i>iFood</span><strong>R$ 18,88</strong></div>
+                  <p class="snack-lowest-note">Menor total neste exemplo · Keeta</p>
+                  <button class="snack-select" type="button" data-select-comparison="mcfritas" aria-pressed="false">Comparar este item <span aria-hidden="true">↗</span></button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="product-section page-width" id="tecnologia" aria-labelledby="tech-title">
+        <div class="section-heading section-heading-inline">
+          <div><p class="section-kicker">Tecnologia e games</p><h2 id="tech-title">Mais tecnologia. Menos dúvida.</h2></div>
+          <p>Exemplos de itens iguais, comparados pelo total.</p>
+        </div>
+        <div class="product-grid product-grid-four">
+          <article class="product-card" data-searchable="iphone 16 celular smartphone">
+            <div class="product-art product-photo-art" data-liquid-reveal><img class="product-photo" src="assets/iphone-16.png" width="900" height="900" loading="lazy" decoding="async" alt="iPhone 16 azul, mostrando a frente e a traseira" /><a class="product-photo-credit" href="https://www.apple.com/br/iphone-16/">Foto oficial · Apple ↗</a></div>
+            <div class="product-card-body"><div class="product-card-title"><span class="match-badge">Mesmo produto</span><span class="sample-label">Exemplo fictício</span></div><h3>iPhone 16 · 128 GB</h3><p class="product-spec">Cor ultramarino · armazenamento igual</p><div class="store-price"><span>Loja A <small>total ilustrativo</small></span><strong>R$ 4.399,00</strong></div><div class="store-price"><span>Loja B <small>total ilustrativo</small></span><strong>R$ 4.473,90</strong></div></div>
+          </article>
+          <article class="product-card" data-searchable="games console ps5 playstation videogame controle">
+            <div class="product-art product-photo-art" data-liquid-reveal><img class="product-photo" src="assets/ps5-digital.png" width="400" height="225" loading="lazy" decoding="async" alt="Caixa oficial do console PlayStation 5 Edição Digital" /><a class="product-photo-credit" href="https://www.playstation.com/pt-br/ps5/buy-now/">Foto oficial · PlayStation ↗</a></div>
+            <div class="product-card-body"><div class="product-card-title"><span class="match-badge">Mesmo produto</span><span class="sample-label">Exemplo fictício</span></div><h3>PS5 Edição Digital · 825 GB</h3><p class="product-spec">Console sem leitor de disco</p><div class="store-price"><span>Loja A <small>total ilustrativo</small></span><strong>R$ 3.878,90</strong></div><div class="store-price"><span>Loja B <small>total ilustrativo</small></span><strong>R$ 3.968,80</strong></div></div>
+          </article>
+          <article class="product-card" data-searchable="tablet ipad galaxy tab a9 plus samsung">
+            <div class="product-art product-photo-art" data-liquid-reveal><img class="product-photo" src="assets/galaxy-tab-a9-plus.jpg" width="800" height="800" loading="lazy" decoding="async" alt="Galaxy Tab A9+ grafite, mostrando a frente e a traseira" /><a class="product-photo-credit" href="https://www.samsung.com/br/business/tablets/galaxy-tab-a/galaxy-tab-a9-wifi-sm-x210nzaazto/">Foto oficial · Samsung ↗</a></div>
+            <div class="product-card-body"><div class="product-card-title"><span class="match-badge">Mesmo produto</span><span class="sample-label">Exemplo fictício</span></div><h3>Galaxy Tab A9+ · 64 GB</h3><p class="product-spec">Wi‑Fi · tela de 11 pol.</p><div class="store-price"><span>Loja A <small>total ilustrativo</small></span><strong>R$ 3.208,90</strong></div><div class="store-price"><span>Loja B <small>total ilustrativo</small></span><strong>R$ 3.283,90</strong></div></div>
+          </article>
+          <article class="product-card" data-searchable="notebook computador laptop lenovo thinkbook 14">
+            <div class="product-art product-photo-art" data-liquid-reveal><img class="product-photo" src="assets/thinkbook-14.png" width="584" height="584" loading="lazy" decoding="async" alt="Notebook Lenovo ThinkBook 14 aberto" /><a class="product-photo-credit" href="https://www.lenovo.com/br/pt/p/laptops/thinkbook/xxtbxtmi410/21nq000nbr">Foto oficial · Lenovo ↗</a></div>
+            <div class="product-card-body"><div class="product-card-title"><span class="match-badge">Mesmo produto</span><span class="sample-label">Exemplo fictício</span></div><h3>Lenovo ThinkBook 14</h3><p class="product-spec">16 GB RAM · SSD 512 GB</p><div class="store-price"><span>Loja A <small>total ilustrativo</small></span><strong>R$ 5.188,90</strong></div><div class="store-price"><span>Loja B <small>total ilustrativo</small></span><strong>R$ 5.319,80</strong></div></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="product-section lifestyle-section" id="casa" aria-labelledby="lifestyle-title">
+        <div class="page-width">
+          <div class="section-heading section-heading-inline">
+            <div><p class="section-kicker">Casa, estilo e pets</p><h2 id="lifestyle-title">Da sua casa ao seu melhor amigo.</h2></div>
+            <p>Mesmo produto ou itens similares: o selo explica.</p>
+          </div>
+          <div class="product-grid product-grid-three">
+            <article class="product-card" data-searchable="air fryer cozinha casa philips walita">
+              <div class="product-art product-photo-art" data-liquid-reveal><img class="product-photo product-photo--fill" src="assets/airfryer-philips.jpg" width="600" height="600" loading="lazy" decoding="async" alt="Air fryer Philips Walita Série 3000 preta" /><a class="product-photo-credit" href="https://www.leroymerlin.com.br/fritadeira-sem-oleo-air-fryer-philips-walita-ri9252-4,1-litros-digital-1400w-preto-110v_1571370831">Foto do produto · Leroy Merlin ↗</a></div>
+              <div class="product-card-body"><div class="product-card-title"><span class="match-badge">Mesmo produto</span><span class="sample-label">Exemplo fictício</span></div><h3>Air fryer Philips Walita</h3><p class="product-spec">Série 3000 · 4,1 L</p><div class="store-price"><span>Loja A <small>total ilustrativo</small></span><strong>R$ 371,98</strong></div><div class="store-price"><span>Loja B <small>total ilustrativo</small></span><strong>R$ 389,90</strong></div></div>
+            </article>
+            <article class="product-card" id="estilo" data-searchable="camiseta roupa estilo hering">
+              <div class="product-art product-photo-art" data-liquid-reveal><img class="product-photo product-photo-cover product-photo--fill" src="assets/camiseta-hering.jpg" width="1440" height="2048" loading="lazy" decoding="async" alt="Modelo vestindo camiseta básica preta de algodão da Hering" /><a class="product-photo-credit" href="https://www.hering.com.br/camiseta-basica-feminina-slim-world-0241n1007s/p">Foto oficial · Hering ↗</a></div>
+              <div class="product-card-body"><div class="product-card-title"><span class="match-badge match-similar">Itens similares</span><span class="sample-label">Exemplo fictício</span></div><h3>Camiseta básica</h3><p class="product-spec">Algodão · cores e marcas variam</p><div class="store-price"><span>Loja A <small>total ilustrativo</small></span><strong>R$ 89,90</strong></div><div class="store-price"><span>Loja B <small>total ilustrativo</small></span><strong>R$ 95,90</strong></div></div>
+            </article>
+            <article class="product-card" data-searchable="perfume fragrância malbec amadeirado">
+              <div class="product-art product-photo-art" data-liquid-reveal><img class="product-photo product-photo--fill" src="assets/malbec.jpg" width="800" height="800" loading="lazy" decoding="async" alt="Frasco do Malbec Desodorante Colônia 100 ml, de O Boticário" /><a class="product-photo-credit" href="https://www.boticario.com.br/malbec-desodorante-colonia-100ml-v2/">Foto oficial · O Boticário ↗</a></div>
+              <div class="product-card-body"><div class="product-card-title"><span class="match-badge match-similar">Itens similares</span><span class="sample-label">Exemplo fictício</span></div><h3>Perfumes amadeirados</h3><p class="product-spec">Foto de referência: Malbec 100 ml</p><div class="store-price"><span>Loja A <small>total ilustrativo</small></span><strong>R$ 362,90</strong></div><div class="store-price"><span>Loja B <small>total ilustrativo</small></span><strong>R$ 389,00</strong></div></div>
+            </article>
+            <article class="product-card" data-searchable="lençol roupa de cama casa karsten">
+              <div class="product-art product-photo-art" data-liquid-reveal><img class="product-photo product-photo--fill" src="assets/karsten-noah.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="Jogo de cama queen Noah branco e azul, da Karsten" /><a class="product-photo-credit" href="https://www.karsten.com.br/jogo-de-cama-queen-100-algodao-noah-brancoazul-porcelana-3045856/p?idsku=246151">Foto oficial · Karsten ↗</a></div>
+              <div class="product-card-body"><div class="product-card-title"><span class="match-badge match-similar">Itens similares</span><span class="sample-label">Exemplo fictício</span></div><h3>Kit de cama queen</h3><p class="product-spec">Imagem de referência: Noah · 100% algodão</p><div class="store-price"><span>Loja A <small>total ilustrativo</small></span><strong>R$ 238,90</strong></div><div class="store-price"><span>Loja B <small>total ilustrativo</small></span><strong>R$ 261,70</strong></div></div>
+            </article>
+            <article class="product-card" data-searchable="ração para gatos pet gato granplus carne arroz">
+              <div class="product-art product-photo-art" data-liquid-reveal><img class="product-photo product-photo--fill" src="assets/granplus-catfood.png" width="640" height="640" loading="lazy" decoding="async" alt="Embalagem GranPlus Menu para gato adulto, sabor carne e arroz, 10,1 kg" /><a class="product-photo-credit" href="https://granplus.com.br/pt/gatos/menu-gato-adulto-carne-arroz">Foto oficial · GranPlus ↗</a></div>
+              <div class="product-card-body"><div class="product-card-title"><span class="match-badge">Mesmo produto</span><span class="sample-label">Exemplo fictício</span></div><h3>GranPlus Menu · gatos</h3><p class="product-spec">Adulto · carne e arroz · 10,1 kg</p><div class="store-price"><span>Loja A <small>total ilustrativo</small></span><strong>R$ 188,00</strong></div><div class="store-price"><span>Loja B <small>total ilustrativo</small></span><strong>R$ 203,90</strong></div></div>
+            </article>
+            <article class="product-card" id="outros" data-searchable="organizador modular outros plasutil">
+              <div class="product-art product-photo-art" data-liquid-reveal><img class="product-photo product-photo--fill" src="assets/organizador-encaixa.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="Kit Plasútil enCaixa com organizadores transparentes para gaveta" /><a class="product-photo-credit" href="https://www.plasutil.com.br/produtos/produto/015740-kit-organizadores-encaixa-4-pecas">Foto oficial · Plasútil ↗</a></div>
+              <div class="product-card-body"><div class="product-card-title"><span class="match-badge match-similar">Itens similares</span><span class="sample-label">Exemplo fictício</span></div><h3>Organizador modular</h3><p class="product-spec">Foto de referência: kit enCaixa · 4 peças</p><div class="store-price"><span>Loja A <small>total ilustrativo</small></span><strong>R$ 119,90</strong></div><div class="store-price"><span>Loja B <small>total ilustrativo</small></span><strong>R$ 128,40</strong></div></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="total-section" id="entenda-total" aria-labelledby="total-title">
+        <div class="page-width total-inner">
+          <div class="total-heading"><p class="section-kicker">A conta aberta</p><h2 id="total-title">Preço baixo é bom.<br /><span>Total claro é melhor.</span></h2><p>O valor final junta cada parte do pedido.</p></div>
+          <div class="equation" aria-label="Trinta e dois reais e noventa centavos mais entrega de quatro reais e noventa e nove mais taxas de um real e um centavo menos cupom de oito reais totalizam trinta reais e noventa centavos">
+            <div class="equation-item"><strong>R$ 32,90</strong><span>Produto</span></div><span class="equation-sign" aria-hidden="true">+</span>
+            <div class="equation-item"><strong>R$ 4,99</strong><span>Entrega</span></div><span class="equation-sign" aria-hidden="true">+</span>
+            <div class="equation-item"><strong>R$ 1,01</strong><span>Taxas</span></div><span class="equation-sign" aria-hidden="true">−</span>
+            <div class="equation-item"><strong>R$ 8,00</strong><span>Cupom fictício</span></div><span class="equation-sign" aria-hidden="true">=</span>
+            <div class="equation-item equation-result"><strong>R$ 30,90</strong><span>Total do exemplo</span></div>
+          </div>
+          <p class="total-disclaimer">Os valores desta demonstração são fictícios. Descontos e prazos dependem das regras de cada loja e não representam economia verificada.</p>
+        </div>
+      </section>
+
+      <section class="steps-section page-width" id="como-funciona" aria-labelledby="steps-title">
+        <div class="section-heading section-heading-inline">
+          <div><p class="section-kicker">Simples de entender</p><h2 id="steps-title">Como funciona</h2></div>
+          <p>Três passos para olhar além da etiqueta.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card"><span class="step-number">01</span><h3>Encontre o item</h3><p>Use a busca ou escolha uma categoria. Nesta versão, você navega por exemplos fixos.</p></article>
+          <article class="step-card"><span class="step-number">02</span><h3>Compare o total</h3><p>Veja produto, entrega, taxas e desconto na mesma conta ilustrativa.</p></article>
+          <article class="step-card"><span class="step-number">03</span><h3>Confira as condições</h3><p>A compra não acontece no Comparaê. Consulte a loja ou o app antes de decidir.</p></article>
+        </div>
+      </section>
+
+      <section class="faq-section" id="duvidas" aria-labelledby="faq-title">
+        <div class="page-width faq-layout">
+          <div class="faq-intro">
+            <p class="section-kicker">Bom saber</p>
+            <h2 id="faq-title">Comparar sem ficar na dúvida.</h2>
+            <p>Transparência também faz parte de uma boa escolha.</p>
+            <span class="transparency-badge"><img src="assets/info.svg" width="16" height="16" alt="" /> Sempre: valores ilustrativos</span>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item" open><summary>Os preços estão atualizados em tempo real?<span class="faq-mark" aria-hidden="true"></span></summary><p>Não. Esta página é uma demonstração com valores ilustrativos. Ofertas, cupons, prazos e disponibilidade são fictícios. Não há integração, consulta ao vivo ou economia verificada.</p></details>
+            <details class="faq-item"><summary>Como sei se estou comparando o mesmo item?<span class="faq-mark" aria-hidden="true"></span></summary><p>O selo “Mesmo produto” indica especificações equivalentes no exemplo. “Itens similares” sinaliza diferenças de marca ou modelo. Confira porção, medidas, material, versão, capacidade, concentração e volume.</p></details>
+            <details class="faq-item"><summary>O menor total vale para qualquer pessoa?<span class="faq-mark" aria-hidden="true"></span></summary><p>Não. Endereço, horário, vendedor e regras de cupom mudam a conta. Primeira compra, assinatura, forma de pagamento ou pedido mínimo podem alterar a elegibilidade. Confirme as condições antes de finalizar.</p></details>
+            <details class="faq-item"><summary>A compra é feita no Comparaê?<span class="faq-mark" aria-hidden="true"></span></summary><p>Não. A proposta é ajudar na comparação; a compra acontece no app ou na loja escolhida. Esta interface estática não faz buscas ou pedidos e não representa parceria, afiliação ou endosso das marcas citadas.</p></details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="page-width footer-main">
+        <div class="footer-brand"><a class="wordmark" href="#inicio">comparaê <img src="assets/brand-arrow.svg" width="20" height="20" alt="" /></a><p>O mesmo desejo. Um total menor.</p><small>Uma demonstração de comparação, sem consulta real de preços.</small></div>
+        <div class="footer-column"><strong>Explore</strong><a href="#categorias">Categorias</a><a href="#como-funciona">Como funciona</a><a href="#entenda-total">Entenda o total</a></div>
+        <div class="footer-column"><strong>Transparência</strong><a href="termos.html">Termos de uso</a><a href="privacidade.html">Privacidade</a><a href="#duvidas">Perguntas frequentes</a></div>
+        <div class="footer-note"><span class="footer-dot"></span><p>Valores, cupons, prazos e disponibilidade são ilustrativos. Não há compra, consulta ao vivo ou parceria com as marcas citadas.</p></div>
+      </div>
+      <div class="page-width footer-bottom"><span>© 2026 Comparaê · projeto demonstrativo</span><a href="#inicio">Voltar ao início ↑</a></div>
+    </footer>
+
+    <dialog class="location-dialog" id="location-dialog" aria-labelledby="location-title">
+      <form method="dialog"><button class="dialog-close" aria-label="Fechar">×</button></form>
+      <img src="assets/map-pin.svg" width="22" height="22" alt="" />
+      <h2 id="location-title">Localização demonstrativa</h2>
+      <p>O exemplo está fixado em Pinheiros, São Paulo. Este protótipo não consulta nem salva CEPs.</p>
+      <form method="dialog"><button class="button button-primary">Entendi</button></form>
+    </dialog>
+
+    <noscript><p class="noscript-note">Os exemplos continuam disponíveis sem JavaScript. A busca demonstrativa precisa de JavaScript para levar você às seções correspondentes.</p></noscript>
+  </body>
+</html>
