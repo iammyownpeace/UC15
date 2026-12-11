@@ -4,10 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f4f7fc" />
-    <meta name="description" content="Termos de uso da demonstração estática do Comparaê." />
+    <meta name="description" content="Termos de uso do serviço de busca do Comparaê." />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Termos de uso — Comparaê" />
-    <meta property="og:description" content="Condições para usar os exemplos demonstrativos do Comparaê." />
+    <meta property="og:description" content="Condições para pesquisar produtos e refeições em lojas externas." />
     <link rel="canonical" href="./termos.html" />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="stylesheet" href="css/style.css" />
@@ -15,7 +15,7 @@
   </head>
   <body>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-    <div class="demo-banner" role="note"><span>Uma experiência demonstrativa.</span><strong>Esta página descreve o protótipo estático.</strong></div>
+    <div class="demo-banner" role="note"><span>Termos de uso.</span><strong>Confira como funcionam os links para lojas externas.</strong></div>
     <header class="policy-header">
       <div class="nav-shell">
         <a class="wordmark" href="index.html" aria-label="Comparaê, início">comparaê <img src="assets/brand-arrow.svg" width="20" height="20" alt="" /></a>
@@ -28,24 +28,32 @@
       <h1>Termos de uso</h1>
       <p class="legal-updated">Atualizados em 9 de dezembro de 2026</p>
       <article class="legal-content">
-        <h2>Sobre a demonstração</h2>
-        <p>O Comparaê desta página é um protótipo estático. A busca, a localização e os filtros servem para navegar pelos exemplos apresentados. Não há comparação de ofertas em tempo real, consulta a lojas ou aplicativos, criação de pedidos ou pagamento.</p>
+        <h2>O que o Comparaê faz</h2>
+        <p>O Comparaê ajuda a iniciar buscas de produtos e refeições em serviços externos. Os links são montados com o termo informado e abrem os resultados no buscador ou loja escolhidos.</p>
 
-        <h2>Preços e condições</h2>
-        <p>Preços de produtos, entrega, taxas, descontos, cupons, prazos e disponibilidade são fictícios. Eles ilustram uma forma de apresentar o total e não são ofertas, cotações, garantia de economia ou indicação de disponibilidade. As condições podem mudar conforme endereço, vendedor, horário, forma de pagamento e regras de cada loja.</p>
+        <h2>Preços e disponibilidade</h2>
+        <p>Quando a integração oficial estiver habilitada, a página pode exibir anúncios, preço de venda e desconto informado pelo Mercado Livre no momento da consulta. Com um CEP, o Mercado Livre pode devolver uma cotação estimada de frete para uma unidade, usada para ordenar as ofertas pelo total estimado. A cotação pode não estar disponível para todo anúncio e não garante o preço final no checkout. Os resultados não representam comparação de produtos idênticos entre todos os vendedores. Estoque, entrega, taxas, cupons e condições finais devem ser confirmados no anúncio. A página também consulta os catálogos de varejistas e compara o preço antes do frete quando duas lojas informam o mesmo código de barras.</p>
 
-        <h2>Produtos e marcas mencionados</h2>
-        <p>“Mesmo produto” e “Itens similares” descrevem somente os exemplos visuais desta demonstração. Os nomes de produtos, restaurantes, lojas e aplicativos identificam os exemplos; não indicam parceria, afiliação, patrocínio ou endosso. As marcas e seus sinais pertencem aos respectivos titulares.</p>
+        <h2>Localização</h2>
+        <p>Ao consultar um CEP, o navegador envia os oito dígitos ao ViaCEP, que retorna bairro, cidade e estado. Com o catálogo habilitado, o CEP também é enviado à API do Mercado Livre para pedir cotações de frete. Você pode autorizar o navegador a usar sua posição atual; as coordenadas ficam na memória durante a visita e só são enviadas ao Google Maps quando você abre esse resultado. A localização do aparelho não é enviada ao Mercado Livre.</p>
 
-        <h2>Compra</h2>
-        <p>Nenhuma compra é concluída no Comparaê. Esta versão não tem links de checkout nem envia pedidos a lojas ou aplicativos. Antes de uma compra feita em qualquer outro serviço, confira diretamente com esse serviço o produto, o preço final, o estoque, a entrega e as regras do cupom.</p>
+        <h2>Compra, troca e reembolso</h2>
+        <p>O Comparaê não vende produtos, processa pagamentos nem recebe pedidos. Compras, cancelamentos, trocas, devoluções e reembolsos são tratados pela loja ou aplicativo em que a compra foi concluída. Consulte a <a href="devolucoes.html">página sobre trocas e reembolsos</a> e as regras do vendedor.</p>
 
-        <h2>Atualizações</h2>
-        <p>O conteúdo pode mudar conforme o protótipo evoluir. Se forem adicionadas consultas reais, links comerciais ou outras funcionalidades, estes termos deverão ser revistos para descrever o funcionamento atualizado.</p>
+        <h2>Marcas e imagens</h2>
+        <p>Marcas e nomes comerciais pertencem aos respectivos titulares. Os créditos e links de referência das imagens aparecem junto aos produtos e no README do projeto. A presença de uma marca não indica parceria, patrocínio ou endosso.</p>
+
+        <h2>Identificação do responsável</h2>
+        <p>A razão social, CNPJ, endereço e contato público do responsável pelo Comparaê ainda precisam ser fornecidos pelo titular do projeto antes da publicação.</p>
       </article>
       <a class="legal-return" href="index.html">← Voltar para a página inicial</a>
     </main>
 
-    <footer class="site-footer"><div class="page-width footer-bottom"><span>© 2026 Comparaê · projeto demonstrativo</span><a href="privacidade.html">Privacidade</a></div></footer>
+    <footer class="site-footer"><div class="page-width footer-bottom"><span>© 2026 Comparaê · pesquisas em serviços externos</span><a href="privacidade.html">Privacidade</a><a href="devolucoes.html">Trocas e reembolsos</a></div></footer>
+    <aside class="cookie-notice" id="cookie-notice" role="note" aria-label="Aviso de privacidade e cookies">
+      <div><strong>Privacidade</strong><p>A busca envia o termo aos catálogos das lojas consultadas. Com a integração do Mercado Livre ativa, o CEP informado também é usado para cotar o frete.</p></div>
+      <button class="button button-primary" id="cookie-dismiss" type="button">Entendi</button>
+    </aside>
+    <script src="js/site-notice.js" defer></script>
   </body>
 </html>

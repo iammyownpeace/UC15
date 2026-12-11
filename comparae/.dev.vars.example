@@ -1,0 +1,5 @@
+# Copie para .dev.vars apenas no ambiente local. Não inclua valores reais no Git.
+MELI_APP_ID=
+MELI_CLIENT_SECRET=
+MELI_REDIRECT_URI=http://localhost:8788/api/mercadolivre/callback
+MELI_SETUP_KEY=

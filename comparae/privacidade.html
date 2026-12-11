@@ -4,10 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f4f7fc" />
-    <meta name="description" content="Como a demonstração estática do Comparaê lida com informações de navegação." />
+    <meta name="description" content="Como o Comparaê usa sua busca e consulta de CEP." />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Privacidade — Comparaê" />
-    <meta property="og:description" content="Informações sobre a versão demonstrativa e estática do Comparaê." />
+    <meta property="og:description" content="Informações sobre buscas externas e consulta de CEP no Comparaê." />
     <link rel="canonical" href="./privacidade.html" />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="stylesheet" href="css/style.css" />
@@ -15,7 +15,7 @@
   </head>
   <body>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-    <div class="demo-banner" role="note"><span>Uma experiência demonstrativa.</span><strong>Esta página descreve o protótipo estático.</strong></div>
+    <div class="demo-banner" role="note"><span>Privacidade e transparência.</span><strong>Revise como a busca e a localização funcionam.</strong></div>
     <header class="policy-header">
       <div class="nav-shell">
         <a class="wordmark" href="index.html" aria-label="Comparaê, início">comparaê <img src="assets/brand-arrow.svg" width="20" height="20" alt="" /></a>
@@ -28,26 +28,35 @@
       <h1>Privacidade</h1>
       <p class="legal-updated">Atualizada em 9 de dezembro de 2026</p>
       <article class="legal-content">
-        <h2>Esta versão é uma demonstração</h2>
-        <p>O Comparaê apresentado aqui é uma página estática com exemplos fictícios. Ela não tem cadastro, checkout, busca em lojas, integração com aplicativos nem formulário de contato.</p>
+        <h2>Responsável pelo site</h2>
+        <p>O nome jurídico, CNPJ, endereço e canal público de contato do responsável pelo Comparaê precisam ser informados pelo titular do projeto antes da publicação. Esses dados não foram preenchidos porque não constam no projeto.</p>
 
-        <h2>O que acontece com o que você digita</h2>
-        <p>A busca compara o texto digitado com os nomes fixos dos exemplos no próprio navegador e leva até uma seção da página. O texto não é enviado a uma API, não aparece no endereço da página e não é salvo no dispositivo.</p>
-        <p>A localização exibida está fixada em Pinheiros, São Paulo. O aviso sobre CEP apenas explica essa demonstração; esta página não solicita nem consulta CEP.</p>
+        <h2>Busca em lojas</h2>
+        <p>A busca envia o termo digitado aos catálogos de varejistas para consultar produtos, vendedores, preços e estoque. Ao visualizar os cards, o site também consulta o nome dos produtos exibidos. Quando você abre uma loja, o termo digitado é incluído no link e enviado ao serviço externo escolhido. Se o catálogo do Mercado Livre estiver conectado, a função do site envia o termo à API do Mercado Livre para buscar anúncios e mostrar ofertas na página. Se um CEP foi informado, a função também o envia ao Mercado Livre para cotar o frete dos anúncios. O Comparaê não grava intencionalmente esses dados; a hospedagem pode processar registros técnicos de acesso.</p>
 
-        <h2>Cookies e ferramentas de medição</h2>
-        <p>O código desta versão não cria cookies, não usa armazenamento local ou de sessão e não inclui ferramentas de analytics, pixels de publicidade ou rastreadores de terceiros.</p>
+        <h2>Localização</h2>
+        <p>Se você digitar um CEP, o navegador envia esses oito dígitos ao ViaCEP para consultar bairro, cidade e estado e mantém o CEP na memória durante a visita. Com o catálogo do Mercado Livre ativo, o CEP também é enviado pela função hospedada para solicitar cotações de frete. Se escolher “Usar localização atual”, o navegador pede sua autorização e mantém as coordenadas somente na memória desta página; elas não são enviadas ao Mercado Livre.</p>
+        <p>Quando você abre uma busca, a localidade do CEP pode ser incluída no link do Google Shopping, Google Maps e buscas web por região. Se você autorizar a localização do aparelho, as coordenadas entram apenas no link do Google Maps para restaurantes próximos. Esses dados só são enviados ao serviço externo quando você clica no respectivo link.</p>
 
-        <h2>Hospedagem</h2>
-        <p>Se a página for publicada, o serviço de hospedagem poderá processar informações técnicas da conexão, como parte da operação e segurança da infraestrutura. Consulte também as informações de privacidade do serviço escolhido.</p>
+        <h2>Cookies e rastreamento</h2>
+        <p>O Comparaê não cria cookies, não usa armazenamento local ou de sessão e não inclui analytics, pixels publicitários ou scripts de rastreamento. Fechar o aviso de privacidade apenas o esconde até a página ser recarregada; essa escolha não é gravada. As lojas abertas podem usar tecnologias próprias.</p>
 
-        <h2>Alterações futuras</h2>
-        <p>Esta página descreve somente o protótipo atual. Se forem adicionados formulários, contas, analytics, cookies, consulta de CEP ou qualquer integração, as práticas de privacidade deverão ser revistas para refletir o que realmente acontecer.</p>
+        <h2>Pedidos sobre dados pessoais</h2>
+        <p>O canal para receber pedidos de acesso, correção, eliminação ou outras solicitações de privacidade depende dos dados de contato do controlador, ainda pendentes de configuração. Antes da publicação, o responsável pelo Comparaê deve indicar um e-mail válido para esse atendimento.</p>
+
+        <h2>Hospedagem e serviços externos</h2>
+        <p>O serviço de hospedagem pode processar informações técnicas da conexão para operar e proteger a infraestrutura. O ViaCEP recebe o CEP durante a consulta. Quando o catálogo estiver habilitado, a função hospedada envia termo e CEP à API do Mercado Livre e devolve ofertas, preço de venda, vendedor e opções de frete estimadas para uma unidade. O site não grava a busca nem carrega imagens dos anúncios. Os tokens usados pela integração ficam no KV do provedor de hospedagem; estados temporários de autorização expiram em dez minutos. Os buscadores recebem a localidade e o Google Maps recebe coordenadas somente quando você abre esses links.</p>
         <p>Como referência geral, consulte a <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm" target="_blank" rel="noopener noreferrer">Lei nº 13.709/2018 (LGPD)</a>.</p>
+        <p>Os direitos do titular são explicados pela <a href="https://www.gov.br/anpd/pt-br/assuntos/titular-de-dados-1/direito-dos-titulares" target="_blank" rel="noopener noreferrer">Autoridade Nacional de Proteção de Dados</a>.</p>
       </article>
       <a class="legal-return" href="index.html">← Voltar para a página inicial</a>
     </main>
 
-    <footer class="site-footer"><div class="page-width footer-bottom"><span>© 2026 Comparaê · projeto demonstrativo</span><a href="termos.html">Termos de uso</a></div></footer>
+    <footer class="site-footer"><div class="page-width footer-bottom"><span>© 2026 Comparaê</span><a href="termos.html">Termos de uso</a><a href="devolucoes.html">Trocas e reembolsos</a></div></footer>
+    <aside class="cookie-notice" id="cookie-notice" role="note" aria-label="Aviso de privacidade e cookies">
+      <div><strong>Privacidade</strong><p>A busca envia o termo aos catálogos das lojas consultadas. Com a integração do Mercado Livre ativa, o CEP informado também é usado para cotar o frete.</p></div>
+      <button class="button button-primary" id="cookie-dismiss" type="button">Entendi</button>
+    </aside>
+    <script src="js/site-notice.js" defer></script>
   </body>
 </html>

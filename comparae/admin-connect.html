@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Conectar catálogo do Mercado Livre — Comparaê</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      .connect-page { width: min(calc(100% - 32px), 560px); margin: 10vh auto; padding: 28px; border: 1px solid var(--line); border-radius: 20px; background: #fff; box-shadow: var(--shadow-card); }
+      .connect-page h1 { margin-bottom: 10px; font-size: clamp(25px, 5vw, 34px); }
+      .connect-page p { color: var(--muted); }
+      .connect-page form { display: grid; gap: 12px; margin-top: 24px; }
+      .connect-page label { font-weight: 650; }
+      .connect-page input { min-height: 48px; padding: 10px 12px; border: 1px solid #bfcbdc; border-radius: 10px; background: #fff; }
+      #connect-status { min-height: 24px; margin-bottom: 0; }
+    </style>
+    <script src="js/connect-mercadolivre.js" defer></script>
+  </head>
+  <body>
+    <main class="connect-page">
+      <p class="section-kicker">Configuração privada</p>
+      <h1>Conectar anúncios reais</h1>
+      <p>Insira a chave de configuração definida no servidor. Ela é enviada apenas ao mesmo domínio e não fica salva no navegador. Em seguida, autorize o aplicativo do Comparaê no Mercado Livre.</p>
+      <form id="connect-form">
+        <label for="setup-key">Chave de configuração</label>
+        <input id="setup-key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required />
+        <button class="button button-primary" type="submit">Conectar Mercado Livre</button>
+        <p id="connect-status" role="status" aria-live="polite"></p>
+      </form>
+    </main>
+  </body>
+</html>
