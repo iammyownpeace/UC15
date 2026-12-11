@@ -22,6 +22,17 @@
   const liquidArts = document.querySelectorAll("[data-liquid-reveal]");
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if ("IntersectionObserver" in window) {
+    const entrances = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("entered-view");
+        entrances.unobserve(entry.target);
+      }
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".section-heading h2, .product-photo-art, .snack-photo-link")
+      .forEach(element => entrances.observe(element));
+  }
 
   const heroArt = document.querySelector(".hero-art");
   if (heroArt && finePointer.matches && !reducedMotion.matches) {

@@ -3361,6 +3361,47 @@ p {
   }
 }
 
+@media screen and (prefers-reduced-motion: no-preference) {
+  #hero-title,
+  .section-heading h2.entered-view {
+    animation: headline-entry .65s cubic-bezier(.16,1,.3,1) both;
+  }
+  .hero-art,
+  .product-photo-art.entered-view,
+  .snack-photo-link.entered-view {
+    animation: diagonal-reveal .75s cubic-bezier(.22,1,.36,1) both;
+  }
+  .hero-art { animation-duration: 1s; }
+  .snack-photo-link:focus-visible,
+  .product-photo-art:focus-within { animation: none; }
+  @supports (animation-timeline: scroll()) {
+    body:has(#hero-title)::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      height: 3px;
+      z-index: 100;
+      pointer-events: none;
+      background: linear-gradient(90deg, #225ac3, #59baff);
+      transform-origin: left;
+      animation: reading-progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+@keyframes headline-entry {
+  from { clip-path: inset(0 0 100%); translate: 0 .45em; }
+  to { clip-path: inset(-.1em); translate: 0 0; }
+}
+@keyframes diagonal-reveal {
+  from { clip-path: polygon(-15% 0, 0 0, -15% 100%, -15% 100%); }
+  to { clip-path: polygon(-15% 0, 115% 0, 100% 100%, -15% 100%); }
+}
+@keyframes reading-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
 .saved-prices {
   margin: 12px 0;
   padding: 12px;
@@ -3545,4 +3586,68 @@ p {
   color: #795b2e;
   font-size: 8px;
   line-height: 1.4;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("../assets/closing/dm-sans.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+:root {
+  font-family: "DM Sans", "Segoe UI", sans-serif;
+  --ink: #182e32;
+  --muted: #526666;
+  --blue: #006a68;
+  --blue-deep: #004e50;
+  --blue-soft: #e1f1ed;
+  --line: #cfdad6;
+  --page: #f5f4ee;
+}
+.hero h1, .section-heading h2, .signup-form h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  letter-spacing: -.048em;
+}
+.demo-banner { background: #153c40; color: #f9f8ee; }
+.demo-banner strong { color: #d2e6df; }
+.product-card, .snack-card {
+  border: 1px solid #ced9d4;
+  border-radius: 20px;
+  background-color: #fffefa;
+  box-shadow: 0 3px 8px #163c3c09, 0 16px 36px -22px #163c3c50;
+}
+.saved-prices { background: #edf4f0; border-color: #ccded5; }
+.saved-prices li { border-color: #cadbd3; }
+.saved-prices a, .saved-prices > b { color: #005956; }
+.saved-prices strong { font-variant-numeric: tabular-nums; }
+.main-nav .profile-link { border-bottom: 2px solid var(--blue); }
+.signup-page { min-height: 100svh; padding: 0 clamp(16px,5vw,80px) 48px; }
+.signup-nav, .signup-layout { max-width: 1120px; margin-inline: auto; }
+.signup-nav { display: flex; align-items: center; justify-content: space-between; padding: 24px 0; gap: 16px; }
+.signup-nav > a:last-child { font-size: .9rem; color: var(--blue-deep); }
+.signup-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: clamp(12px,5vh,62px);
+  overflow: hidden;
+  background: #fffefa;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: 0 24px 60px -40px #123b3b80;
+}
+.signup-photo { position: relative; min-height: 510px; background: #173d40; }
+.signup-photo img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+.signup-form { align-self: center; padding: clamp(24px,5vw,70px); }
+.signup-form h1 { margin: 0; font-size: clamp(44px,5vw,72px); line-height: 1.05; }
+.signup-form p { color: var(--muted); }
+.signup-form form { display: grid; margin-top: 28px; gap: 6px; }
+.signup-form label { font-weight: 600; }
+.signup-form input { width: 100%; border: 1px solid #adbfba; border-radius: 8px; padding: 11px 13px; margin-bottom: 10px; background: white; }
+.signup-form .button { background: var(--blue-deep); color: white; margin-top: 8px; }
+.signup-form a { color: var(--blue-deep); }
+@media (max-width: 700px) {
+  .signup-layout { grid-template-columns: 1fr; }
+  .signup-photo { min-height: 160px; }
+  .signup-photo img { object-position: center 45%; }
 }

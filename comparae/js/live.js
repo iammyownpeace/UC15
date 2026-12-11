@@ -46,6 +46,7 @@
   function categoryFor(query, requestedCategory = "") {
     if (requestedCategory) return requestedCategory;
     const text = normalize(query);
+    if (/\b(burger king|subway|whopper|big king|chicken jr|teriyaki|italiano|frango defumado)\b/.test(text)) return "food";
     if (/\b(big mac|mcchicken|quarterao|mcmelt|mccrispy|mcnuggets|mcfritas|hamburg|lanche|comida|restaurante|pizza|sushi|acai|delivery|almoco|jantar|frango|batata|nuggets)\b/.test(text)) return "food";
     if (/pampers|fralda/.test(text)) return "baby";
     if (/cerave/.test(text)) return "pharmacy";
