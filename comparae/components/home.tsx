@@ -5,12 +5,13 @@ import TextPressure from "./ui/text-pressure";
 import { ClosingTiles } from "./ui/closing-tiles-sphere";
 import { Categories, Grid } from "./products";
 import { Featured } from "./featured";
-import { Room } from "./room";
+
 import {useMember} from "./member";
 import { remember, recentTerms, saveTerms } from "../js/search-terms";
-import { correction, findProducts, searchHash } from "./catalog";
+import { correction, findProducts, searchHash, useShop } from "./catalog";
 
 export function SearchBox({ initial = "" }: { initial?: string }) {
+  const {catalog}=useShop();
   const [query, setQuery] = useState(initial);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
@@ -21,7 +22,7 @@ export function SearchBox({ initial = "" }: { initial?: string }) {
   const record=(term:string)=>{if(user)void act("search",{term}).catch(()=>{});else setRecent(remember(term));};
   const fixed = query.trim().length >= 5 ? correction(query) : "";
   const suggestions: { href: string; label: string; photo?: string; term?: string }[] = query.trim()
-    ? findProducts(query)
+    ? findProducts(query,catalog)
         .slice(0, 5)
         .map((p) => ({ label: p.name, photo: p.photo, href: hrefFor("produto/" + p.id) }))
     : recent.map((term) => ({ label: "Recente · " + term, term, href: hrefFor(searchHash(term).slice(1)) }));
@@ -250,7 +251,7 @@ export function Home() {
           <Categories />
         </section>
         <Grid title="Produtos em destaque" home />
-        <Room />
+
         <a className="plan-banner block" href={hrefFor("planos")}><div><b>Comparaê <em>Pro</em></b><span>Conheça os planos e acompanhe as novidades.</span></div><strong>Ver planos <ArrowRight size={18}/></strong></a>
         <section className="block explainer">
           <h2>Como funciona</h2>
@@ -303,7 +304,7 @@ export function Help() {
         ],
         [
           "Para que serve meu CEP?",
-          "O ViaCEP identifica a cidade. Quando a integração com o Mercado Livre está disponível, o CEP permite estimar o frete para uma unidade. Para delivery, confirme os valores no aplicativo.",
+          "O ViaCEP identifica a cidade. Quando a integração com o Mercado Livre está disponível, o CEP permite estimar o frete para uma unidade. No Delivery, mostramos apenas unidades da cidade escolhida. A área atendida e as taxas dependem do endereço no aplicativo.",
         ],
         [
           "Onde ficam meus favoritos?",

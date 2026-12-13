@@ -8,7 +8,7 @@ export type Member={
   alerts:{id:string;target:number;hit:boolean}[];
   notices:{id:number;product:string;url:string;cents:number;store:string;at:string;seen:boolean}[];
 };
-type Status={user:Member|null;monitored:string[];ai:boolean;mailEnabled:boolean;google?:boolean;categories?:{id:string;name:string}[]};
+type Status={hosted?:boolean;user:Member|null;monitored:string[];ai:boolean;mailEnabled:boolean;google?:boolean;categories?:{id:string;name:string}[]};
 type Reply={user?:Member|null;message?:string;recovery?:string};
 export async function request<T>(url:string,input?:object):Promise<T>{
   if(location.protocol==="file:")throw Error("Abra o Comparaê no servidor local para usar este recurso.");

@@ -1,12 +1,15 @@
+import { selectedProduct } from "../js/retail";
 import { showcases } from "../js/showcases";
 import { createContext, useContext } from "react";
 import { suggestion } from "../js/search-terms";
 import { normalize } from "../js/stores";
-import { gtin } from "../functions/_shared/identity";
+import { gtin, barcode as identifier } from "../functions/_shared/identity";
 import products from "./products.json";
 
 export type Quote = {
   store: string;
+  cityId?: string;
+  menuDate?: string;
   price: number;
   url: string;
   note: string;
@@ -15,9 +18,60 @@ export type Quote = {
   ean?: string;
   gtin?: string;
   checkedAt?: string;
+  observedAt?: string;
+  available?: boolean;
+  listPrice?: number | null;
+  rating?: number | null;
+  merchant?: string;
+  sellerId?: string;
+  shipping?: { cost: number; method: string; duration?: string } | null;
+  photos?: string[];
+  fields?: Record<string, string>;
+  brand?: string;
+  model?: string;
+  mpn?: string;
 };
-export type Product = Omit<(typeof products)[number], "offers"> & { offers: Quote[] };
-export const catalog: Product[] = products.map((item) => ({
+export type Product = Omit<(typeof products)[number], "offers"> & { offers: Quote[]; brand?: string };
+type Entry = [
+  string,
+  string,
+  string,
+  string,
+  string,
+  string,
+  string,
+  [string, number, string, string, Partial<Quote>?][],
+  string?,
+  number?,
+];
+declare global {
+  interface Window {
+    ComparaeExtra?: Entry[];
+  }
+}
+const extras: Product[] = (window.ComparaeExtra || []).map(
+  ([id, cat, name, detail, search, photo, date, offers, brand, creditIndex = 0]) => ({
+    brand,
+    id,
+    cat,
+    name,
+    detail,
+    search,
+    photo,
+    date,
+    credit: offers[creditIndex]?.[2] || "",
+    offers: offers.map(([store, price, url, note, metadata]) => ({
+      ...metadata,
+      store,
+      price,
+      url,
+      note,
+      gtin: id.startsWith("gtin-") ? id.slice(5) : undefined,
+    })),
+  }),
+);
+delete window.ComparaeExtra;
+export const catalog: Product[] = [...products.map(selectedProduct).filter(Boolean), ...extras].map((item) => ({
   ...item,
   offers: [...item.offers].sort((a, b) => a.price - b.price),
 }));
@@ -35,7 +89,8 @@ export function productCode(p: Product) {
   return codes.length && new Set(codes.map(gtin)).size === 1 ? codes[0] : "";
 }
 export const category = (id: string) => categories.find((c) => c.id === id);
-export const product = (id: string) => catalog.find((p) => p.id === id);
+const index = new Map(catalog.map((p) => [p.id, p]));
+export const product = (id: string) => index.get(id);
 export const amount = (p: Product) => p.offers[0]?.price;
 export function priceSpread(offers: { price: number }[]) {
   if (offers.length < 2) return null;
@@ -47,30 +102,39 @@ export const when = (date: string) => date.split("-").reverse().join("/");
 export const clean = (s: string) => (normalize(s) as string).replace(/[^a-z0-9]+/g, " ").trim();
 const words = new Set(
   catalog
+    .slice(0, 33)
     .flatMap((p) => clean([p.name, p.search, category(p.cat)?.name].join(" ")).split(" "))
     .filter((w) => /^[a-z]{4,}$/.test(w)),
 );
 export const correction = (query: string) => suggestion(query, words);
+const searchCache = new Map<string, string>();
 export function findProducts(q: string, items = catalog) {
-  const barcode = gtin(q);
-  if (barcode) return items.filter((p) => gtin(productCode(p)) === barcode);
-  const terms = clean(q)
-    .split(" ")
-    .filter((t) => t && !["da", "de", "do", "com", "para", "e"].includes(t));
+  const barcode = identifier(q);
+  if (barcode)
+    return items.filter(
+      (p) => p.id === "gtin-" + barcode || (!p.id.startsWith("gtin-") && gtin(productCode(p)) === barcode),
+    );
+  const phrase = clean(q);
+  const terms = phrase.split(" ").filter((t) => t && !["da", "de", "do", "com", "para", "e"].includes(t));
   if (!terms.length) return [];
-  return items
-    .filter((p) => {
-      const section = category(p.cat);
-      const words = clean(
+  const matches = items.filter((p) => {
+    const section = category(p.cat);
+    const words =
+      searchCache.get(p.id) ??
+      clean(
         [p.name, p.detail, p.search, section?.name, p.cat, section?.api === "fashion" ? "moda" : ""].join(
           " ",
         ),
       );
-      return terms.every(
-        (t) => words.includes(t) || (t.length > 3 && t.endsWith("s") && words.includes(t.slice(0, -1))),
-      );
-    })
-    .sort((a, b) => Number(clean(b.name).includes(clean(q))) - Number(clean(a.name).includes(clean(q))));
+    searchCache.set(p.id, words);
+    return terms.every(
+      (t) => words.includes(t) || (t.length > 3 && t.endsWith("s") && words.includes(t.slice(0, -1))),
+    );
+  });
+  const first: Product[] = [],
+    rest: Product[] = [];
+  for (const p of matches) (clean(p.name).includes(phrase) ? first : rest).push(p);
+  return first.concat(rest);
 }
 export function searchHash(query: string) {
   return (

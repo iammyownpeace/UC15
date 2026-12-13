@@ -1,0 +1,164 @@
+.source-tabs {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  margin: 6px 0 12px;
+  flex-wrap: wrap;
+}
+.source-tabs button {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 24px;
+  color: var(--ink);
+  font-weight: 620;
+  font-size: 14px;
+  padding: 11px 17px;
+  min-height: 42px;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.source-tabs button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--surface);
+  border-color: var(--ink);
+}
+.source-tabs button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+.source-tabs button b {
+  opacity: 0.78;
+  margin-left: 5px;
+  font-weight: 500;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.source-note {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+  margin-bottom: 20px;
+}
+.variant-select {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0 15px 8px;
+}
+.variant-select select {
+  color: var(--ink);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 6px;
+  border-radius: 8px;
+  font: inherit;
+  min-width: 0;
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+.more-stores {
+  padding: 12px 14px 10px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  min-width: 0;
+}
+.more-stores > a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin-top: 8px;
+}
+.more-stores > a:hover b {
+  color: var(--purple);
+}
+.more-stores a > span {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+.more-stores small,
+.more-stores a b {
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.more-stores small {
+  color: var(--muted);
+}
+.more-stores img {
+  width: 30px;
+  height: 34px;
+  object-fit: contain;
+  border-radius: 6px;
+  background: white;
+}
+.more-stores strong {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.same-store-label {
+  font-size: 12px;
+  font-weight: 720;
+  color: var(--purple);
+  display: inline-block;
+  margin-bottom: 5px;
+}
+@media (max-width: 700px) {
+  .source-tabs button {
+    font-size: 12px;
+    padding: 8px 11px;
+  }
+  .source-tabs {
+    gap: 5px;
+  }
+  .more-stores {
+    padding: 9px;
+  }
+  .more-stores > a {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 3px;
+  }
+  .more-stores img {
+    grid-row: span 2;
+    width: 24px;
+  }
+  .more-stores svg {
+    display: none;
+  }
+  .more-stores strong {
+    grid-column: 2;
+    font-size: 11px;
+  }
+  .more-stores > b {
+    font-size: 11px;
+  }
+  .variant-select {
+    margin: 0 8px 6px;
+  }
+  .variant-select span {
+    display: none;
+  }
+}
+
+.variant-select span {
+  white-space: nowrap;
+  flex: none;
+}
+.variant-select select {
+  flex: 1;
+}
+.card .picture.calcados img {
+  width: 97%;
+  height: 94%;
+}
+.more-stores > a {
+  min-height: 40px;
+}

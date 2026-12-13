@@ -3,10 +3,11 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { compareOffers, gtin } from "../functions/_shared/identity.js";
 import { createSearch } from "../functions/_shared/providers.js";
-import { parseProducts } from "../functions/_shared/vtex.js";
+import { parseProducts, catalogData } from "../functions/_shared/vtex.js";
 import { onRequestPost } from "../functions/api/search.js";
 import { checkCatalog } from "../functions/_shared/catalog-links.js";
 import products from "../components/products.json" with { type: "json" };
+import extra from "../components/catalog-extra.json" with {type:"json"};
 import { showcases } from "../js/showcases.js";
 import { safeMarketplaceUrl } from "../functions/_shared/mercadolivre.js";
 
@@ -26,9 +27,9 @@ const run = (items, term = "produto") => compareOffers(items, term);
 const grouped = (offers) => new Set(run(offers).map((i) => i.groupId)).size;
 
 test("catálogo e produto em destaque pertencem à mesma categoria", () => {
-  checkCatalog(products);
+  checkCatalog([...products,...extra]);
   for (const [cat, s] of Object.entries(showcases))
-    assert.ok(products.some((p) => p.cat === cat && p.id === s.product));
+    assert.ok([...products,...extra].some((p) => p.cat === cat && p.id === s.product));
   for (const p of products) assert.ok(Object.hasOwn(showcases, p.cat));
 });
 test("GTIN com dígito verificador, sem misturar códigos ausentes ou inválidos", () => {
@@ -224,4 +225,13 @@ test("fabricante de fralda só equivale à marca explícita com código e tamanh
   assert.equal(grouped([a, b]), 1);
   assert.equal(grouped([a, { ...b, title: "Fralda Pampers M 38 un" }]), 2);
   assert.equal(grouped([a, { ...b, title: "Fralda G 38 un", brand: "Outro" }]), 2);
+});
+
+test("a consulta aceita o modo manual do Worker e recusa redirecionamento da loja",async(t)=>{
+  const mock=t.mock.method(globalThis,"fetch",async (_url,options)=>{
+    assert.equal(options.redirect,"manual");
+    return new Response(null,{status:302,headers:{location:"https://example.org/outro"}});
+  });
+  await assert.rejects(catalogData(new URL("https://example.org/loja")),/catalog_unavailable/);
+  assert.equal(mock.mock.callCount(),1);
 });

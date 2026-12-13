@@ -13,7 +13,7 @@
   overflow: hidden;
   padding: 22px clamp(20px, 2vw, 32px) 28px;
 }
-.stage-ps5 {
+.stage-granplus {
   --light: 119 73 233;
   --tint: 26deg;
 }
@@ -133,13 +133,8 @@
 .stage-shot a:hover img {
   scale: 1.06;
 }
-.stage-ps5 .stage-shot img {
-  width: 84%;
-  height: 88%;
-}
-.stage-ps5 .stage-shot a {
-  rotate: 6deg;
-}
+
+
 .stage-jbl .stage-shot img {
   width: 150%;
 }

@@ -33,12 +33,14 @@ test("contas no PostgreSQL, papéis, histórico e alertas",async t=>{
    assert.deepEqual(p.favorites,["jbl"]);assert.deepEqual(p.searches,["jbl"]);assert.equal(p.theme,"dark");
    assert.deepEqual((await profile(db,other.id)).favorites,[]);
    assert.deepEqual(await member(db,other.id,t=>rows(t,"select * from comparae.searches")),[]);
-   await assert.rejects(member(db,other.id,t=>t.query("insert into comparae.favorites(user_id,product_id) values ($1,'chair')",[first.id])));
+   await assert.rejects(member(db,other.id,t=>t.query("insert into comparae.favorites(user_id,product_id) values ($1,'pampers')",[first.id])));
  });
- const url=products.find(p=>p.id==="pampers").offers.find(o=>o.seller).url;
+ const url=products.find(p=>p.id==="pampers").offers.find(o=>o.seller && o.store==="Drogarias Pacheco").url;
  const observation=(price,minutes)=>({id:"pampers",url,price,checkedAt:new Date(Date.now()-minutes*60000).toISOString()});
  await t.test("histórico começa vazio e não aceita preços de outra URL",async()=>{
    await recordPrices(db,[{...observation(1,4),url:"https://invalid.example"}]);
+   const excluded=products.find(p=>p.id==="pampers").offers.find(o=>o.store==="Webcontinental");
+   await recordPrices(db,[{...observation(1,4),url:excluded.url}]);
    assert.deepEqual((await history(db,"pampers",30)).points,[]);
    await assert.rejects(change("alert",{product:"big-mac",target:2000}));
  });

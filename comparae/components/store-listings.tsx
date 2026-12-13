@@ -1,4 +1,5 @@
 import "./store-listings.css";
+import { reduction } from "./market";
 import { useState } from "react";
 import { ArrowUpRight, SlidersHorizontal } from "lucide-react";
 import { money, outside, priceSpread, safeUrl } from "./catalog";
@@ -18,6 +19,9 @@ export type Listing = {
   price: number;
   listPrice?: number;
   originalPrice?: number;
+  rating?: number;
+  affiliate?: boolean;
+  sponsored?: boolean;
   available?: boolean;
   checkedAt: string;
   condition?: string;
@@ -36,8 +40,9 @@ const total = (item: Listing) => item.deliveredTotal ?? Infinity;
 
 function OfferCard({ group }: { group: Listing[] }) {
   const first = group[0];
-  const spread = priceSpread(group);
-  const cheapest = Math.min(...group.map((item) => item.price));
+  const freight = group.every((item) => Number.isFinite(item.deliveredTotal));
+  const spread = priceSpread(freight ? group.map((x) => ({ price: x.deliveredTotal! })) : group);
+  const cheapest = Math.min(...group.map((item) => (freight ? total(item) : item.price)));
   const stores = new Set(group.map((item) => item.source)).size;
   const image = group.find((item) => item.image)?.image;
   return (
@@ -64,7 +69,8 @@ function OfferCard({ group }: { group: Listing[] }) {
             <small>
               {group.length} ofertas em {stores} {stores === 1 ? "loja" : "lojas"} ·{" "}
               <b className="saving">
-                {spread === 0 ? "Mesmo preço sem frete" : "Diferença de " + money(spread) + " sem frete"}
+                {(spread === 0 ? "Mesmo preço" : "Economia potencial de " + money(spread)) +
+                  (freight ? " com frete" : " sem frete")}
               </b>
             </small>
           )}
@@ -74,9 +80,27 @@ function OfferCard({ group }: { group: Listing[] }) {
         const date = item.shipping?.deliveryDate;
         const reference = item.listPrice || item.originalPrice;
         return (
-          <a className="offer" href={safeUrl(item.url)} {...outside} key={item.id}>
+          <a
+            className="offer"
+            href={safeUrl(item.url)}
+            {...outside}
+            key={item.id}
+            rel={item.affiliate ? "noopener noreferrer sponsored" : outside.rel}
+            onClick={() => {
+              if (item.affiliate)
+                void fetch("/api/comercial", {
+                  method: "POST",
+                  keepalive: true,
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ action: "click", id: item.id }),
+                }).catch(() => {});
+            }}
+          >
             <span>
               <b>{item.source}</b>
+              {item.sponsored && <small>Patrocinado</small>}
+              {item.affiliate && <small>Link de afiliado</small>}
+              {item.rating && <small>★ {item.rating.toLocaleString("pt-BR")} de 5</small>}
               <small>
                 {[
                   item.seller !== item.source && item.seller,
@@ -88,12 +112,20 @@ function OfferCard({ group }: { group: Listing[] }) {
               </small>
               <small>
                 {item.available && "Em estoque · "}
-                <time dateTime={item.checkedAt}>Consulta {timestamp.format(new Date(item.checkedAt))}</time>
+                <time dateTime={item.checkedAt}>
+                  {item.affiliate ? "Importado" : "Consulta"} {timestamp.format(new Date(item.checkedAt))}
+                </time>
               </small>
             </span>
             <span>
-              {!!reference && reference > item.price && <small>Preço de lista {money(reference)}</small>}
-              <strong className={spread && item.price === cheapest ? "saving" : undefined}>
+              {!!reference && reference > item.price && (
+                <small>
+                  Lista {money(reference)} · −{reduction(item)}%
+                </small>
+              )}
+              <strong
+                className={spread && (freight ? total(item) : item.price) === cheapest ? "saving" : undefined}
+              >
                 {money(item.price)}
               </strong>
               <small>
@@ -113,10 +145,30 @@ function OfferCard({ group }: { group: Listing[] }) {
   );
 }
 
-const initial = { brand: "", source: "", department: "", min: "", max: "", sort: "", multiple: false };
+const initial = {
+  brand: "",
+  source: "",
+  department: "",
+  min: "",
+  max: "",
+  sort: "",
+  multiple: false,
+  stock: false,
+  rating: "",
+  discount: "",
+};
 export function StoreListings({ items }: { items: Listing[] }) {
   const [limit, setLimit] = useState(8);
-  const [filters, setFilters] = useState(initial);
+  const [filters, setFilters] = useState(() => {
+    const stores = new Map<string, Set<string>>();
+    for (const item of items) {
+      if (!item.groupId || item.related) continue;
+      const group = stores.get(item.groupId) || new Set();
+      group.add(item.source);
+      stores.set(item.groupId, group);
+    }
+    return { ...initial, multiple: [...stores.values()].some((group) => group.size >= 2) };
+  });
   const [open, setOpen] = useState(false);
   const [related, setRelated] = useState(false);
   function change(patch: Partial<typeof initial>) {
@@ -140,10 +192,13 @@ export function StoreListings({ items }: { items: Listing[] }) {
     if (
       keys.some((k) => filters[k] && filters[k] !== item[k]) ||
       (min && item.price < Number(min)) ||
-      (max && item.price > Number(max))
+      (max && item.price > Number(max)) ||
+      (filters.stock && item.available !== true) ||
+      (filters.rating && (item.rating || 0) < +filters.rating) ||
+      (filters.discount && reduction(item) < +filters.discount)
     )
       continue;
-    const key = item.gtin && item.groupId ? item.groupId : item.id;
+    const key = item.groupId || item.id;
     if (!buckets.has(key)) buckets.set(key, []);
     buckets.get(key)!.push(item);
   }
@@ -152,8 +207,16 @@ export function StoreListings({ items }: { items: Listing[] }) {
   const other = groups.length - exact.length;
   const showRelated = related || !exact.length;
   const visible = showRelated ? groups : exact;
+  const storeCount = (g: Listing[]) => new Set(g.map((i) => i.source)).size;
+  visible.sort((a, b) => Number(a[0].related) - Number(b[0].related) || storeCount(b) - storeCount(a));
   const byPrice = (a: Listing, b: Listing) =>
-    (sort === "total" ? total(a) - total(b) : 0) || a.price - b.price;
+    (sort === "total"
+      ? total(a) - total(b)
+      : sort === "high"
+        ? b.price - a.price
+        : sort === "discount"
+          ? reduction(b) - reduction(a)
+          : 0) || a.price - b.price;
   for (const g of visible) g.sort(byPrice);
   if (sort) visible.sort((a, b) => byPrice(a[0], b[0]));
   return (
@@ -164,13 +227,24 @@ export function StoreListings({ items }: { items: Listing[] }) {
         </b>
         <button className="secondary" aria-expanded={open} onClick={() => setOpen(!open)}>
           <SlidersHorizontal size={16} />
-          Filtros{keys.some((k) => filters[k]) || multiple || min || max ? " •" : ""}
+          Filtros
+          {keys.some((k) => filters[k]) ||
+          multiple ||
+          min ||
+          max ||
+          filters.stock ||
+          filters.rating ||
+          filters.discount
+            ? " •"
+            : ""}
         </button>
         <label className="select">
           <span className="sr-only">Ordenar ofertas das lojas</span>
           <select value={sort} onChange={(e) => change({ sort: e.target.value })}>
             <option value="">Relevância</option>
             <option value="price">Menor preço</option>
+            <option value="high">Maior preço</option>
+            <option value="discount">Maior desconto</option>
             <option value="total">Total com frete</option>
           </select>
         </label>
@@ -183,7 +257,15 @@ export function StoreListings({ items }: { items: Listing[] }) {
             return (
               <label key={k}>
                 {fields[k]}
-                <select value={filters[k]} onChange={(e) => change({ [k]: e.target.value })}>
+                <select
+                  value={filters[k]}
+                  onChange={(e) =>
+                    change({
+                      [k]: e.target.value,
+                      ...(k === "source" && e.target.value ? { multiple: false } : {}),
+                    })
+                  }
+                >
                   <option value="">Todas</option>
                   {choices.map((value) => (
                     <option key={value}>{value}</option>
@@ -206,6 +288,36 @@ export function StoreListings({ items }: { items: Listing[] }) {
               />
             </label>
           ))}
+          <label>
+            Avaliação mínima
+            <select value={filters.rating} onChange={(e) => change({ rating: e.target.value })}>
+              <option value="">Qualquer nota</option>
+              {[3, 4, 4.5, 5].map((n) => (
+                <option value={n} key={n}>
+                  {n} estrelas
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Desconto mínimo
+            <select value={filters.discount} onChange={(e) => change({ discount: e.target.value })}>
+              <option value="">Todos</option>
+              {[5, 10, 20, 30, 50].map((n) => (
+                <option value={n} key={n}>
+                  {n}%
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="multi-price">
+            <input
+              type="checkbox"
+              checked={filters.stock}
+              onChange={(e) => change({ stock: e.target.checked })}
+            />
+            Em estoque
+          </label>
           <label className="multi-price">
             <input
               type="checkbox"

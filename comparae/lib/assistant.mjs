@@ -1,9 +1,10 @@
-import products from "../components/products.json" with {type:"json"};
+import {selectedProduct} from "../js/retail.js";
+import raw from "../components/products.json" with {type:"json"};
 import {fail} from "./account.mjs";
 
 // Providers may rank candidate IDs. Only the local renderer can display specifications and prices.
 export function candidates(results){
-  return products.flatMap(p=>{
+  return raw.map(selectedProduct).filter(Boolean).flatMap(p=>{
     const prices=results.filter(o=>o.id===p.id&&o.price>0&&p.offers.some(v=>v.url===o.url));
     if(!prices.length)return [];
     const offer=prices.sort((a,b)=>a.price-b.price)[0];

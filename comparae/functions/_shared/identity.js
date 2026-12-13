@@ -6,6 +6,16 @@ export function gtin(value) {
   return [...code].reduce((sum, d, i) => sum + Number(d) * (i % 2 ? 1 : 3), 0) % 10 ? "" : code;
 }
 
+export function barcode(value) {
+  const raw = String(value ?? "").trim();
+  if (!/^[0-9Xx -]+$/.test(raw)) return "";
+  const digits = raw.replace(/[- ]/g, "").toUpperCase();
+  if (!/^\d{9}[\dX]$/.test(digits)) return gtin(digits);
+  if ([...digits].reduce((s, c, i) => s + (c === "X" ? 10 : Number(c)) * (10 - i), 0) % 11) return "";
+  const base = "978" + digits.slice(0, 9);
+  return gtin(base + ((10 - ([...base].reduce((s, c, i) => s + Number(c) * (i % 2 ? 3 : 1), 0) % 10)) % 10));
+}
+
 export function text(value, limit = 160) {
   return typeof value === "string"
     ? value
@@ -38,6 +48,7 @@ function brandName(item) {
   const title = clean(item.title);
   if (["proctergamblebrasil", "proctergamble", "pampers"].includes(brand) && /\bpampers\b/.test(title))
     return "Pampers";
+  if (["heringadulto", "hering"].includes(brand)) return "Hering";
   if (brand === "cerave") return "CeraVe";
   return item.brand;
 }
@@ -47,8 +58,15 @@ function signature(item) {
   const specs = {
     brand: compact(item.brand),
     model: compact(item.model),
+    mpn: compact(item.mpn),
+    connection: title.match(/\b(?:4g|5g|wifi only)\b/)?.[0],
+    edition: title.match(/\b(?:deluxe|ultimate|standard|digital|fisica|capa dura|brochura|ebook)\b/)?.[0],
+    platform: title.match(/\b(?:ps[45]|xbox one|xbox series [sx]|nintendo switch)\b/)?.[0],
+    accessory: /\b(capa|capinha|pelicula|carregador|adaptador|suporte|case)\b/.test(title)
+      ? "accessory"
+      : "product",
     phone: phone(title),
-    condition: condition(title) ? "second-hand" : item.condition || "unknown",
+    condition: condition(title) || item.condition === "used" ? "second-hand" : item.condition || "unknown",
     capacity: unique(title.match(/\b\d+(?:_\d+)?(?:ml|l|kg|mg|g)\b/g) || []),
     voltage: unique(title.match(/\b(?:110v|127v|220v|bivolt)\b/g) || []),
     units: title.match(/\b(\d+)\s*(?:unidades|un|unid|unids|pecas)\b/)?.[1],
@@ -63,7 +81,9 @@ function signature(item) {
   const memory = [...title.matchAll(/\b(\d+)(gb|tb)\b/g)].map(
     ([, n, u]) => Number(n) * (u === "tb" ? 1024 : 1),
   );
-  if (memory.length) specs.memory = Math.max(...memory);
+  if (memory.length) specs.memory = unique(memory);
+  if (/\b(?:tenis|sandalia|camiseta|camisa|vestido|blusa|shorts|sapato)\b/.test(title) && !specs.size)
+    specs.size = title.match(/\b(pp|p|m|g|gg|xg|[2-5]\d)\s*$/)?.[1];
   return Object.fromEntries(Object.entries(specs).filter(([, value]) => value));
 }
 
@@ -85,7 +105,7 @@ function relevance(item, query) {
 export function compareOffers(offers, query, limit = 120) {
   const distinct = new Map(),
     groups = new Map(),
-    barcode = gtin(query);
+    requested = barcode(query);
   for (const item of offers) {
     if (
       !item ||
@@ -98,10 +118,19 @@ export function compareOffers(offers, query, limit = 120) {
       continue;
     distinct.set(item.id, true);
     const code = gtin(item.gtin);
-    if (barcode && code !== barcode) continue;
-    const key = code || "listing:" + item.id;
+    if ((requested && code !== requested) || item.available === false) continue;
     const normalized = { ...item, brand: brandName(item) };
     const specs = signature(normalized);
+    // With no GTIN, require a complete manufacturer identity and identical normalized title.
+    const mpnMatch =
+      !item.gtin && specs.brand && specs.model && specs.mpn?.length >= 5 && /\d/.test(specs.mpn);
+    const key =
+      item.delivery || item.category === "food"
+        ? "unit:" + item.id
+        : code ||
+          (mpnMatch
+            ? JSON.stringify([specs.brand, specs.model, specs.mpn, clean(item.title)])
+            : "listing:" + item.id);
     const candidates = groups.get(key) || [];
     let group = candidates.find((g) =>
       Object.entries(specs).every(([k, v]) => !g.specs[k] || g.specs[k] === v),
@@ -112,9 +141,20 @@ export function compareOffers(offers, query, limit = 120) {
       groups.set(key, candidates);
     }
     Object.assign(group.specs, specs);
-    const rank = barcode ? { score: 1, related: false } : relevance(item, query);
+    const rank = requested ? { score: 1, related: false } : relevance(item, query);
     group.score = Math.max(group.score, rank.score);
     group.related = group.related && rank.related;
+    if (
+      item.sellerId &&
+      item.sharedSku &&
+      group.items.some(
+        (other) =>
+          other.sharedSku === item.sharedSku &&
+          other.sellerId === item.sellerId &&
+          other.price === item.price,
+      )
+    )
+      continue;
     group.items.push({ ...normalized, gtin: code, groupId: group.key });
   }
   const all = [...groups.values()].flat();
@@ -123,6 +163,7 @@ export function compareOffers(offers, query, limit = 120) {
     (a, b) =>
       Number(a.related) - Number(b.related) ||
       b.score - a.score ||
+      new Set(b.items.map((i) => i.source)).size - new Set(a.items.map((i) => i.source)).size ||
       Number(b.items.length > 1) - Number(a.items.length > 1) ||
       a.items[0].price - b.items[0].price,
   );

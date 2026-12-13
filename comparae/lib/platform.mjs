@@ -71,7 +71,7 @@ export function createPlatform(directory){
       }
       const session=await identify(db,req.headers.cookie);
       if(req.method==="GET"&&path==="account"){
-        return reply({user:session?await profile(db,session.id):null,mailEnabled:mailEnabled(),monitored:[...tracking],
+        return reply({user:session?await profile(db,session.id):null,mailEnabled:mailEnabled(),monitored:[...tracking].filter(id=>!id.startsWith("gtin-")&&!id.startsWith("cea-")),
           categories:await rows(db,"select id,name from comparae.categories"),ai:!!(process.env.GROQ_API_KEY&&process.env.GROQ_MODEL)});
       }
       if(path==="admin"&&!session?.admin)fail("Área restrita.",403);

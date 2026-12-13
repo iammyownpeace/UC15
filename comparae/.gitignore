@@ -4,5 +4,7 @@
 .env
 .env.*
 !.env.example
+*.pending
+.catalog-cache/
 node_modules/
 dist/

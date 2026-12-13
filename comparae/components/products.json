@@ -310,16 +310,18 @@
     "date": "2026-12-12",
     "offers": [
       {
-        "store": "Ragueb Chofi, SP",
+        "store": "Ragueb Chohfi",
         "price": 46.99,
         "note": "Burger King · 99Food",
-        "url": "https://99app.com/99food/sao-paulo/burger-king-ragueb-chofi/5764608078163742482/"
+        "url": "https://99app.com/99food/sao-paulo/burger-king-ragueb-chofi/5764608078163742482/",
+        "cityId": "3550308"
       },
       {
-        "store": "GRU Kubitschek, SP",
+        "store": "Juscelino Kubitschek",
         "price": 46.99,
         "note": "Burger King · 99Food",
-        "url": "https://99app.com/99food/sao-paulo/burger-king-gru-kubitschek/5764608240202288898/"
+        "url": "https://99app.com/99food/sao-paulo/burger-king-gru-kubitschek/5764608240202288898/",
+        "cityId": "3518800"
       }
     ]
   },
@@ -543,16 +545,92 @@
     "date": "2026-12-12",
     "offers": [
       {
-        "store": "Hipermercado Davó, SP",
+        "store": "D’avó",
         "price": 33.9,
         "note": "McDonald’s · 99Food",
-        "url": "https://99app.com/99food/sao-paulo/mcdonalds-hipermercado-davo-avo/5764608921785076831/"
+        "url": "https://99app.com/99food/sao-paulo/mcdonalds-hipermercado-davo-avo/5764608921785076831/",
+        "cityId": "3550308",
+        "menuDate": "2026-12-13"
       },
       {
-        "store": "Marechal Tito 2, SP",
+        "store": "Marechal Tito 2",
         "price": 34.9,
         "note": "McDonald’s · 99Food",
-        "url": "https://99app.com/99food/sao-paulo/mcdonalds-marechal-tito-2-mt2/5764609057009437722/"
+        "url": "https://99app.com/99food/sao-paulo/mcdonalds-marechal-tito-2-mt2/5764609057009437722/",
+        "cityId": "3550308",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Estrada de Jacarepaguá",
+        "cityId": "3304557",
+        "url": "https://99app.com/99food/rio-de-janeiro/mcdonalds-estrada-de-jacarepagua-drive-ejd/5764613961190999080/",
+        "price": 33.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Rua Jasmim",
+        "cityId": "3509502",
+        "url": "https://99app.com/99food/campinas/mcdonalds-campinas-rua-jasmim-cja/5764610588349826267/",
+        "price": 33.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Cristiano Machado",
+        "cityId": "3106200",
+        "url": "https://99app.com/99food/belo-horizonte/mcdonalds-cristiano-machado-cmv/5764608433349985477/",
+        "price": 33.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Boa Vista",
+        "cityId": "4106902",
+        "url": "https://99app.com/99food/curitiba/mcdonalds-curitiba-boa-vista-cbv/5764608497246012736/",
+        "price": 31.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Jardim das Américas",
+        "cityId": "4106902",
+        "url": "https://99app.com/99food/curitiba/mcdonalds-torres-tor/5764609735647824167/",
+        "price": 31.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Shopping Center Lapa",
+        "cityId": "2927408",
+        "url": "https://99app.com/99food/salvador/mcdonalds-shopping-center-lapa-cnl/5764608433589060850/",
+        "price": 33.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Graça",
+        "cityId": "2927408",
+        "url": "https://99app.com/99food/salvador/mcdonalds-graca-salvador-gra/5764608526127989974/",
+        "price": 33.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Clube Português",
+        "cityId": "2611606",
+        "url": "https://99app.com/99food/recife/mcdonalds-clube-portugues-cpo/5764608487934657742/",
+        "price": 31.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Rui Barbosa",
+        "cityId": "2611606",
+        "url": "https://99app.com/99food/recife/mcdonalds-recife-drive-rui-barbosa-rui/5764608535355458758/",
+        "price": 33.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
       }
     ]
   },
@@ -567,16 +645,123 @@
     "date": "2026-12-12",
     "offers": [
       {
-        "store": "Marechal Tito 2, SP",
+        "store": "Marechal Tito 2",
         "price": 29.9,
         "note": "McDonald’s · 99Food",
-        "url": "https://99app.com/99food/sao-paulo/mcdonalds-marechal-tito-2-mt2/5764609057009437722/"
+        "url": "https://99app.com/99food/sao-paulo/mcdonalds-marechal-tito-2-mt2/5764609057009437722/",
+        "cityId": "3550308",
+        "menuDate": "2026-12-13"
       },
       {
-        "store": "Francisco Morato, SP",
+        "store": "Francisco Morato",
         "price": 34.95,
         "note": "McDonald’s · 99Food",
-        "url": "https://99app.com/99food/sao-paulo/mcdonalds-francisco-morato-frm/5764608326747557725/"
+        "url": "https://99app.com/99food/sao-paulo/mcdonalds-francisco-morato-frm/5764608326747557725/",
+        "cityId": "3516408"
+      },
+      {
+        "store": "Prado",
+        "cityId": "3509502",
+        "url": "https://99app.com/99food/campinas/mcdonalds-prado-campinas-spc/5764608620831179990/",
+        "price": 24.99,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Praça Raul Soares",
+        "cityId": "3106200",
+        "url": "https://99app.com/99food/belo-horizonte/mcdonalds-praca-raul-soares-pso/5764608438911632550/",
+        "price": 29.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Castelo",
+        "cityId": "3106200",
+        "url": "https://99app.com/99food/belo-horizonte/mcdonalds-castelo-drive-cas/5764608509212361924/",
+        "price": 27.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Boa Vista",
+        "cityId": "4106902",
+        "url": "https://99app.com/99food/curitiba/mcdonalds-curitiba-boa-vista-cbv/5764608497246012736/",
+        "price": 29.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Jardim das Américas",
+        "cityId": "4106902",
+        "url": "https://99app.com/99food/curitiba/mcdonalds-torres-tor/5764609735647824167/",
+        "price": 28.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Shopping Center Lapa",
+        "cityId": "2927408",
+        "url": "https://99app.com/99food/salvador/mcdonalds-shopping-center-lapa-cnl/5764608433589060850/",
+        "price": 27.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Ondina",
+        "cityId": "2927408",
+        "url": "https://99app.com/99food/salvador/mcdonalds-salvador-ondina-drive-sod/5764608397367051523/",
+        "price": 27.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Clube Português",
+        "cityId": "2611606",
+        "url": "https://99app.com/99food/recife/mcdonalds-clube-portugues-cpo/5764608487934657742/",
+        "price": 27.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Rui Barbosa",
+        "cityId": "2611606",
+        "url": "https://99app.com/99food/recife/mcdonalds-recife-drive-rui-barbosa-rui/5764608535355458758/",
+        "price": 29.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Av. T10",
+        "cityId": "5208707",
+        "url": "https://99app.com/99food/goiania/mcdonalds-goiania-avenida-t10-t10/5764609138588650478/",
+        "price": 28.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Av. T7",
+        "cityId": "5208707",
+        "url": "https://99app.com/99food/goiania/mcdonalds-avenida-t7-gt7/5764609416440319258/",
+        "price": 27.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "D’avó",
+        "price": 29.9,
+        "note": "McDonald’s · 99Food",
+        "url": "https://99app.com/99food/sao-paulo/mcdonalds-hipermercado-davo-avo/5764608921785076831/",
+        "cityId": "3550308",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Suburbana",
+        "price": 29.9,
+        "note": "McDonald’s · 99Food",
+        "url": "https://99app.com/99food/rio-de-janeiro/mcdonalds-suburbana-sub/5764608332338564820/",
+        "cityId": "3304557",
+        "menuDate": "2026-12-13"
       }
     ]
   },
@@ -591,16 +776,100 @@
     "date": "2026-12-12",
     "offers": [
       {
-        "store": "Suburbana, RJ",
+        "store": "Suburbana",
         "price": 35.9,
         "note": "McDonald’s · 99Food",
-        "url": "https://99app.com/99food/rio-de-janeiro/mcdonalds-suburbana-sub/5764608332338564820/"
+        "url": "https://99app.com/99food/rio-de-janeiro/mcdonalds-suburbana-sub/5764608332338564820/",
+        "cityId": "3304557",
+        "menuDate": "2026-12-13"
       },
       {
-        "store": "Hipermercado Davó, SP",
+        "store": "D’avó",
         "price": 38.9,
         "note": "McDonald’s · 99Food",
-        "url": "https://99app.com/99food/sao-paulo/mcdonalds-hipermercado-davo-avo/5764608921785076831/"
+        "url": "https://99app.com/99food/sao-paulo/mcdonalds-hipermercado-davo-avo/5764608921785076831/",
+        "cityId": "3550308",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Capão Redondo",
+        "cityId": "3550308",
+        "url": "https://99app.com/99food/sao-paulo/mcdonalds-capao-redondo-drive-crd/5764608914424073224/",
+        "price": 32.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Largo do Machado",
+        "cityId": "3304557",
+        "url": "https://99app.com/99food/rio-de-janeiro/mcdonalds-largo-do-machado-lma/5764609554684579280/",
+        "price": 34.5,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Av. das Amoreiras",
+        "cityId": "3509502",
+        "url": "https://99app.com/99food/campinas/mcdonalds-av-das-amoreiras-aad/5764608414324622613/",
+        "price": 33.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Rua Jasmim",
+        "cityId": "3509502",
+        "url": "https://99app.com/99food/campinas/mcdonalds-campinas-rua-jasmim-cja/5764610588349826267/",
+        "price": 35.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Cristiano Machado",
+        "cityId": "3106200",
+        "url": "https://99app.com/99food/belo-horizonte/mcdonalds-cristiano-machado-cmv/5764608433349985477/",
+        "price": 31.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Castelo",
+        "cityId": "3106200",
+        "url": "https://99app.com/99food/belo-horizonte/mcdonalds-castelo-drive-cas/5764608509212361924/",
+        "price": 35.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Boa Vista",
+        "cityId": "4106902",
+        "url": "https://99app.com/99food/curitiba/mcdonalds-curitiba-boa-vista-cbv/5764608497246012736/",
+        "price": 32.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Jardim das Américas",
+        "cityId": "4106902",
+        "url": "https://99app.com/99food/curitiba/mcdonalds-torres-tor/5764609735647824167/",
+        "price": 29.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Rui Barbosa",
+        "cityId": "2611606",
+        "url": "https://99app.com/99food/recife/mcdonalds-recife-drive-rui-barbosa-rui/5764608535355458758/",
+        "price": 37.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Av. T63",
+        "cityId": "5208707",
+        "url": "https://99app.com/99food/goiania/mcdonalds-goiania-av-t63-t63/5764609013208321014/",
+        "price": 31.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
       }
     ]
   },
@@ -615,16 +884,19 @@
     "date": "2026-12-12",
     "offers": [
       {
-        "store": "Prado, Campinas, SP",
+        "store": "Prado",
         "price": 42.9,
         "note": "McDonald’s · 99Food",
-        "url": "https://99app.com/99food/campinas/mcdonalds-prado-campinas-spc/5764608620831179990/"
+        "url": "https://99app.com/99food/campinas/mcdonalds-prado-campinas-spc/5764608620831179990/",
+        "cityId": "3509502",
+        "menuDate": "2026-12-13"
       },
       {
-        "store": "Francisco Morato, SP",
+        "store": "Francisco Morato",
         "price": 49.95,
         "note": "McDonald’s · 99Food",
-        "url": "https://99app.com/99food/sao-paulo/mcdonalds-francisco-morato-frm/5764608326747557725/"
+        "url": "https://99app.com/99food/sao-paulo/mcdonalds-francisco-morato-frm/5764608326747557725/",
+        "cityId": "3516408"
       }
     ]
   },
@@ -639,16 +911,19 @@
     "date": "2026-12-12",
     "offers": [
       {
-        "store": "Presidente Dutra, RJ",
+        "store": "Presidente Dutra",
         "price": 41.9,
         "note": "McDonald’s · 99Food",
-        "url": "https://99app.com/99food/rio-de-janeiro/mcdonalds-rodovia-presidente-dutra-ddg/5764609991928184919/"
+        "url": "https://99app.com/99food/rio-de-janeiro/mcdonalds-rodovia-presidente-dutra-ddg/5764609991928184919/",
+        "cityId": "3305109"
       },
       {
-        "store": "Av. T7, Goiânia, GO",
+        "store": "Av. T7",
         "price": 43.9,
         "note": "McDonald’s · 99Food",
-        "url": "https://99app.com/99food/goiania/mcdonalds-avenida-t7-gt7/5764609416440319258/"
+        "url": "https://99app.com/99food/goiania/mcdonalds-avenida-t7-gt7/5764609416440319258/",
+        "cityId": "5208707",
+        "menuDate": "2026-12-13"
       }
     ]
   },
@@ -663,22 +938,171 @@
     "date": "2026-12-12",
     "offers": [
       {
-        "store": "Suburbana, RJ",
+        "store": "Suburbana",
         "price": 20.9,
         "note": "McDonald’s · 99Food",
-        "url": "https://99app.com/99food/rio-de-janeiro/mcdonalds-suburbana-sub/5764608332338564820/"
+        "url": "https://99app.com/99food/rio-de-janeiro/mcdonalds-suburbana-sub/5764608332338564820/",
+        "cityId": "3304557",
+        "menuDate": "2026-12-13"
       },
       {
-        "store": "Hipermercado Davó, SP",
+        "store": "D’avó",
         "price": 20.9,
         "note": "McDonald’s · 99Food",
-        "url": "https://99app.com/99food/sao-paulo/mcdonalds-hipermercado-davo-avo/5764608921785076831/"
+        "url": "https://99app.com/99food/sao-paulo/mcdonalds-hipermercado-davo-avo/5764608921785076831/",
+        "cityId": "3550308",
+        "menuDate": "2026-12-13"
       },
       {
-        "store": "Francisco Morato, SP",
+        "store": "Francisco Morato",
         "price": 24.95,
         "note": "McDonald’s · 99Food",
-        "url": "https://99app.com/99food/sao-paulo/mcdonalds-francisco-morato-frm/5764608326747557725/"
+        "url": "https://99app.com/99food/sao-paulo/mcdonalds-francisco-morato-frm/5764608326747557725/",
+        "cityId": "3516408"
+      },
+      {
+        "store": "Capão Redondo",
+        "cityId": "3550308",
+        "url": "https://99app.com/99food/sao-paulo/mcdonalds-capao-redondo-drive-crd/5764608914424073224/",
+        "price": 24.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Estrada de Jacarepaguá",
+        "cityId": "3304557",
+        "url": "https://99app.com/99food/rio-de-janeiro/mcdonalds-estrada-de-jacarepagua-drive-ejd/5764613961190999080/",
+        "price": 22.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Largo do Machado",
+        "cityId": "3304557",
+        "url": "https://99app.com/99food/rio-de-janeiro/mcdonalds-largo-do-machado-lma/5764609554684579280/",
+        "price": 28.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Av. das Amoreiras",
+        "cityId": "3509502",
+        "url": "https://99app.com/99food/campinas/mcdonalds-av-das-amoreiras-aad/5764608414324622613/",
+        "price": 23.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Rua Jasmim",
+        "cityId": "3509502",
+        "url": "https://99app.com/99food/campinas/mcdonalds-campinas-rua-jasmim-cja/5764610588349826267/",
+        "price": 23.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Cristiano Machado",
+        "cityId": "3106200",
+        "url": "https://99app.com/99food/belo-horizonte/mcdonalds-cristiano-machado-cmv/5764608433349985477/",
+        "price": 20.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Praça Raul Soares",
+        "cityId": "3106200",
+        "url": "https://99app.com/99food/belo-horizonte/mcdonalds-praca-raul-soares-pso/5764608438911632550/",
+        "price": 27.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Castelo",
+        "cityId": "3106200",
+        "url": "https://99app.com/99food/belo-horizonte/mcdonalds-castelo-drive-cas/5764608509212361924/",
+        "price": 23.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Boa Vista",
+        "cityId": "4106902",
+        "url": "https://99app.com/99food/curitiba/mcdonalds-curitiba-boa-vista-cbv/5764608497246012736/",
+        "price": 23.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Jardim das Américas",
+        "cityId": "4106902",
+        "url": "https://99app.com/99food/curitiba/mcdonalds-torres-tor/5764609735647824167/",
+        "price": 24.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Shopping Center Lapa",
+        "cityId": "2927408",
+        "url": "https://99app.com/99food/salvador/mcdonalds-shopping-center-lapa-cnl/5764608433589060850/",
+        "price": 21.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Graça",
+        "cityId": "2927408",
+        "url": "https://99app.com/99food/salvador/mcdonalds-graca-salvador-gra/5764608526127989974/",
+        "price": 26.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Ondina",
+        "cityId": "2927408",
+        "url": "https://99app.com/99food/salvador/mcdonalds-salvador-ondina-drive-sod/5764608397367051523/",
+        "price": 23.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Clube Português",
+        "cityId": "2611606",
+        "url": "https://99app.com/99food/recife/mcdonalds-clube-portugues-cpo/5764608487934657742/",
+        "price": 25.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Rui Barbosa",
+        "cityId": "2611606",
+        "url": "https://99app.com/99food/recife/mcdonalds-recife-drive-rui-barbosa-rui/5764608535355458758/",
+        "price": 29.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Av. T63",
+        "cityId": "5208707",
+        "url": "https://99app.com/99food/goiania/mcdonalds-goiania-av-t63-t63/5764609013208321014/",
+        "price": 22.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Av. T10",
+        "cityId": "5208707",
+        "url": "https://99app.com/99food/goiania/mcdonalds-goiania-avenida-t10-t10/5764609138588650478/",
+        "price": 21.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Av. T7",
+        "cityId": "5208707",
+        "url": "https://99app.com/99food/goiania/mcdonalds-avenida-t7-gt7/5764609416440319258/",
+        "price": 28.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
       }
     ]
   },
@@ -693,16 +1117,163 @@
     "date": "2026-12-12",
     "offers": [
       {
-        "store": "Suburbana, RJ",
+        "store": "Suburbana",
         "price": 17.9,
         "note": "McDonald’s · 99Food",
-        "url": "https://99app.com/99food/rio-de-janeiro/mcdonalds-suburbana-sub/5764608332338564820/"
+        "url": "https://99app.com/99food/rio-de-janeiro/mcdonalds-suburbana-sub/5764608332338564820/",
+        "cityId": "3304557",
+        "menuDate": "2026-12-13"
       },
       {
-        "store": "Francisco Morato, SP",
+        "store": "Francisco Morato",
         "price": 19.95,
         "note": "McDonald’s · 99Food",
-        "url": "https://99app.com/99food/sao-paulo/mcdonalds-francisco-morato-frm/5764608326747557725/"
+        "url": "https://99app.com/99food/sao-paulo/mcdonalds-francisco-morato-frm/5764608326747557725/",
+        "cityId": "3516408"
+      },
+      {
+        "store": "Capão Redondo",
+        "cityId": "3550308",
+        "url": "https://99app.com/99food/sao-paulo/mcdonalds-capao-redondo-drive-crd/5764608914424073224/",
+        "price": 18.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Largo do Machado",
+        "cityId": "3304557",
+        "url": "https://99app.com/99food/rio-de-janeiro/mcdonalds-largo-do-machado-lma/5764609554684579280/",
+        "price": 23.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Av. das Amoreiras",
+        "cityId": "3509502",
+        "url": "https://99app.com/99food/campinas/mcdonalds-av-das-amoreiras-aad/5764608414324622613/",
+        "price": 18.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Rua Jasmim",
+        "cityId": "3509502",
+        "url": "https://99app.com/99food/campinas/mcdonalds-campinas-rua-jasmim-cja/5764610588349826267/",
+        "price": 18.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Prado",
+        "cityId": "3509502",
+        "url": "https://99app.com/99food/campinas/mcdonalds-prado-campinas-spc/5764608620831179990/",
+        "price": 18.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Cristiano Machado",
+        "cityId": "3106200",
+        "url": "https://99app.com/99food/belo-horizonte/mcdonalds-cristiano-machado-cmv/5764608433349985477/",
+        "price": 17.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Praça Raul Soares",
+        "cityId": "3106200",
+        "url": "https://99app.com/99food/belo-horizonte/mcdonalds-praca-raul-soares-pso/5764608438911632550/",
+        "price": 20.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Castelo",
+        "cityId": "3106200",
+        "url": "https://99app.com/99food/belo-horizonte/mcdonalds-castelo-drive-cas/5764608509212361924/",
+        "price": 17.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Boa Vista",
+        "cityId": "4106902",
+        "url": "https://99app.com/99food/curitiba/mcdonalds-curitiba-boa-vista-cbv/5764608497246012736/",
+        "price": 17.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Jardim das Américas",
+        "cityId": "4106902",
+        "url": "https://99app.com/99food/curitiba/mcdonalds-torres-tor/5764609735647824167/",
+        "price": 18.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Shopping Center Lapa",
+        "cityId": "2927408",
+        "url": "https://99app.com/99food/salvador/mcdonalds-shopping-center-lapa-cnl/5764608433589060850/",
+        "price": 20.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Graça",
+        "cityId": "2927408",
+        "url": "https://99app.com/99food/salvador/mcdonalds-graca-salvador-gra/5764608526127989974/",
+        "price": 22.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Ondina",
+        "cityId": "2927408",
+        "url": "https://99app.com/99food/salvador/mcdonalds-salvador-ondina-drive-sod/5764608397367051523/",
+        "price": 20.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Clube Português",
+        "cityId": "2611606",
+        "url": "https://99app.com/99food/recife/mcdonalds-clube-portugues-cpo/5764608487934657742/",
+        "price": 21.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Rui Barbosa",
+        "cityId": "2611606",
+        "url": "https://99app.com/99food/recife/mcdonalds-recife-drive-rui-barbosa-rui/5764608535355458758/",
+        "price": 22.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Av. T63",
+        "cityId": "5208707",
+        "url": "https://99app.com/99food/goiania/mcdonalds-goiania-av-t63-t63/5764609013208321014/",
+        "price": 18.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Av. T10",
+        "cityId": "5208707",
+        "url": "https://99app.com/99food/goiania/mcdonalds-goiania-avenida-t10-t10/5764609138588650478/",
+        "price": 18.9,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
+      },
+      {
+        "store": "Av. T7",
+        "cityId": "5208707",
+        "url": "https://99app.com/99food/goiania/mcdonalds-avenida-t7-gt7/5764609416440319258/",
+        "price": 24.5,
+        "note": "McDonald’s · 99Food",
+        "menuDate": "2026-12-13"
       }
     ]
   },
@@ -717,16 +1288,18 @@
     "date": "2026-12-12",
     "offers": [
       {
-        "store": "Ragueb Chofi, SP",
+        "store": "Ragueb Chohfi",
         "price": 34.99,
         "note": "Burger King · 99Food",
-        "url": "https://99app.com/99food/sao-paulo/burger-king-ragueb-chofi/5764608078163742482/"
+        "url": "https://99app.com/99food/sao-paulo/burger-king-ragueb-chofi/5764608078163742482/",
+        "cityId": "3550308"
       },
       {
-        "store": "GRU Kubitschek, SP",
+        "store": "Juscelino Kubitschek",
         "price": 34.99,
         "note": "Burger King · 99Food",
-        "url": "https://99app.com/99food/sao-paulo/burger-king-gru-kubitschek/5764608240202288898/"
+        "url": "https://99app.com/99food/sao-paulo/burger-king-gru-kubitschek/5764608240202288898/",
+        "cityId": "3518800"
       }
     ]
   },
@@ -741,16 +1314,18 @@
     "date": "2026-12-12",
     "offers": [
       {
-        "store": "Ragueb Chofi, SP",
+        "store": "Ragueb Chohfi",
         "price": 17.99,
         "note": "Burger King · 99Food",
-        "url": "https://99app.com/99food/sao-paulo/burger-king-ragueb-chofi/5764608078163742482/"
+        "url": "https://99app.com/99food/sao-paulo/burger-king-ragueb-chofi/5764608078163742482/",
+        "cityId": "3550308"
       },
       {
-        "store": "GRU Kubitschek, SP",
+        "store": "Juscelino Kubitschek",
         "price": 17.99,
         "note": "Burger King · 99Food",
-        "url": "https://99app.com/99food/sao-paulo/burger-king-gru-kubitschek/5764608240202288898/"
+        "url": "https://99app.com/99food/sao-paulo/burger-king-gru-kubitschek/5764608240202288898/",
+        "cityId": "3518800"
       }
     ]
   },
@@ -765,16 +1340,18 @@
     "date": "2026-12-12",
     "offers": [
       {
-        "store": "Centro, Poços de Caldas, MG",
+        "store": "Centro",
         "price": 27.5,
         "note": "Subway · 99Food",
-        "url": "https://99app.com/99food/pocos-de-caldas/subway-pc-centro/5764613827182988627/"
+        "url": "https://99app.com/99food/pocos-de-caldas/subway-pc-centro/5764613827182988627/",
+        "cityId": "3151800"
       },
       {
-        "store": "Botucatu, SP",
+        "store": "Botucatu",
         "price": 27.5,
         "note": "Subway · 99Food",
-        "url": "https://99app.com/99food/botucatu/subway-botucatu/5764608578166719805/"
+        "url": "https://99app.com/99food/botucatu/subway-botucatu/5764608578166719805/",
+        "cityId": "3507506"
       }
     ]
   },
@@ -789,16 +1366,18 @@
     "date": "2026-12-12",
     "offers": [
       {
-        "store": "Centro, Poços de Caldas, MG",
+        "store": "Centro",
         "price": 27.5,
         "note": "Subway · 99Food",
-        "url": "https://99app.com/99food/pocos-de-caldas/subway-pc-centro/5764613827182988627/"
+        "url": "https://99app.com/99food/pocos-de-caldas/subway-pc-centro/5764613827182988627/",
+        "cityId": "3151800"
       },
       {
-        "store": "Botucatu, SP",
+        "store": "Botucatu",
         "price": 27.5,
         "note": "Subway · 99Food",
-        "url": "https://99app.com/99food/botucatu/subway-botucatu/5764608578166719805/"
+        "url": "https://99app.com/99food/botucatu/subway-botucatu/5764608578166719805/",
+        "cityId": "3507506"
       }
     ]
   },
@@ -813,16 +1392,18 @@
     "date": "2026-12-12",
     "offers": [
       {
-        "store": "Centro, Poços de Caldas, MG",
+        "store": "Centro",
         "price": 27.5,
         "note": "Subway · 99Food",
-        "url": "https://99app.com/99food/pocos-de-caldas/subway-pc-centro/5764613827182988627/"
+        "url": "https://99app.com/99food/pocos-de-caldas/subway-pc-centro/5764613827182988627/",
+        "cityId": "3151800"
       },
       {
-        "store": "Botucatu, SP",
+        "store": "Botucatu",
         "price": 27.5,
         "note": "Subway · 99Food",
-        "url": "https://99app.com/99food/botucatu/subway-botucatu/5764608578166719805/"
+        "url": "https://99app.com/99food/botucatu/subway-botucatu/5764608578166719805/",
+        "cityId": "3507506"
       }
     ]
   }

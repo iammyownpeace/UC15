@@ -2,6 +2,20 @@
 
 O Comparaê pesquisa preços e permite comparar produtos e lanches. O usuário conclui a compra na loja ou no aplicativo escolhido.
 
+## Site público
+
+[Comparaê](https://comparae-precos-br.remarkableghost8.chatgpt.site) · [Catálogo](https://comparae-precos-br.remarkableghost8.chatgpt.site/produtos/) · [Planos](https://comparae-precos-br.remarkableghost8.chatgpt.site/planos/)
+
+A vitrine de 13/12/2026 tem 9.008 fichas de varejo, com 11.915 ofertas ou referências em 34 lojas. São 2.537 fichas com pelo menos duas lojas e 350 com três ou mais. A cobertura de Delivery é separada e depende da cidade. [Cobertura, pesquisa de lojas e instruções de integração](LOJAS.md). A lista de interesse no Pro é reversível e não gera cobrança.
+
+O acesso público usa um Worker com banco D1 próprio e login opcional da hospedagem. No ambiente local, o servidor usa PostgreSQL incorporado (PGlite), com dados na pasta .comparae/pg no perfil local ou no diretório escolhido em COMPARAE_DATA. Os dados pessoais desses ambientes ficam separados. No site, as metas de preço são avaliadas quando a conta é consultada. O histórico é construído a partir de leituras reais de ofertas configuradas.
+
+### Atualizar o catálogo
+
+Os arquivos components/expanded.json e components/sections.json são as últimas coletas. Para uma nova coleta, execute node lib/expand.mjs e node lib/sections.mjs, respeitando limites das fontes. Confira as falhas e compare os volumes antes de substituir o resultado anterior. A preparação de base com node lib/prepare-catalog.mjs recria components/catalog-extra.json e substitui o catálogo expandido. Para atualizar o catálogo já existente, use o fluxo incremental de LOJAS.md. Depois rode npm test e npm run build. A busca por código usa o GTIN validado. Itens sem GTIN aceitos por SKU continuam separados por loja.
+
+Para preparar uma nova versão pública, defina SITE_URL com a origem acima no build. Execute node lib/stage-site.mjs na raiz, depois node build.mjs dentro de site-public. A pasta site-public é o checkout de publicação do Sites. Preserve .openai/hosting.json e as migrações. O empacotamento seleciona apenas os arquivos públicos e os módulos necessários para consulta. A publicação é uma etapa separada do build.
+
 ## Executar no computador
 
 Com Node.js 22, abra o terminal em `UC15-main/comparae` e execute
@@ -19,14 +33,14 @@ O comando `npm run dev` compila e inicia o servidor. Sempre use um terminal com 
 ## Navegação e manutenção
 
 - A entrada React em `storefront.tsx` controla a navegação, o CEP, os favoritos e a seleção de até quatro produtos. A versão servida oferece endereços como `/produto/iphone-16/`, `/categoria/casa/`, `/comparar/` e `/produtos/`. Os links antigos com `#` continuam funcionando. Busca e favoritos ficam fora do mapa público.
-- As 12 vitrines em Three.js carregam perto da área visível. A configuração em `js/showcases.js` relaciona cada categoria ao seu produto em destaque. O build verifica o vínculo com o catálogo. Arraste o produto central ou use as setas nos controles de rotação. O botão central restaura a posição. Os modelos são ilustrativos e os preços usam a mesma fonte dos cards. As prévias em `assets/vitrines/` e `assets/casa*.webp` funcionam sem WebGL 2.
+- Cada uma das 14 categorias usa foto de produto em js/showcases.js. Galerias em perspectiva permitem navegar entre os produtos de varejo por arrasto, botões ou teclado. A home não repete a galeria Casa após os cards.
 - O catálogo em `components/products.json` reúne fotos, fontes e preços em reais. Registre a data da consulta e use o campo opcional `condition` para destacar condições de pagamento ou de venda nos cards. Uma lista vazia de ofertas indica um produto sem cotação salva. O comando de build também gera `catalogo.html` para acesso sem JavaScript.
 - A vitrine, os cards, os favoritos e a comparação recebem o mesmo catálogo de `components/use-prices.ts`. A diferença é calculada em centavos entre o maior e o menor preço, antes de frete e taxas. O filtro de dois ou mais preços inclui empates. Os resultados de busca livre aparecem separados e são agrupados por código de barras.
 - O título em `components/home.tsx` usa o [TextPressure](components/ui/text-pressure.jsx) do React Bits em “Pague menos.”. A fonte [Roboto Flex](https://fontsource.org/fonts/roboto-flex) é local e usa os eixos de peso, largura e inclinação. `roboto-flex-home.woff2` contém apenas os caracteres desse título. Se o texto mudar, gere um novo subconjunto da fonte original ou use a versão completa no CSS e no build. A [licença OFL](assets/roboto-flex-LICENSE.txt) acompanha a fonte. A animação respeita a preferência por movimento reduzido.
 - A galeria usa `components/ui/closing-tiles-sphere.tsx`. A tipografia DM Sans e as imagens ficam no próprio projeto. A arte do perfil e do compartilhamento é ilustrativa e foi gerada com a ferramenta integrada de imagens. Veja o [prompt da arte](VITRINE.md).
 - O servidor local e a função do Cloudflare usam `functions/api/search.js`. A busca automática é feita ao abrir uma ficha ou confirmar um termo. As lojas são consultadas em paralelo e os resultados são agrupados apenas por código de barras válido. Em caso de falha, as referências datadas e os links externos continuam disponíveis.
-- Para delivery, a consulta depende da unidade e da região. Os links dos cards abrem o cardápio consultado. Confirme preço, frete, taxas e elegibilidade dos descontos no checkout da loja.
-- As sugestões e as correções de digitação são locais. Até cinco buscas ficam no armazenamento da aba. É possível apagá-las com o campo vazio. O perfil é opcional e não autentica uma conta. A página de perfil permite limpar nome, e-mail, favoritos e seleção armazenados neste navegador. O CEP e as coordenadas não são persistidos.
+- No Delivery, a cidade e o estado vêm da lista de municípios, do CEP informado ou da comparação do GPS com as malhas do IBGE no navegador. A seleção dura a sessão da aba. Cada unidade usa um código IBGE em components/products.json. Testes da seleção e das coordenadas em tests/region.test.mjs.
+- As sugestões e as correções de digitação são locais. Até cinco buscas ficam no armazenamento da aba. É possível apagá-las com o campo vazio. O perfil legado só vale para o navegador. Na conta autenticada, o histórico inclui até dez buscas e pode ser apagado pelo usuário. O CEP e as coordenadas não são persistidos.
 
 ## Preços nos cards
 
@@ -35,8 +49,8 @@ Com o servidor em execução, a página consulta `GET /api/prices` ao abrir e a 
 - `url` abre o produto ou a unidade da loja. O build valida domínios em `functions/_shared/catalog-links.js`. O campo opcional `sourceUrl` identifica a fonte de uma cotação indireta na ficha.
 - Para catálogos VTEX, informe o `skuId` no link e os campos `seller` e `ean` do item. A consulta confere o caminho do produto, a variação, o código cadastrado, o vendedor e o estoque.
 - O site mantém os campos de identificação das referências anteriores. A atualização automática usa apenas a API de catálogo. Valores de lista informados por lojas não são histórico de preços.
-- Sem identificador de consulta, o card usa o valor e a data de `components/products.json`. O mesmo vale quando a loja bloqueia a leitura ou não responde. A indicação “Ref.” identifica esses preços. A confirmação de falta de estoque retira o preço da comparação. A versão sem servidor mostra apenas referências.
-- Em 12/12/2026, a consulta automática abrangia 15 ofertas por SKU, código, loja e vendedor. As demais 45 são referências datadas. A revisão manual inclui os cardápios do 99Food, o Duramo SL da adidas, o Galaxy A56 da Shopee via ZIP3 e a ração GranPlus da Magalu vendida por Petz. Ao revisar esses preços, abra as fontes, confira a variação e as condições, atualize o preço e a data e execute o build.
+- Sem identificador de consulta, o card usa o valor e a data do catálogo base ou do arquivo adicional. O mesmo vale quando a loja bloqueia a leitura ou não responde. A indicação “Ref.” identifica esses preços. A confirmação de falta de estoque retira o preço da comparação. A versão sem servidor mostra apenas referências.
+- Em 13/12/2026, o ciclo periódico da base fixa cobre sete ofertas. A verificação sob demanda das demais fichas compatíveis é separada. As referências de cardápio têm datas próprias.
 
 ## Pesquisa e comparação
 
@@ -52,7 +66,7 @@ O build gera os arquivos públicos em `dist/` com base em uma lista explícita. 
 
 O arquivo `.env.example` lista variáveis públicas de build. Exporte as variáveis no terminal ou configure-as no ambiente de build. O script não lê o arquivo automaticamente. Credenciais de APIs ficam somente nas configurações privadas de Functions. O servidor Node local não injeta credenciais. Para testar OAuth use o fluxo de Wrangler abaixo.
 
-Preencha os dados do responsável e o contato de privacidade antes da publicação. Revise as autorizações das imagens. O servidor local lê os arquivos gerados em `dist/`. Repita o build depois de editar o projeto e reinicie o servidor se alterar os cabeçalhos ou as funções.
+Continuam pendentes o contato de privacidade e a identificação do responsável. Revise as autorizações de uso de dados e imagens com cada fornecedor. O servidor local lê os arquivos gerados em `dist/`. Repita o build depois de editar o projeto e reinicie o servidor se alterar os cabeçalhos ou as funções.
 
 ### Domínio, busca e estatísticas
 

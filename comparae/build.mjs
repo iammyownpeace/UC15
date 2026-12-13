@@ -1,3 +1,5 @@
+import {selectedProduct} from "./js/retail.js";
+import {catalogs} from "./functions/_shared/vtex.js";
 import { build, transform } from "esbuild";
 import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
@@ -6,25 +8,27 @@ import { showcases, poster, thumbnail } from "./js/showcases.js";
 import { publish } from "./lib/publish.mjs";
 
 const catalog = JSON.parse(await readFile("components/products.json", "utf8"));
-checkCatalog(catalog);
+const extended=JSON.parse(await readFile("components/catalog-extra.json","utf8"));
+const complete=[...catalog,...extended];
+checkCatalog(complete);
+for(const p of extended){
+ const img=new URL(p.photo);
+ if(!catalogs.some(c=>img.origin==="https://"+c.cdn+".vteximg.com.br")||!/^\/arquivos\/ids\/\d+-480-480\//.test(img.pathname)||!Object.hasOwn(showcases,p.cat))throw Error("Item inválido "+p.id);
+}
+const packed=extended.map(selectedProduct).filter(Boolean).map(p=>[p.id,p.cat,p.name,p.detail,p.search,p.photo,p.date,p.offers.map(({store,price,url,note,gtin,...metadata})=>[store,price,url,note,...(Object.keys(metadata).length?[metadata]:[])]),p.brand||"",p.offers.findIndex(o=>o.url===p.credit)]);
+await writeFile("assets/catalog-extra.js","window.ComparaeExtra="+JSON.stringify(packed)+";");
+console.log("Catálogo",complete.length,"produtos",complete.reduce((n,p)=>n+p.offers.length,0),"ofertas");
 for (const p of catalog) if (!Object.hasOwn(showcases, p.cat)) throw Error("Categoria inválida em " + p.id);
 for (const [id, { product }] of Object.entries(showcases)) {
-  if (!catalog.some((p) => p.cat === id && p.id === product))
+  if (!complete.some((p) => p.cat === id && p.id === product))
     throw Error("Produto inválido na vitrine " + id);
 }
 
-await build({
-  entryPoints: ["components/room-model.js"],
-  outfile: "assets/casa.js",
-  bundle: true,
-  format: "iife",
-  globalName: "ComparaeRoom",
-  minify: true,
-  legalComments: "eof",
-});
+
 
 await build({
   entryPoints: ["storefront.tsx"],
+  loader:{".svg":"dataurl"},
   outfile: "assets/comparae.js",
   bundle: true,
   minify: true,
@@ -39,7 +43,15 @@ const escape = (text) =>
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
 const link = (url) => (new URL(url).protocol === "https:" ? escape(url) : "#");
-const list = catalog
+const visible = catalog.map(selectedProduct).filter(Boolean).map(p=>p.cat==="delivery"?{...p,offers:[]}:p);
+for (const p of catalog) {
+  if(visible.some(item=>p.id===item.id)) continue;
+  // Keep old links usable without serving stale, unselected retailers.
+  const dir="dist/produto/"+p.id+"/";
+  await mkdir(dir,{recursive:true});
+  await writeFile(dir+"index.html", '<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Comparaê</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=/categoria/'+p.cat+'/"><a href="/categoria/'+p.cat+'/">Ver produtos da categoria</a></html>');
+}
+const list = visible
   .map(
     (
       p,
@@ -68,11 +80,14 @@ const files = new Set([
   "js/cadastro.js",
   "js/connect-mercadolivre.js",
   "assets/comparae.js",
+  "assets/catalog-extra.js",
   "assets/comparae.css",
-  "assets/casa.js",
-  ...Object.keys(showcases).flatMap((id) => [poster(id), poster(id, true), thumbnail(id)]),
+  "assets/municipios.json",
+
+  ...Object.keys(showcases).map(thumbnail),
   "assets/closing-tiles.css",
   "assets/favicon.svg",
+  "assets/unavailable.svg",
   "assets/vitrine.webp",
   "assets/roboto-flex-home.woff2",
   "assets/roboto-flex-LICENSE.txt",
@@ -104,7 +119,7 @@ const compact = await transform(css.join("\n").replace('@charset "UTF-8";', ""),
   minify: true,
 });
 await writeFile("dist/css/storefront.css", compact.code);
-await publish(catalog);
+await publish(visible);
 // Preserve links to the former combined fashion category.
 await mkdir("dist/categoria/moda", { recursive: true });
 await writeFile(

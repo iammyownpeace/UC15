@@ -1,8 +1,10 @@
-import products from "../../components/products.json" with { type: "json" };
+import {selectedProduct} from "../../js/retail.js";
+import raw from "../../components/products.json" with { type: "json" };
 import { catalogData } from "../_shared/vtex.js";
 import { checkCatalog } from "../_shared/catalog-links.js";
 import { jsonResponse } from "../_shared/mercadolivre.js";
 
+const products = raw.map(selectedProduct).filter(Boolean);
 checkCatalog(products);
 // No user-supplied URL, query, address or credentials go to a merchant.
 const listings = products.flatMap(({ id, offers }) =>

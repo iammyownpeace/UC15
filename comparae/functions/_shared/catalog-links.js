@@ -1,5 +1,7 @@
 // Every price has a specific destination. A price research site is never the purchase URL.
+import {catalogs} from "./vtex.js";
 const storefronts = {
+  ...Object.fromEntries(catalogs.map(s=>[s.name,[s.host]])),
   Amazon: ["www.amazon.com.br"],
   "KaBuM!": ["www.kabum.com.br"],
   Carrefour: ["www.carrefour.com.br"],
@@ -17,7 +19,11 @@ const storefronts = {
   "Drogarias Pacheco": ["www.drogariaspacheco.com.br"],
   "Drogaria São Paulo": ["www.drogariasaopaulo.com.br"],
   "Saldão da Informática": ["www.saldaodainformatica.com.br"],
+  "C&A":["www.cea.com.br"],"Ri Happy":["www.rihappy.com.br"],"Livrarias Curitiba":["www.livrariascuritiba.com.br"],"Drogaria Venancio":["www.drogariavenancio.com.br"],
   Cobasi: ["www.cobasi.com.br"],
+  "Alô Bebê":["www.alobebe.com.br"], "PBKids":["www.pbkids.com.br"], "Época Cosméticos":["www.epocacosmeticos.com.br"],
+  "Chilli Beans":["loja.chillibeans.com.br"],
+  Motorola:["www.motorola.com.br"],"Authentic Feet":["www.authenticfeet.com.br"],
   Hering: ["www.hering.com.br"],
   Karsten: ["www.karsten.com.br"],
   "Loja Plasútil": ["www.lojaplasutil.com.br"],

@@ -2,7 +2,8 @@
 export const showcases = {
   casa: {
     name: "Casa",
-    product: "chair",
+    product: "air-fryer",
+    photo: "assets/airfryer-philips.jpg",
     api: "home",
     ink: "#251f1a",
     tint: "#efe7da",
@@ -12,6 +13,7 @@ export const showcases = {
   eletronicos: {
     name: "Eletrônicos",
     product: "jbl",
+    photo: "assets/jbl-tune-520bt-cutout.png",
     api: "technology",
     ink: "#152557",
     tint: "#dce8ff",
@@ -20,7 +22,8 @@ export const showcases = {
   },
   acessorios: {
     name: "Acessórios",
-    product: "watch",
+    product: "gtin-07909788168793",
+    photo: "assets/categorias/acessorios.jpg",
     api: "fashion",
     ink: "#492a20",
     tint: "#f5e2ce",
@@ -29,7 +32,8 @@ export const showcases = {
   },
   roupas: {
     name: "Roupas",
-    product: "hering",
+    product: "gtin-04573690043702",
+    photo: "assets/categorias/roupas.jpg",
     api: "fashion",
     ink: "#5c2038",
     tint: "#f8dce5",
@@ -39,6 +43,7 @@ export const showcases = {
   celulares: {
     name: "Celulares",
     product: "iphone-16",
+    photo: "assets/iphone-16.webp",
     api: "technology",
     ink: "#272063",
     tint: "#e5e1ff",
@@ -48,6 +53,7 @@ export const showcases = {
   games: {
     name: "Games",
     product: "ps5",
+    photo: "assets/ps5-digital-console.webp",
     api: "technology",
     ink: "#0c403e",
     tint: "#d4f1e8",
@@ -56,7 +62,8 @@ export const showcases = {
   },
   calcados: {
     name: "Calçados",
-    product: "duramo",
+    product: "gtin-04571633846847",
+    photo: "assets/categorias/calcados.jpg",
     api: "fashion",
     ink: "#123846",
     tint: "#d3eaf1",
@@ -66,6 +73,7 @@ export const showcases = {
   beleza: {
     name: "Beleza",
     product: "malbec",
+    photo: "assets/malbec.jpg",
     api: "beauty",
     ink: "#5b2034",
     tint: "#f1dce4",
@@ -75,6 +83,7 @@ export const showcases = {
   informatica: {
     name: "Informática",
     product: "thinkbook",
+    photo: "assets/thinkbook-14.webp",
     api: "technology",
     ink: "#172941",
     tint: "#dee5f1",
@@ -84,6 +93,7 @@ export const showcases = {
   delivery: {
     name: "Delivery",
     product: "big-mac",
+    photo: "assets/big-mac.png",
     api: "food",
     ink: "#65200d",
     tint: "#ffe2c3",
@@ -93,15 +103,37 @@ export const showcases = {
   pets: {
     name: "Pets",
     product: "granplus",
+    photo: "assets/granplus-catfood.webp",
     api: "pets",
     ink: "#3c2b12",
     tint: "#ffedb7",
     typeSize: 32,
     angle: 0.28,
   },
+  livros: {
+    name: "Livros",
+    product: "gtin-09788595086357",
+    photo: "assets/categorias/livros.jpg",
+    api: "books",
+    ink: "#293059",
+    tint: "#dfe4ff",
+    typeSize: 23,
+    angle: -0.36,
+  },
+  brinquedos: {
+    name: "Brinquedos",
+    product: "gtin-07899525675656",
+    photo: "assets/categorias/brinquedos.jpg",
+    api: "toys",
+    ink: "#65254b",
+    tint: "#ffe0e7",
+    typeSize: 12.5,
+    angle: 0.24,
+  },
   bebe: {
     name: "Bebê",
-    product: "pampers",
+    product: "gtin-09001616244100",
+    photo: "assets/categorias/bebe.jpg",
     api: "baby",
     ink: "#0b4a4f",
     tint: "#d4f1f3",
@@ -110,6 +142,5 @@ export const showcases = {
   },
 };
 
-export const poster = (id, mobile = false) =>
-  "assets/" + (id === "casa" ? id : "vitrines/" + id) + (mobile ? "-mobile" : "") + ".webp";
-export const thumbnail = (id) => "assets/vitrines/" + id + "-icon.webp";
+export const thumbnail = (id) => showcases[id].photo;
+export const poster = thumbnail;

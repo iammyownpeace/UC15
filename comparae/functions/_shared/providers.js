@@ -1,12 +1,15 @@
+import { eligibleSeller, popularStore } from "../../js/retail.js";
+import {createPartnerProviders} from "./partners.js";
 import { vtexProviders } from "./vtex.js";
 import { integrationReady } from "./mercadolivre.js";
 import { searchMercadoLivre } from "./meli-search.js";
 import { compareOffers } from "./identity.js";
 
 export function providers(env) {
-  if (!integrationReady(env)) return vtexProviders;
+  const all=[...vtexProviders,...createPartnerProviders()].filter(p=>popularStore(p.name));
+  if (!integrationReady(env)) return all;
   return [
-    ...vtexProviders,
+    ...all,
     {
       name: "Mercado Livre",
       personalized: true,
@@ -59,7 +62,7 @@ export function createSearch({
       .then((items) => {
         if (!Array.isArray(items)) throw Error("invalid_response");
         const checkedAt = new Date(now()).toISOString();
-        return items.map((item) => ({ ...item, checkedAt }));
+        return items.map((item) => provider.feed?item:({ ...item, checkedAt }));
       })
       .catch((error) => {
         if (Number.isFinite(error?.cooldown)) paused.set(provider.name, now() + error.cooldown);
@@ -89,7 +92,7 @@ export function createSearch({
     );
     const unavailable = sources.filter((_, i) => results[i].status === "rejected");
     const items = compareOffers(
-      results.flatMap((r) => (r.status === "fulfilled" ? r.value : [])),
+      results.flatMap((r) => (r.status === "fulfilled" ? r.value.filter(i=>eligibleSeller(i.seller) && (!i.expires||i.expires>now())) : [])),
       query,
     );
     return { sources, unavailable, items, fetchedAt: new Date(now()).toISOString() };

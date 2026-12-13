@@ -221,6 +221,7 @@ function bebe(main, left, right) {
 }
 
 const arrange = {
+ livros,brinquedos,
   celulares,
   eletronicos,
   games,
@@ -249,4 +250,38 @@ export function display(scene, id) {
     shade(root, 0, 0, size.x * 1.12, Math.max(size.z, 0.47), 0.44);
   }
   return { main, side, right };
+}
+
+// Two original, illustrative displays for the book and toy departments.
+function livros(main,left,right) {
+  const gold=finish(0xffbd53,.19),paper=finish(0xfff1d5),blue=finish(0x273e89),red=finish(0xeb644f),teal=finish(0x178280);
+  function book(g,m){
+    block(g,paper,[1.47,2.041,.304],[0,1.075,0],.029);
+    for(const s of sides)block(g,m,[1.557,2.135,.06],[0,1.074,s*.174],.028);
+    block(g,m,[.149,2.136,.408],[-.736,1.073,0],.068);
+    for(const y of [.18,.28,1.858,1.958])block(g,gold,[.157,.031,.421],[-.736,y,0],.014)
+  }
+  book(main,blue);
+  print(main,ctx=>{
+    ctx.fillStyle="#ffdd88";ctx.font="bold 11px Georgia";ctx.fillText("O PEQUENO",50,19);ctx.fillText("PRÍNCIPE",50,32);
+    for(let i=0;i<19;i++){ctx.beginPath();ctx.arc(8+(i*17)%84,40+(i*11)%57,i%3===0?1:.45,0,pi*2);ctx.fill()}
+    ctx.beginPath();ctx.ellipse(50,68,25,18,0,0,pi*2);ctx.fill();
+    ctx.strokeStyle="#ff8e76";ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(50,68,40,8,-.28,0,pi*2);ctx.stroke()
+  },1.32,1.92,.048,1.072,.21);
+  [teal,red,gold].forEach((m,i)=>{const row=group(left,0,.196+i*.36,-.88);book(row,m);row.scale.setScalar(.875);row.rotation.set(pi/2,i*.1,0,"YXZ")});
+  for(const s of sides){const row=group(right,s*.245,0,0);book(row,s===1?teal:red);row.scale.setScalar(s===1?.74:.66);row.rotation.y=-1.18}
+}
+function brinquedos(main,left,right){
+ const plush=finish(0xf3a756),pink=finish(0xfb659e),blue=finish(0x3773de),mint=finish(0x31beac),cream=finish(0xfff5d7),yellow=finish(0xffcb42);
+ const toy=group(main,0,1.079,0);toy.rotation.x=-.23;
+ ring(toy,plush,0,0,0,.693,.389);
+ ring(toy,pink,0,0,.131,.70,.362);
+ for(let i=0;i<42;i++){
+   const a=i*2.399, r=.47+(i%7)*.078;
+   const z=.134+Math.sqrt(.362**2-(r-.7)**2);
+   block(toy,[cream,blue,yellow,mint][i%4],[.04,.129,.059],[Math.sin(a)*r,Math.cos(a)*r,z],.019).rotation.z=i;
+ }
+ for(let i=0;i<3;i++)block(left,[pink,blue,yellow][i],[.598,.598,.598],[(i%2-.5)*.645,.304+Math.floor(i/2)*.6,0],.09);
+ oval(right,mint,0,.69,0,.69,.69,.69);
+ for(const k of [-1,0,1])ring(right,cream,0,.69,0,.682,.025).rotation.y=k*pi/3;
 }

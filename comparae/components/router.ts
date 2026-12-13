@@ -80,7 +80,7 @@ export function setMetadata(route: string) {
     ['name="description"', info.description],
     ['property="og:description"', info.description],
     ['property="og:title"', info.title],
-    ['property="og:image"', local ? info.image : origin + "/" + info.image],
+    ['property="og:image"', local || info.image.startsWith("https://") ? info.image : origin + "/" + info.image],
     ['property="og:url"', origin + address],
   ])
     document.querySelector("meta[" + selector + "]")?.setAttribute("content", value);

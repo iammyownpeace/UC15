@@ -1,237 +1,161 @@
-import {
-  ChevronLeft,
-  ChevronRight,
-  ArrowRight,
-  ArrowUpRight,
-  RotateCcw,
-  RotateCw,
-  MoveHorizontal,
-} from "lucide-react";
-import { type CSSProperties, useEffect, useRef, useState } from "react";
-import { categories, category, money, outside, safeUrl, useShop } from "./catalog";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useState, useRef, type CSSProperties } from "react";
+import { categories, category, useShop, type Product } from "./catalog";
+import { PriceList } from "./price-list";
 import { hrefFor } from "./router";
-import { quoteDate } from "./use-prices";
-import { poster } from "../js/showcases";
+import { profile } from "../js/selection";
 import "./room.css";
 
-type View = { rotate: (angle: number) => void; reset: () => void; dispose: () => void };
-type Room = { mount: (canvas: HTMLCanvasElement, categoryId: string) => View };
-declare global {
-  interface Window {
-    ComparaeRoom?: Room;
-  }
-}
-let loading: Promise<Room> | undefined;
-function loadModel() {
-  if (!loading)
-    loading = new Promise<Room>((resolve, reject) => {
-      const script = document.createElement("script");
-      script.src = "assets/casa.js";
-      script.onload = () => (window.ComparaeRoom ? resolve(window.ComparaeRoom) : reject());
-      script.onerror = () => {
-        loading = undefined;
-        reject();
-      };
-      document.head.append(script);
-    });
-  return loading;
-}
-
-function Scene({
-  section,
-  detail,
-  home,
-}: {
-  section: (typeof categories)[number];
-  detail: boolean;
-  home: boolean;
-}) {
-  const { catalog } = useShop();
-  const p = catalog.find((item) => item.id === section.product && item.cat === section.id);
-  const quote = p?.offers[0];
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const viewer = useRef<View | null>(null);
-  const [ready, setReady] = useState(false);
-  const drag = useRef<{ id: number; x: number } | null>(null);
-  useEffect(() => {
-    const surface = canvas.current;
-    if (!surface) return;
-    let active = true;
-    if (!window.IntersectionObserver || !window.ResizeObserver || !window.WebGL2RenderingContext) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        observer.disconnect();
-        loadModel()
-          .then((model) => {
-            if (!active) return;
-            viewer.current = model.mount(surface, section.id);
-            setReady(true);
-          })
-          .catch(() => {
-            if (active) setReady(false);
-          });
-      },
-      { rootMargin: "220px" },
-    );
-    observer.observe(surface);
-    function lost() {
-      setReady(false);
-    }
-    surface.addEventListener("webglcontextlost", lost);
-    return () => {
-      active = false;
-      surface.removeEventListener("webglcontextlost", lost);
-      observer.disconnect();
-      viewer.current?.dispose();
-      viewer.current = null;
-    };
-  }, [section.id]);
+// The perspective carousel moves complete product photographs, retaining real proportions.
+function Showcase({ section, items }: { section: (typeof categories)[number]; items: Product[] }) {
+  const [current, show] = useState(0);
+  const drag = useRef<{ x: number; y: number; id: number } | null>(null);
+  const n = items.length;
+  const index = current % n;
+  const p = items[index];
   if (!p) return null;
-  const turn = (direction: number) => viewer.current?.rotate((Math.PI / 4) * direction);
+  const step = (offset: number) => show((i) => (i + offset + n) % n);
   return (
     <section
-      className="room"
-      style={
-        {
-          "--coffee": section.ink,
-          "--paper": section.tint,
-          "--size": section.typeSize + "cqw",
-        } as CSSProperties
-      }
-      aria-label={"Vitrine de " + section.name}
+      className={"photo-display " + section.id}
+      aria-label={"Destaques de " + section.name}
+      style={{ "--paper": section.tint, "--coffee": section.ink } as CSSProperties}
     >
-      <div className="room-scene" data-ready={ready}>
-        <div className="room-title" aria-hidden="true">
-          {section.name.toLocaleLowerCase("pt-BR")}
-          <span>.</span>
-        </div>
-        <picture>
-          <source media="(max-width: 740px)" srcSet={poster(section.id, true)} />
-          <img className="room-poster" loading="lazy" decoding="async" alt="" src={poster(section.id)} />
-        </picture>
-        <canvas
-          ref={canvas}
-          role="img"
-          aria-label={"Modelo ilustrativo de " + p.name + " no centro da vitrine de " + section.name}
-          onPointerDown={(e) => {
-            if (!ready || e.button !== 0 || !e.isPrimary) return;
-            drag.current = { id: e.pointerId, x: e.clientX };
-            e.currentTarget.setPointerCapture(e.pointerId);
-          }}
-          onPointerMove={(e) => {
-            const point = drag.current;
-            if (!point || point.id !== e.pointerId) return;
-            viewer.current?.rotate(
-              ((e.clientX - point.x) * Math.PI * 2) / Math.min(560, e.currentTarget.clientWidth),
+      <div
+        className="photo-stage"
+        role="group"
+        tabIndex={n > 1 ? 0 : -1}
+        aria-label="Galeria de produtos"
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+            e.preventDefault();
+            step(e.key === "ArrowRight" ? 1 : -1);
+          }
+        }}
+        onPointerDown={(e) => {
+          if (!e.isPrimary || e.button !== 0 || n < 2 || (e.target as Element).closest("button")) return;
+          drag.current = { x: e.clientX, y: e.clientY, id: e.pointerId };
+          e.currentTarget.setPointerCapture(e.pointerId);
+        }}
+        onPointerCancel={() => (drag.current = null)}
+        onPointerUp={(e) => {
+          const point = drag.current;
+          drag.current = null;
+          if (!point || point.id !== e.pointerId) return;
+          const dx = e.clientX - point.x;
+          if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(e.clientY - point.y)) step(dx < 0 ? 1 : -1);
+        }}
+      >
+        <div className="photo-orbit">
+          {items.map((item, i) => {
+            const position = (i - index + n) % n;
+            const offset = position > n / 2 ? position - n : position;
+            return (
+              <div
+                className="photo-face"
+                key={item.id}
+                data-active={!offset}
+                aria-hidden={!!offset}
+                style={{ "--slot": offset } as CSSProperties}
+              >
+                <img
+                  src={item.id === section.product ? section.photo : item.photo}
+                  alt={item.name}
+                  draggable={false}
+                  referrerPolicy="no-referrer"
+                  loading={offset ? "lazy" : "eager"}
+                  onError={(e) => {
+                    e.currentTarget.src = "assets/unavailable.svg";
+                  }}
+                />
+              </div>
             );
-            point.x = e.clientX;
-          }}
-          onLostPointerCapture={() => {
-            drag.current = null;
-          }}
-        />
-        {ready && (
-          <div
-            className="room-dial"
-            role="group"
-            aria-label="Girar o produto central"
-            onKeyDown={(e) => {
-              if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-                e.preventDefault();
-                turn(e.key === "ArrowLeft" ? -1 : 1);
-              }
-              if (e.key === "Home") {
-                e.preventDefault();
-                viewer.current?.reset();
-              }
-            }}
-          >
-            <button aria-label="Girar para a esquerda" onClick={() => turn(-1)}>
-              <RotateCcw size={18} />
+          })}
+        </div>
+        {n > 1 && (
+          <div className="photo-controls">
+            <button aria-label="Produto anterior" onClick={() => step(-1)}>
+              <ChevronLeft />
             </button>
-            <button
-              onClick={() => viewer.current?.reset()}
-              title="Voltar à posição inicial"
-              aria-label="Voltar à posição inicial"
-            >
-              360°
-            </button>
-            <button aria-label="Girar para a direita" onClick={() => turn(1)}>
-              <RotateCw size={18} />
+            <div aria-hidden="true">
+              {items.map((item, i) => (
+                <i key={item.id} className={i === index ? "chosen" : ""} />
+              ))}
+            </div>
+            <button aria-label="Próximo produto" onClick={() => step(1)}>
+              <ChevronRight />
             </button>
           </div>
         )}
-        {ready && (
-          <span className="room-hint">
-            <MoveHorizontal size={17} /> Arraste para girar
-          </span>
-        )}
       </div>
-      <div className="room-info">
-        <div>
-          <h2>{detail ? p.name : <a href={hrefFor("produto/" + p.id)}>{p.name}</a>}</h2>
-          <p>
-            Modelo ilustrativo ·{" "}
-            {section.id === "delivery" ? "preço do sanduíche avulso" : "confira os detalhes na loja"}
-          </p>
-        </div>
-        {quote && (
-          <a className="room-price" href={safeUrl(quote.url)} {...outside}>
-            <strong>
-              {money(quote.price)} <ArrowUpRight size={18} />
-            </strong>
-            <small>
-              {[quote.store, quote.condition?.split(" · ")[0], quoteDate(p, quote)]
-                .filter(Boolean)
-                .join(" · ")}
-            </small>
-          </a>
-        )}
-        <a className="primary" href={hrefFor(detail || home ? "categoria/" + section.id : "produto/" + p.id)}>
-          {detail || home ? "Ver categoria" : "Ver produto"} <ArrowRight size={17} />
+      <div className="photo-spec" aria-live="polite">
+        <span className="eyeline">
+          {p.cat === "delivery"
+            ? p.detail.split(" · ")[0]
+            : p.offers.length > 1
+              ? "Compare nas lojas"
+              : "Em destaque"}
+        </span>
+        <h2>
+          <a href={hrefFor("produto/" + p.id)}>{p.name}</a>
+        </h2>
+        <PriceList p={p} />
+        <a className="link-action" href={hrefFor("produto/" + p.id)}>
+          Ver detalhes
         </a>
       </div>
     </section>
   );
 }
 
-export function Room({ categoryId, detail = false }: { categoryId?: string; detail?: boolean }) {
-  const [current, setCurrent] = useState("casa");
-  const section = category(categoryId ?? current);
+export function Room({ categoryId }: { categoryId: string }) {
+  const { catalog, address } = useShop();
+  const section = category(categoryId);
   if (!section) return null;
   const index = categories.indexOf(section);
-  const home = !categoryId;
   const control = (step: number) => {
     const dest = categories[(index + step + categories.length) % categories.length];
-    const title = (step > 0 ? "Próxima categoria, " : "Categoria anterior, ") + dest.name;
-    const arrow = step > 0 ? <ChevronRight size={20} /> : <ChevronLeft size={20} />;
-    return home ? (
-      <button aria-label={title} title={dest.name} onClick={() => setCurrent(dest.id)}>
-        {arrow}
-      </button>
-    ) : (
-      <a aria-label={title} title={dest.name} href={hrefFor("categoria/" + dest.id)}>
-        {arrow}
+    return (
+      <a
+        aria-label={(step < 0 ? "Categoria anterior, " : "Próxima categoria, ") + dest.name}
+        title={dest.name}
+        href={hrefFor("categoria/" + dest.id)}
+      >
+        {step < 0 ? <ChevronLeft size={20} /> : <ChevronRight size={20} />}
       </a>
     );
   };
+  const products = catalog.filter((p) => p.cat === categoryId && p.offers.length);
+  const seen = new Set<string>();
+  const score = (p: Product) =>
+    Number(p.offers.length > 1 && p.offers.some((o) => o.price > p.offers[0].price)) * 6 +
+    Number(p.id === section.product) * 3 +
+    Number(p.offers.length > 1) * 10 +
+    Math.min(4, p.offers.length) +
+    Number(p.photo.startsWith("assets/")) * 2;
+  const items = products
+    .sort((a, b) => score(b) - score(a))
+    .filter((p) => {
+      const { shape } = profile(p);
+      if (seen.size >= 5 || seen.has(shape)) return false;
+      seen.add(shape);
+      return true;
+    });
   return (
-    <div className={home || detail ? "showcase block" : "showcase"}>
-      {!detail && (
-        <div className="section-title showcase-heading">
-          {home ? <h2>Vitrines em 3D</h2> : <h1>{section.name}</h1>}
-          <nav className="showcase-nav" aria-label="Trocar de categoria">
-            <span aria-live="polite" aria-atomic="true">
-              <span className="showcase-name">{section.name} </span>
-              {String(index + 1).padStart(2, "0")} / {categories.length}
-            </span>
-            {control(-1)}
-            {control(1)}
-          </nav>
+    <div className="showcase">
+      <div className="section-title showcase-heading">
+        <h1>{section.name}</h1>
+        <nav className="showcase-nav" aria-label="Trocar de categoria">
+          {control(-1)}
+          {control(1)}
+        </nav>
+      </div>
+      {!!items.length && categoryId !== "delivery" && <Showcase section={section} items={items} />}
+      {categoryId === "delivery" && !address.city && (
+        <div className="food-photo" aria-hidden>
+          <img src={section.photo} alt="" />
         </div>
       )}
-      <Scene key={section.id} section={section} detail={detail} home={home} />
     </div>
   );
 }

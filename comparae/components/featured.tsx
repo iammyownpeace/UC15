@@ -146,7 +146,7 @@ function PriceWave() {
 
 export function Featured() {
   const { catalog } = useShop();
-  const slides = ["iphone-16", "ps5", "jbl"].map((id) => catalog.find((p) => p.id === id)!);
+  const slides = ["iphone-16", "jbl", "granplus"].map((id) => catalog.find((p) => p.id === id)!);
   const [index, setIndex] = useState(0);
   const p = slides[index];
   const step = (direction: number) =>

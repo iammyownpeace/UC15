@@ -110,11 +110,6 @@ export function providersFor(query, currentLocation, requestedCategory = "") {
           url: `https://www.google.com/search?q=${encodeURIComponent(`${query} 99Food ${place}`.trim())}`,
         },
         {
-          name: "Keeta",
-          detail: "Busca web de ofertas e restaurantes; confirme no app.",
-          url: `https://www.google.com/search?q=${encodeURIComponent(`${query} Keeta ${place}`.trim())}`,
-        },
-        {
           name: "Restaurantes próximos",
           detail: currentLocation.coords
             ? "Mapa centrado na localização autorizada."
@@ -380,7 +375,7 @@ export function providersFor(query, currentLocation, requestedCategory = "") {
       ],
     };
 
-    return [...providers, ...(categoryProviders[category] || [])];
+    return [...providers.filter(p=>["Mercado Livre","Amazon Brasil","Shopee","Magazine Luiza","Casas Bahia"].includes(p.name)), ...(categoryProviders[category] || [])];
   }
 
   return storeSearches(query, requestedCategory);

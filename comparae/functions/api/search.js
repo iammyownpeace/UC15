@@ -1,3 +1,4 @@
+import {barcode} from "../_shared/identity.js";
 import { jsonResponse } from "../_shared/mercadolivre.js";
 import { providers, search } from "../_shared/providers.js";
 
@@ -86,7 +87,7 @@ export async function onRequestPost(context) {
   }
 
   const result = await search(providers(env ?? {}), {
-    query: query.replace(/\s+/g, " "),
+    query: barcode(query)||query.replace(/\s+/g, " "),
     category: body.category ?? "general",
     cep,
   });

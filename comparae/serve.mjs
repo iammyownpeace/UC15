@@ -1,3 +1,6 @@
+import {commercial,commercialSQL} from "./functions/_shared/partners.js";
+import {itemRequest} from "./functions/_shared/item.js";
+import {itemIndex,recordPrices} from "./lib/database.mjs";
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { Readable } from "node:stream";
@@ -11,6 +14,7 @@ const origin = "http://127.0.0.1:8789";
 const types = {
   html: "text/html; charset=utf-8",
   js: "text/javascript; charset=utf-8",
+  json: "application/json; charset=utf-8",
   css: "text/css; charset=utf-8",
   png: "image/png",
   jpg: "image/jpeg",
@@ -37,10 +41,20 @@ createServer({ requestTimeout: 15000, headersTimeout: 10000 }, async (req, res) 
     if (target.origin !== "http://" + host) return res.writeHead(400).end();
     const { pathname } = target;
     if(/^\/api\/(?:account|history|assistant|admin)$/.test(pathname))return await platform.handle(req,res,target);
-    const methods = { "/api/prices": "GET", "/api/search": "POST" };
+    const methods = { "/api/comercial":"POST", "/api/item":"POST", "/api/prices": "GET", "/api/search": "POST" };
     if (Object.hasOwn(methods, pathname) && req.method !== methods[pathname]) {
       res.setHeader("Allow", methods[pathname]);
       return await sendJson(jsonResponse({ error: "method_not_allowed" }, 405));
+    }
+    if(pathname==="/api/comercial"){
+      const request=new Request(target,{method:"POST",headers:req.headers,body:Readable.toWeb(req),duplex:"half"});
+      const db=await platform.ready;
+      const execute=(name,args)=>{let n=0;return db.query(commercialSQL[name].replace(/\?/g,()=>"$"+(++n)),args)};
+      return await sendJson(await commercial(request,process.env.PARTNER_SECRET,{click:(...args)=>execute("click",args),convert:(...args)=>execute("convert",args),report:async()=>(await execute("report",[])).rows}));
+    }
+    if(pathname==="/api/item"){
+      const request=new Request(target,{method:"POST",headers:req.headers,body:Readable.toWeb(req),duplex:"half"});
+      return await sendJson(await itemRequest(request,itemIndex,async results=>recordPrices(await platform.ready,results)));
     }
     if (pathname === "/api/prices" && req.method === "GET") {
       const reply = jsonResponse(await platform.refresh());
@@ -59,7 +73,7 @@ createServer({ requestTimeout: 15000, headersTimeout: 10000 }, async (req, res) 
       await sendJson(reply);
       return;
     }
-    const file = pathname.endsWith("/") ? pathname + "index.html" : pathname;
+    const file = /^\/produto\/(?:gtin-\d{14}|cea-\d+)\/$/.test(pathname)?"/index.html": pathname.endsWith("/") ? pathname + "index.html" : pathname;
     if (
       !["GET", "HEAD"].includes(req.method) ||
       !/^\/(?:[\w-]+\.html|(?:produtos|comparar|como-funciona|planos|conta|alertas|ferramentas|orcamento|carrinho|lens|setup|ia|lojas|painel|(?:produto|categoria)\/[\w-]+)\/index\.html|(?:robots|llms)\.txt|sitemap\.xml|(?:js|css|assets)\/(?:[\w-]+\/)*[\w.-]+)$/.test(

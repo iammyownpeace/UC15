@@ -65,9 +65,22 @@ O diretório de trabalho é `UC15-main/comparae`. Não houve publicação, alter
 
 A busca local funciona sem configuração privada. Para Mercado Livre, faltam `MELI_APP_ID`, `MELI_CLIENT_SECRET`, `MELI_REDIRECT_URI`, `MELI_SETUP_KEY`, o vínculo `MELI_TOKENS` e autorização OAuth. O domínio de produção, Analytics e verificação de busca continuam sem configuração. Avaliações, descontos históricos, entrega e prazos só devem ser habilitados com dados verificáveis. Nenhum serviço pago foi ativado.
 
-## Próximas fases
+## Entrega de 13 de dezembro de 2026
 
-2. Implementar e testar PostgreSQL, autenticação, RLS, perfil, favoritos sincronizados, histórico de observações reais e alertas sem duplicatas.
-3. Consolidar tokens visuais, temas, acessibilidade, performance e responsividade no restante da plataforma.
-4. Implementar a assistência com fontes verificáveis, comparação técnica, Budget, Setup, Lens, carrinho e Trust após validar os dados necessários.
-5. Validar administração protegida, privacidade, infraestrutura, SEO, testes entre navegadores e custos. Avaliar PWA e extensão. Publicar apenas com autorização.
+- A versão pública em https://comparae-precos-br.remarkableghost8.chatgpt.site contém 14.111 produtos, 16.214 ofertas e referências, 1.387 produtos em múltiplas lojas e 14 categorias. Livros e Brinquedos ganharam vitrines 3D. Os códigos GTIN válidos agrupam ofertas da mesma variante. Os SKUs de moda sem GTIN ficam separados por loja.
+- Grátis e lista de interesse opcional do Pro, temas, histórico, alertas de meta e favoritos. O servidor local usa PGlite com RLS e painel restrito. A versão pública usa identificação opcional via ChatGPT e D1. O banco local e a configuração administrativa permanecem fora da publicação.
+- Ferramentas disponíveis para orçamento, composição do carrinho, domínios das lojas, montagem de PC e busca por código. A leitura por foto requer suporte do navegador. A verificação de hardware usa apenas indicações nos títulos. A cotação de frete considera uma taxa manual por loja.
+- A versão empacotada foi testada no Edge em 11 rotas. A página inicial pública, o catálogo, o script de produtos e uma ficha importada responderam sem login. A validação dos links cobre formato e domínios. A disponibilidade individual e o estoque dependem das lojas.
+- O histórico é alimentado pelas leituras disponíveis de dez produtos monitorados. No site público, os alertas são avaliados ao consultar a conta. Sem cobrança, envio de e-mail, credenciais externas de IA, Mercado Livre, domínio próprio ou rastreamento configurados.
+
+### Conferência da publicação
+
+Passaram 22 testes, incluindo a recusa de redirecionamentos externos no Worker. Após ajustar a consulta para o modo manual, duas buscas no endereço público retornaram 60 ofertas de CeraVe e 30 de PlayStation. As 15 cotações monitoradas responderam e o histórico de PS5 retornou uma leitura. A página de planos, o catálogo e a sessão de visitante responderam sem autenticação. Os números são da verificação inicial e podem mudar.
+
+## Comparações e seleção de lojas em 13 de dezembro de 2026
+
+Atualização pública concluída após a expansão. A [matriz de lojas e integrações](LOJAS.md) registra a cobertura por categoria e os requisitos para futuras parcerias. A busca, a home e as categorias dão preferência a várias lojas para o mesmo produto. As alternativas são agrupadas separadamente. Em 32 testes automáticos não houve falhas. Na hospedagem foram testados o seletor de tamanho, a mudança dos URLs da oferta, o filtro interno por loja, a navegação em similares, a consulta de três preços por produto em duas fichas, o histórico e o cálculo de frete por CEP. As seis páginas de destino das duas fichas responderam HTTP 200. Não se conferiu individualmente todo o estoque das lojas.
+
+## Pendências
+
+Completar contato e identificação do responsável, revisar licenças com as lojas, ampliar a cobertura das leituras periódicas, validar a conta hospedada em sessão real e testar outros navegadores. Avaliar atualizações programadas, PWA e extensão. O preço e a contratação do Pro permanecem indefinidos.

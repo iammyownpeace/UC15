@@ -1,7 +1,10 @@
+import { municipality,localMenu } from "./js/delivery";
+import {DeliveryNotice, readCity, saveCity} from "./components/delivery";
 import { hrefFor, listenRoutes, routeNow, setMetadata } from "./components/router";
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { MemberProvider,useMember,ThemePicker } from "./components/member";
+import {Toolbox} from "./components/tools";
 import {Plans} from "./components/plans";
 import {Account,AlertCenter} from "./components/account";
 import { ArrowRight, Bell, ChevronDown, Heart, MapPin, Menu, Scale, UserRound, X } from "lucide-react";
@@ -63,7 +66,7 @@ function Header({ route }: { route: string }) {
       document.removeEventListener("keydown", escape);
     };
   }, []);
-  const cep = address.cep
+  const cep = address.city
     ? address.city + " · " + address.state
     : address.coords
       ? "Minha região"
@@ -215,13 +218,18 @@ const alias: Record<string, string> = {
   "search-query": "inicio",
 };
 function App() {
-  const catalog = usePriceCatalog();
+  const prices = usePriceCatalog();
+  const [address, setAddress] = useState(readCity);
+  const cityId=municipality(address);
+  const catalog = useMemo(()=>prices.map(p=>localMenu(p,cityId)),[prices,cityId]);
+  const visible = useMemo(()=>catalog.filter(p=>p.cat!=="delivery"||p.offers.length),[catalog]);
   const [raw, setRoute] = useState(routeNow);
   const {user,act}=useMember();
   const [guestFavorites, setFavorites] = useState(() => readList(FAV, catalog.length));
   const favorites=user?.favorites??guestFavorites;
   const [selected, setSelected] = useState(() => readList(COMP, 4));
-  const [address, setAddress] = useState(emptyAddress);
+
+  const [zoomSrc,setZoomSrc]=useState("");
   const [modal, setModal] = useState("");
   const [status, setStatus] = useState("");
   const timer = useRef(0);
@@ -283,15 +291,23 @@ function App() {
     if (fav) notify(remove ? "Removido dos favoritos" : "Adicionado aos favoritos");
     save(fav ? FAV : COMP, remove ? list.filter((x) => x !== id) : [...list, id]);
   }
-  const matches = query ? findProducts(query, catalog) : [];
+  const results = query ? findProducts(query, catalog) : [];
+  const matches = results.filter(p=>p.cat!=="delivery"||p.offers.length);
+  const foodSearch = results.length>0 && results.every(p=>p.cat==="delivery");
+  const deliveryItems=cat?.id==="delivery"?visible.filter(p=>p.cat==="delivery"):[];
   const saved = catalog.filter((p) => favorites.includes(p.id));
+  const selection=route==="catalogo"||route==="categorias"?visible:[];
   const content = item ? (
-    <ProductPage p={item} zoom={() => setModal("zoom")} />
+    <ProductPage key={item.cat==="delivery"?cityId:item.id} p={item} zoom={src=>{setZoomSrc(src);setModal("zoom")}} />
   ) : cat ? (
     <>
       <Breadcrumb name={cat.name} />
       <Room categoryId={cat.id} />
-      <Grid title="Produtos da categoria" items={catalog.filter((p) => p.cat === cat.id)} />
+      {cat.id==="delivery" ? <>
+        <DeliveryNotice hasOffers={!!deliveryItems.length}/>
+        {!!deliveryItems.length && <Grid key={cityId} section="delivery" title="Pratos na sua cidade" items={deliveryItems} />}
+        <Offers query="Restaurantes" type="food" />
+      </> : <Grid section={cat.id} title="Produtos em destaque" items={visible.filter((p) => p.cat === cat.id)} />}
     </>
   ) : query.length >= 2 ? (
     <>
@@ -306,14 +322,15 @@ function App() {
           ?
         </p>
       )}
+      {foodSearch && <DeliveryNotice hasOffers={!!matches.length} />}
       {matches.length ? (
-        <Grid title="No catálogo" items={matches} />
-      ) : (
+        <Grid key={cityId} title="No catálogo" section={foodSearch?"delivery":undefined} items={matches} browse={!foodSearch} />
+      ) : foodSearch ? null : (
         <p>Não encontramos uma ficha no catálogo. Consulte as lojas abaixo.</p>
       )}
       <Offers
         query={query}
-        type={matches.length && matches.every((p) => p.cat === "delivery") ? "food" : undefined}
+        type={foodSearch ? "food" : undefined}
       />
     </>
   ) : route === "favoritos" ? (
@@ -326,21 +343,21 @@ function App() {
         <Empty title="Sua lista está vazia" detail="Toque no coração de um produto para encontrá-lo aqui." />
       )}
     </>
-  ) : route==="planos"?<Plans/>:route==="conta"?<Account/>:route==="alertas"?<AlertCenter/>:route === "comparar" ? (
+  ) : ["ferramentas","orcamento","carrinho","lens","setup","ia","lojas","painel"].includes(route)?<Toolbox route={route}/>:route==="planos"?<Plans/>:route==="conta"?<Account/>:route==="alertas"?<AlertCenter/>:route === "comparar" ? (
     <Comparison />
   ) : route === "como-funciona" ? (
     <Help />
   ) : ["catalogo", "categorias"].includes(route) ? (
     <>
       <Breadcrumb name="Catálogo" />
-      <h1>Todas as categorias</h1>
+      <h1>Todas as categorias</h1><p>{selection.filter(p=>p.cat!=="delivery"&&p.offers.length>=2).length.toLocaleString("pt-BR")} fichas com preços de duas ou mais lojas. O catálogo selecionado reúne {selection.length.toLocaleString("pt-BR")} produtos e variações, incluindo referências. Confira a data de cada preço.</p>
       <Categories />
       <Grid title="Todos os produtos" />
     </>
   ) : (
     <Empty title="Página não encontrada" detail="Encontre o produto pelo nome ou pela categoria." />
   );
-  const tray = selected.length > 0 && route !== "comparar";
+  const tray = selected.length > 0 && route !== "comparar" && route !== "carrinho";
   return (
     <ShopContext.Provider
       value={{
@@ -405,15 +422,17 @@ function App() {
             close={close}
             onSave={(data) => {
               setAddress(data);
+              saveCity(data);
               close();
               notify("Localização definida para esta visita.");
             }}
           />
-          {(address.cep || address.coords) && (
+          {(address.city || address.cep || address.coords) && (
             <button
               className="link-action"
               onClick={() => {
                 setAddress(emptyAddress);
+                saveCity(emptyAddress);
                 close();
               }}
             >
@@ -424,7 +443,7 @@ function App() {
       )}
       {modal === "zoom" && item && (
         <Modal title={item.name} close={close}>
-          <img className="zoom" src={item.photo} alt={item.name} />
+          <img className="zoom" src={zoomSrc||item.photo} alt={item.name} />
         </Modal>
       )}
     </ShopContext.Provider>

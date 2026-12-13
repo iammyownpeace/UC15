@@ -1,3 +1,5 @@
+import { CityPicker } from "./delivery";
+import { cityAt } from "../js/delivery";
 import { useEffect, useState } from "react";
 import { ArrowUpRight, LoaderCircle, MapPin, RotateCw, Store } from "lucide-react";
 import { categoryFor, providersFor } from "../js/stores";
@@ -87,7 +89,7 @@ export function Offers({
       <div className="section-title">
         <h2>
           {delivery
-            ? "Onde pedir"
+            ? "Conferir nos aplicativos"
             : localFile
               ? "Pesquisar nas lojas"
               : exact
@@ -102,7 +104,7 @@ export function Offers({
         </button>
       </div>
       {delivery ? (
-        <p>Consulte a disponibilidade e as taxas para seu endereço no aplicativo.</p>
+        <p>Os links abrem buscas externas. Cada aplicativo confirma as unidades que atendem seu endereço.</p>
       ) : localFile ? (
         <p>Os preços salvos são referências. Abra a loja para consultar o valor atual.</p>
       ) : (
@@ -196,7 +198,12 @@ export function LocationPicker({
       });
       if (!response.ok) throw Error();
       const data = await response.json();
-      if (data.erro || typeof data.localidade !== "string") {
+      if (
+        data.erro ||
+        typeof data.localidade !== "string" ||
+        !data.localidade.trim() ||
+        !/^[A-Z]{2}$/.test(data.uf)
+      ) {
         setError("CEP não encontrado. Confira os números.");
         return;
       }
@@ -223,15 +230,33 @@ export function LocationPicker({
     setBusy(true);
     setError("");
     navigator.geolocation.getCurrentPosition(
-      ({ coords }) => {
-        if (!active.signal.aborted)
+      async ({ coords }) => {
+        try {
+          const response = await fetch("assets/municipios.json", {
+            signal: AbortSignal.any([active.signal, AbortSignal.timeout(9000)]),
+          });
+          if (!response.ok) throw Error();
+          const place = cityAt(coords, await response.json());
+          if (active.signal.aborted) return;
+          if (!place || coords.accuracy > 5000) {
+            setError(
+              "Não conseguimos confirmar uma cidade com cardápio. Informe seu CEP ou selecione uma cidade.",
+            );
+            return;
+          }
           onSave({
             cep: "",
-            city: "",
+            city: place[0],
+            state: place[1],
             district: "",
-            state: "",
             coords: { latitude: coords.latitude, longitude: coords.longitude },
           });
+        } catch {
+          if (!active.signal.aborted)
+            setError("Não foi possível confirmar sua cidade. Use o CEP ou a lista.");
+        } finally {
+          if (!active.signal.aborted) setBusy(false);
+        }
       },
       () => {
         setBusy(false);
@@ -242,10 +267,7 @@ export function LocationPicker({
   }
   return (
     <div className="location-form">
-      <p>
-        O ViaCEP identifica a cidade. Quando disponível, o Mercado Livre usa o CEP para estimar o frete. Os
-        dados ficam só nesta visita.
-      </p>
+      <p>O ViaCEP identifica a cidade pelo CEP. Para cotar o frete, o CEP é enviado às lojas consultadas.</p>
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -268,12 +290,16 @@ export function LocationPicker({
           </button>
         </div>
       </form>
+      <CityPicker onSave={onSave} busy={busy} />
       <p role="status">{error}</p>
       <button className="link-action" disabled={busy} onClick={gps}>
         <MapPin size={18} />
-        Usar localização para restaurantes
+        Usar minha localização
       </button>
-      <small>Substitui o CEP. As coordenadas só vão para o Google Maps quando você abrir o mapa.</small>
+      <small>
+        Conferimos a cidade neste aparelho. Só a cidade e o estado ficam salvos nesta aba. O Google Maps
+        recebe as coordenadas se você abrir o mapa.
+      </small>
       <button className="secondary" onClick={close}>
         Cancelar
       </button>

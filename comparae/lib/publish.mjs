@@ -31,7 +31,7 @@ const list = (items) =>
 function fallback(route, catalog, item) {
   const back = anchor("inicio", "Comparaê");
   if (item) {
-    const prices = item.offers
+    const prices = item.cat==="delivery" ? "<p>Informe a cidade ou o CEP para consultar os cardápios locais.</p>" : item.offers
       .map(
         (o) =>
           '<a class="offer" href="' +
@@ -138,6 +138,7 @@ export async function publish(catalog) {
       .replace(/<link rel="preload" as="image"[^>]*>/, () =>
         preload ? '<link rel="preload" as="image" href="' + esc(preload) + '" fetchpriority="high" />' : "",
       )
+      .replace(/assets\/(catalog-extra|comparae)\.js"/g, "assets/$1.js?v=region-1\"")
       .replace(
         /<main class="page-width start">[\s\S]*?<\/main>/,
         () => '<main class="page-width inner">' + fallback(route, catalog, item) + "</main>",

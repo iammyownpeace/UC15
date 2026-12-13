@@ -1,12 +1,17 @@
+import {productIndex} from "../functions/_shared/item.js";
 import {PGlite} from "@electric-sql/pglite";
 import {readFile,mkdir} from "node:fs/promises";
 import {homedir} from "node:os";
 import {join} from "node:path";
 import {showcases} from "../js/showcases.js";
-import products from "../components/products.json" with {type:"json"};
+import {selectedProduct} from "../js/retail.js";
+import raw from "../components/products.json" with {type:"json"};
 
-export const tracking=new Set(products.filter(p=>p.offers.some(o=>o.seller)).map(p=>p.id));
-export const ids=new Set(products.map(p=>p.id));
+import entries from "../components/catalog-extra.json" with {type:"json"};
+const products=raw.map(selectedProduct).filter(Boolean), extended=entries.map(selectedProduct).filter(Boolean);
+export const itemIndex=productIndex([...products,...extended]);
+export const tracking=new Set(itemIndex.keys());
+export const ids=new Set([...products,...extended].map(p=>p.id));
 export const rows=async(db,sql,values=[])=>(await db.query(sql,values)).rows;
 export const one=async(...args)=>(await rows(...args))[0];
 export const member=(db,id,work)=>db.transaction(async tx=>{
@@ -20,7 +25,7 @@ export async function database(directory=process.env.COMPARAE_DATA||join(process
   const db=new PGlite(directory);
   await db.waitReady;
   await db.exec("create table if not exists public.comparae_migrations (name text primary key, applied_at timestamptz default now())");
-  for(const name of ["001_platform.sql"]){
+  for(const name of ["001_platform.sql","002_commercial.sql"]){
     if(await one(db,"select 1 from public.comparae_migrations where name=$1",[name]))continue;
     const sql=await readFile(new URL("../migrations/"+name,import.meta.url),"utf8");
     await db.transaction(async t=>{
@@ -31,6 +36,11 @@ export async function database(directory=process.env.COMPARAE_DATA||join(process
   await db.transaction(async t=>{
     for(const [id,c] of Object.entries(showcases))await t.query(
       "insert into comparae.categories values ($1,$2,$3) on conflict (id) do nothing",[id,c.name,c.product]);
+    const revision="set-"+extended.length+"-"+extended[0]?.date;
+    if(!(await one(t,"select 1 from public.comparae_migrations where name=$1",[revision]))) {
+      for(let i=0;i<extended.length;i+=600)await t.query("insert into comparae.products (id,category_id,name,specifications) select id,cat,name,detail from json_to_recordset($1::json) as x(id text,cat text,name text,detail text) on conflict(id) do update set name=excluded.name,category_id=excluded.category_id,specifications=excluded.specifications",[JSON.stringify(extended.slice(i,i+600).map(({id,cat,name,detail})=>({id,cat,name,detail})))]);
+      await t.query("insert into public.comparae_migrations(name) values ($1)",[revision]);
+    }
     await t.query("update comparae.offers set active=false where active");
     for(const p of products){
       await t.query("insert into comparae.products values ($1,$2,$3,$4) on conflict (id) do update set name=excluded.name,category_id=excluded.category_id,specifications=excluded.specifications",[p.id,p.cat,p.name,p.detail]);
@@ -71,6 +81,12 @@ export async function recordPrices(db,results){
     for(const entry of results){
       if(!tracking.has(entry.id)||!Number.isFinite(Date.parse(entry.checkedAt))||
         (entry.price!==null&&(!Number.isFinite(entry.price)||entry.price<=0||entry.price>10000000)))continue;
+      if(/^(gtin-|cea-)/.test(entry.id)){
+        const source=itemIndex.get(entry.id)?.find(ref=>ref.url===entry.url);
+        if(!source)continue;
+        await t.query("insert into comparae.stores values ($1) on conflict do nothing",[source.store.name]);
+        await t.query("insert into comparae.offers (product_id,store,url,monitored) values ($1,$2,$3,true) on conflict (product_id,url) do update set active=true, monitored=true",[entry.id,source.store.name,entry.url]);
+      }
       const hit=await one(t,`insert into comparae.observations(offer_id,observed_at,cents)
         select id,$3,$4 from comparae.offers where product_id=$1 and url=$2 and monitored and active
         on conflict do nothing returning offer_id`,[entry.id,entry.url,entry.checkedAt,entry.price===null?null:Math.round(entry.price*100)]);
