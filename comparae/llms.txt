@@ -1,0 +1,68 @@
+# Comparaê
+
+> Comparador brasileiro de preços de produtos e refeições. A compra acontece na loja ou no aplicativo de entrega.
+
+Os preços estão em reais e podem mudar. A data de referência ou o horário de consulta acompanha cada preço. Frete, condições de pagamento e taxas variam por loja e unidade.
+
+## Como usar
+
+- [Catálogo](http://127.0.0.1:8789/produtos/)
+- [Comparar produtos](http://127.0.0.1:8789/comparar/)
+- [Origem dos preços](http://127.0.0.1:8789/como-funciona/)
+
+## Categorias
+
+- [Casa](http://127.0.0.1:8789/categoria/casa/)
+- [Eletrônicos](http://127.0.0.1:8789/categoria/eletronicos/)
+- [Acessórios](http://127.0.0.1:8789/categoria/acessorios/)
+- [Roupas](http://127.0.0.1:8789/categoria/roupas/)
+- [Celulares](http://127.0.0.1:8789/categoria/celulares/)
+- [Games](http://127.0.0.1:8789/categoria/games/)
+- [Calçados](http://127.0.0.1:8789/categoria/calcados/)
+- [Beleza](http://127.0.0.1:8789/categoria/beleza/)
+- [Informática](http://127.0.0.1:8789/categoria/informatica/)
+- [Delivery](http://127.0.0.1:8789/categoria/delivery/)
+- [Pets](http://127.0.0.1:8789/categoria/pets/)
+- [Bebê](http://127.0.0.1:8789/categoria/bebe/)
+
+## Produtos
+
+- [Apple iPhone 16 · 128 GB](http://127.0.0.1:8789/produto/iphone-16/)
+- [Headphone JBL Tune 520BT](http://127.0.0.1:8789/produto/jbl/)
+- [PlayStation 5 Slim Digital](http://127.0.0.1:8789/produto/ps5/)
+- [Tênis adidas Duramo SL](http://127.0.0.1:8789/produto/duramo/)
+- [Samsung Galaxy A56 · 128 GB](http://127.0.0.1:8789/produto/galaxy-a56/)
+- [Air fryer Philips Walita](http://127.0.0.1:8789/produto/air-fryer/)
+- [Smart TV LG NanoCell · 50 pol.](http://127.0.0.1:8789/produto/lg-tv/)
+- [Malbec · 100 ml](http://127.0.0.1:8789/produto/malbec/)
+- [Lenovo ThinkBook 14](http://127.0.0.1:8789/produto/thinkbook/)
+- [Xbox Series S · 512 GB](http://127.0.0.1:8789/produto/xbox/)
+- [Loção facial CeraVe · 52 ml](http://127.0.0.1:8789/produto/cerave/)
+- [Whopper Furioso](http://127.0.0.1:8789/produto/whopper-furioso/)
+- [Samsung Galaxy Tab A9+](http://127.0.0.1:8789/produto/tab-a9/)
+- [GranPlus Menu · gatos](http://127.0.0.1:8789/produto/granplus/)
+- [Pampers Confort Sec](http://127.0.0.1:8789/produto/pampers/)
+- [Camiseta Hering](http://127.0.0.1:8789/produto/hering/)
+- [Jogo de cama Karsten Noah](http://127.0.0.1:8789/produto/karsten/)
+- [Kit organizador Plasútil](http://127.0.0.1:8789/produto/organizador/)
+- [Câmera Canon Rebel T100](http://127.0.0.1:8789/produto/camera/)
+- [Relógio Mondaine analógico](http://127.0.0.1:8789/produto/watch/)
+- [Cadeira estofada Suellen](http://127.0.0.1:8789/produto/chair/)
+- [Big Mac](http://127.0.0.1:8789/produto/big-mac/)
+- [McChicken](http://127.0.0.1:8789/produto/mcchicken/)
+- [Quarterão com Queijo](http://127.0.0.1:8789/produto/quarterao/)
+- [Duplo Cheddar McMelt](http://127.0.0.1:8789/produto/duplo-cheddar/)
+- [McCrispy Chicken Deluxe](http://127.0.0.1:8789/produto/mccrispy/)
+- [Chicken McNuggets · 10 un.](http://127.0.0.1:8789/produto/mcnuggets/)
+- [McFritas Grande](http://127.0.0.1:8789/produto/mcfritas/)
+- [Big King](http://127.0.0.1:8789/produto/big-king/)
+- [Chicken Jr.](http://127.0.0.1:8789/produto/chicken-jr/)
+- [Frango Teriyaki · 15 cm](http://127.0.0.1:8789/produto/frango-teriyaki/)
+- [Italiano · 15 cm](http://127.0.0.1:8789/produto/italiano/)
+- [Frango defumado com cream cheese · 15 cm](http://127.0.0.1:8789/produto/frango-cream-cheese/)
+
+## Políticas
+
+- [privacidade](http://127.0.0.1:8789/privacidade.html)
+- [termos](http://127.0.0.1:8789/termos.html)
+- [devolucoes](http://127.0.0.1:8789/devolucoes.html)

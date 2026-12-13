@@ -1,0 +1,829 @@
+[
+  {
+    "id": "iphone-16",
+    "cat": "celulares",
+    "name": "Apple iPhone 16 · 128 GB",
+    "photo": "assets/iphone-16.webp",
+    "credit": "https://www.apple.com/br/iphone-16/",
+    "search": "iphone 16 celular smartphone apple ios telefone",
+    "detail": "Ultramarino · 128 GB",
+    "date": "2026-12-12",
+    "offers": [
+      {
+        "store": "Amazon",
+        "price": 4541.92,
+        "note": "À vista no Pix ou NuPay",
+        "condition": "Pix",
+        "url": "https://www.amazon.com.br/dp/B0DGLZRT9Z",
+        "sku": "B0DGLZRT9Z"
+      },
+      {
+        "store": "KaBuM!",
+        "price": 4799,
+        "note": "Vendido por Magalu · Pix",
+        "condition": "Pix",
+        "url": "https://www.kabum.com.br/produto/643119/apple-iphone-16-128gb-ultramarino",
+        "sku": "643119"
+      },
+      {
+        "store": "Carrefour",
+        "price": 5201.1,
+        "note": "Vendido por iPlace · Pix",
+        "condition": "Pix",
+        "url": "https://www.carrefour.com.br/produto/apple-iphone-16-128gb-ultramarino-myec3bra-333248049",
+        "sku": "333248049"
+      }
+    ]
+  },
+  {
+    "id": "jbl",
+    "cat": "eletronicos",
+    "name": "Headphone JBL Tune 520BT",
+    "photo": "assets/jbl-tune-520bt-cutout.png",
+    "credit": "https://www.kabum.com.br/produto/469417/fone-de-ouvido-sem-fio-jbl-tune-520bt-bluetooth-com-microfone-preto-jblt520btblk",
+    "search": "fone headphone jbl tune 520bt bluetooth audio fones ouvido sem fio musica headphones",
+    "detail": "Tune 520BT preto · JBLT520BTBLK",
+    "date": "2026-12-12",
+    "offers": [
+      {
+        "store": "KaBuM!",
+        "price": 284.9,
+        "note": "Vendido por RAICROM · Pix",
+        "condition": "Pix",
+        "url": "https://www.kabum.com.br/produto/466380/headphone-sem-fio-jbl-tune-520bt-bluetooth-bateria-ate-57hrs-comando-de-voz-preto",
+        "sku": "466380"
+      },
+      {
+        "store": "Fast Shop",
+        "price": 305.1,
+        "note": "JBL Oficial · Pix",
+        "condition": "Pix",
+        "url": "https://site.fastshop.com.br/fone-de-ouvido-bluetooth-jbl-tune-520bt-preto-91144/p",
+        "sku": "95962",
+        "gtin": "6925281963650"
+      }
+    ]
+  },
+  {
+    "id": "ps5",
+    "cat": "games",
+    "name": "PlayStation 5 Slim Digital",
+    "photo": "assets/ps5-digital-console.webp",
+    "credit": "https://www.playstation.com/pt-br/ps5/buy-now/",
+    "search": "games console ps5 playstation videogame controle sony",
+    "detail": "PS5 Slim branco · digital · 825 GB",
+    "date": "2026-12-12",
+    "offers": [
+      {
+        "store": "KaBuM!",
+        "price": 4599,
+        "note": "Vendido por KaBuM! · Pix",
+        "condition": "Pix",
+        "url": "https://www.kabum.com.br/produto/1050570/console-sony-playstation-5-edicao-digital-slim-ssd-825gb-controle-dualsense-astro-s-playroom-branco-cfi-2114b",
+        "sku": "1050570"
+      },
+      {
+        "store": "Bemol",
+        "price": 6499,
+        "note": "Preço de catálogo",
+        "url": "https://www.bemol.com.br/console-sony-playstation-5-slim-edicao-digital-825gb-branco-em-bi/p?skuId=193642",
+        "ean": "711719021483",
+        "seller": "1"
+      }
+    ]
+  },
+  {
+    "id": "duramo",
+    "cat": "calcados",
+    "name": "Tênis adidas Duramo SL",
+    "photo": "assets/tenis-adidas-duramo.jpg",
+    "credit": "https://www.adidas.com.br/tenis-duramo-sl/IE9693.html",
+    "search": "tenis de corrida adidas duramo sl esporte corrida calcados esportes",
+    "detail": "Duramo SL cinza · IE9693",
+    "date": "2026-12-11",
+    "offers": [
+      {
+        "store": "adidas",
+        "price": 499.99,
+        "note": "Referência do catálogo adidas · confirme estoque e tamanho",
+        "condition": "Preço de referência",
+        "url": "https://www.adidas.com.br/tenis-duramo-sl/IE9693.html"
+      }
+    ]
+  },
+  {
+    "id": "galaxy-a56",
+    "cat": "celulares",
+    "name": "Samsung Galaxy A56 · 128 GB",
+    "photo": "assets/galaxy-a56.jpg",
+    "credit": "https://shop.samsung.com.br/galaxy-a56/p?skuId=8825",
+    "search": "samsung galaxy a56 celular smartphone",
+    "detail": "Galaxy A56 5G · 8 GB RAM · 128 GB",
+    "date": "2026-12-12",
+    "offers": [
+      {
+        "store": "Shopee",
+        "price": 2265.53,
+        "note": "Registro via ZIP3 · cor e estoque a confirmar",
+        "condition": "Via ZIP3 · confirme a cor",
+        "url": "https://shopee.com.br/product/1083800536/22794871333",
+        "sourceUrl": "https://www.zip3.com.br/comparar-precos/smartphones/samsung/galaxy-a56-5g-128gb.html"
+      }
+    ]
+  },
+  {
+    "id": "air-fryer",
+    "cat": "casa",
+    "name": "Air fryer Philips Walita",
+    "photo": "assets/airfryer-philips.jpg",
+    "credit": "https://www.leroymerlin.com.br/fritadeira-sem-oleo-air-fryer-philips-walita-ri9252-4,1-litros-digital-1400w-preto-110v_1571370831",
+    "search": "air fryer cozinha casa philips walita airfryer fritadeira sem oleo",
+    "detail": "RI9252/91 · preta · 4,1 L · 127 V",
+    "date": "2026-12-12",
+    "offers": [
+      {
+        "store": "Fast Shop",
+        "price": 464.91,
+        "note": "A Fast Shop identifica a versão de 127 V como 110 V · EAN 8720389016677",
+        "condition": "127 V",
+        "url": "https://site.fastshop.com.br/fritadeira-airfryer-digital-philips-walita-preta---ri9252-49801/p?skuId=52049",
+        "sku": "52049",
+        "gtin": "8720389016677"
+      }
+    ]
+  },
+  {
+    "id": "lg-tv",
+    "cat": "eletronicos",
+    "name": "Smart TV LG NanoCell · 50 pol.",
+    "photo": "assets/lg-tv-50-4k-clean.jpg",
+    "credit": "https://www.lg.com/br/tvs-e-soundbars/nanocell/50nu850bpsa/",
+    "search": "smart tv televisao lg 50 nanocell 4k",
+    "detail": "LG 50NU850BPSA · 50 pol.",
+    "date": "2026-12-12",
+    "offers": [
+      {
+        "store": "Webcontinental",
+        "price": 2204.1,
+        "note": "Vendido por LG · preço no cartão",
+        "condition": "Cartão",
+        "url": "https://www.webcontinental.com.br/005042001621/p?skuId=5741954",
+        "ean": "7893299969874",
+        "seller": "005042"
+      },
+      {
+        "store": "LG",
+        "price": 2339.1,
+        "note": "Loja LG Brasil",
+        "url": "https://www.lg.com/br/tvs-e-soundbars/nanocell/50nu850bpsa/buy/",
+        "sku": "50NU850BPSA"
+      }
+    ]
+  },
+  {
+    "id": "malbec",
+    "cat": "beleza",
+    "name": "Malbec · 100 ml",
+    "photo": "assets/malbec.jpg",
+    "credit": "https://www.boticario.com.br/malbec-desodorante-colonia-100ml-v2/",
+    "search": "perfume fragrância malbec amadeirado",
+    "detail": "Malbec tradicional · 100 ml",
+    "date": "2026-12-12",
+    "offers": [
+      {
+        "store": "O Boticário",
+        "price": 199.9,
+        "note": "Preço da loja",
+        "url": "https://www.boticario.com.br/produto/malbec-desodorante-colonia-100ml-v7",
+        "sku": "B90513"
+      },
+      {
+        "store": "Webcontinental",
+        "price": 255.19,
+        "note": "Vendido por Mdc Outlet · preço no cartão",
+        "condition": "Cartão",
+        "url": "https://www.webcontinental.com.br/malbec-tradicional-100ml-boticario-original-lacrado-003104000447/p?skuId=4488517",
+        "ean": "7891033079360",
+        "seller": "003104"
+      }
+    ]
+  },
+  {
+    "id": "thinkbook",
+    "cat": "informatica",
+    "name": "Lenovo ThinkBook 14",
+    "photo": "assets/thinkbook-14.webp",
+    "credit": "https://www.lenovo.com/br/pt/p/laptops/thinkbook/xxtbxtmi410/21nq000nbr",
+    "search": "notebook computador laptop lenovo thinkbook 14",
+    "detail": "ThinkBook 14 G6 · 16 GB · SSD 512 GB · 21NQ000NBR",
+    "date": "2026-12-12",
+    "offers": [
+      {
+        "store": "Magalu",
+        "price": 10593.48,
+        "note": "Magazine Você · vendido por Aqui Que Temm · Pix",
+        "condition": "Pix",
+        "url": "https://www.magazinevoce.com.br/magazineebomounao/notebook-lenovo-thinkbook-g6-intel-core-i5-13420h-16gb-512gb-ssd-windows-11-pro-21nq000nbr/p/kg05697j06/in/leip/?seller_id=aquiquetemm",
+        "sku": "kg05697j06"
+      }
+    ]
+  },
+  {
+    "id": "xbox",
+    "cat": "games",
+    "name": "Xbox Series S · 512 GB",
+    "photo": "assets/xbox-series-s.webp",
+    "credit": "https://www.xbox.com/pt-BR/consoles/xbox-series-s",
+    "search": "xbox series s console videogame games",
+    "detail": "Series S branco · 512 GB · RRS-00006",
+    "date": "2026-12-12",
+    "offers": [
+      {
+        "store": "Ipê Informática",
+        "price": 2899,
+        "note": "Console branco · RRS-00006",
+        "url": "https://informaticaipe.com.br/produto/console-xbox-serie-s-ssd-512gb-branco-bivolt-rrs-00006/",
+        "sku": "RRS-00006"
+      },
+      {
+        "store": "Live Store",
+        "price": 4632.22,
+        "note": "Preço no cartão · RRS-00006",
+        "condition": "Cartão",
+        "url": "https://www.livestoreonline.com.br/produtos/xbox-series-s-microsoft-512gb-branco/",
+        "sku": "RRS-00006"
+      }
+    ]
+  },
+  {
+    "id": "cerave",
+    "cat": "beleza",
+    "name": "Loção facial CeraVe · 52 ml",
+    "photo": "assets/cerave-locao-facial.webp",
+    "credit": "https://www.cerave.com.br/todos-os-produtos/locao-facial-hidratante",
+    "search": "creme facial cerave hidratante locao facial skincare",
+    "detail": "Loção hidratante facial · 52 ml · EAN 7899706186698",
+    "date": "2026-12-12",
+    "offers": [
+      {
+        "store": "Pague Menos",
+        "price": 87.99,
+        "note": "Preço de catálogo · 52 ml",
+        "url": "https://www.paguemenos.com.br/cerave-locao-facial-hidratante-52ml/p?skuId=51456",
+        "ean": "7899706186698",
+        "seller": "1"
+      },
+      {
+        "store": "Bemol",
+        "price": 107.3,
+        "note": "Preço de catálogo · 52 ml",
+        "url": "https://www.bemol.com.br/locao-facial-hidratante-cerave-52ml/p?skuId=48647",
+        "ean": "7899706186698",
+        "seller": "1"
+      },
+      {
+        "store": "Drogarias Pacheco",
+        "price": 117.9,
+        "note": "Preço de catálogo · 52 ml",
+        "url": "https://www.drogariaspacheco.com.br/locao-facial-hidratante-cerave-pele-normal-a-seca-52ml/p?skuId=729086",
+        "ean": "7899706186698",
+        "seller": "1"
+      },
+      {
+        "store": "Drogaria São Paulo",
+        "price": 122.99,
+        "note": "Preço de catálogo · 52 ml",
+        "url": "https://www.drogariasaopaulo.com.br/locao-facial-hidratante-cerave-pele-normal-a-seca-52ml/p?skuId=729086",
+        "ean": "7899706186698",
+        "seller": "1"
+      }
+    ]
+  },
+  {
+    "id": "whopper-furioso",
+    "cat": "delivery",
+    "name": "Whopper Furioso",
+    "photo": "assets/comparison/whopper-furioso-card.jpg",
+    "credit": "https://99app.com/99food/sao-paulo/burger-king-ragueb-chofi/5764608078163742482/",
+    "search": "Burger King Whopper Furioso lanche",
+    "detail": "Burger King · sanduíche avulso",
+    "date": "2026-12-12",
+    "offers": [
+      {
+        "store": "Ragueb Chofi, SP",
+        "price": 46.99,
+        "note": "Burger King · 99Food",
+        "url": "https://99app.com/99food/sao-paulo/burger-king-ragueb-chofi/5764608078163742482/"
+      },
+      {
+        "store": "GRU Kubitschek, SP",
+        "price": 46.99,
+        "note": "Burger King · 99Food",
+        "url": "https://99app.com/99food/sao-paulo/burger-king-gru-kubitschek/5764608240202288898/"
+      }
+    ]
+  },
+  {
+    "id": "tab-a9",
+    "cat": "eletronicos",
+    "name": "Samsung Galaxy Tab A9+",
+    "photo": "assets/galaxy-tab-a9-plus.jpg",
+    "credit": "https://www.samsung.com/br/business/tablets/galaxy-tab-a/galaxy-tab-a9-wifi-sm-x210nzaazto/",
+    "search": "tablet ipad galaxy tab a9 plus samsung",
+    "detail": "SM-X210NZAAZTO · grafite · Wi-Fi · 64 GB · revisado",
+    "date": "2026-12-12",
+    "offers": [
+      {
+        "store": "Saldão da Informática",
+        "price": 1099.02,
+        "note": "Produto revisado · estado bom · Pix",
+        "condition": "Revisado · Pix",
+        "sku": "SM-X210NZAAZTO",
+        "url": "https://www.saldaodainformatica.com.br/tablet/tablet-samsung-galaxy-tab-a9-sm-x210nzaazto-wi-fi-11-tft-90-hz-4gb-ram-64gb-android-grafite#/27-tipo-revisado/33-medalha-bom"
+      }
+    ]
+  },
+  {
+    "id": "granplus",
+    "cat": "pets",
+    "name": "GranPlus Menu · gatos",
+    "photo": "assets/granplus-catfood.webp",
+    "credit": "https://granplus.com.br/pt/gatos/menu-gato-adulto-carne-arroz",
+    "search": "ração para gatos pet gato granplus carne arroz",
+    "detail": "GranPlus para gatos adultos · carne e arroz · 10,1 kg",
+    "date": "2026-12-12",
+    "offers": [
+      {
+        "store": "Magalu",
+        "price": 148.19,
+        "note": "Vendido por Petz · Pix",
+        "condition": "Petz · Pix",
+        "url": "https://www.magazineluiza.com.br/racao-granplus-para-gatos-adultos-sabor-carne-e-arroz-101kg-gran-plus/p/hh1118a2h8/pe/ouan/?seller_id=petz"
+      },
+      {
+        "store": "Cobasi",
+        "price": 155.99,
+        "note": "Selecione o pacote de 10,1 kg",
+        "condition": "10,1 kg",
+        "url": "https://www.cobasi.com.br/racao-gran-plus-gatos-adulto-carne-3903337/p?skuId=903230",
+        "ean": "7896048914095",
+        "seller": "1"
+      }
+    ]
+  },
+  {
+    "id": "pampers",
+    "cat": "bebe",
+    "name": "Pampers Confort Sec",
+    "photo": "assets/pampers-confort-sec.webp",
+    "credit": "https://www.pampers.com.br/produto/pampers-confort-sec-fraldas",
+    "search": "fralda bebe pampers confort sec",
+    "detail": "Pampers Confort Sec · G · 38 unidades",
+    "date": "2026-12-12",
+    "offers": [
+      {
+        "store": "Webcontinental",
+        "price": 72.2,
+        "note": "Vendido por Drogaria Lecer · preço no cartão",
+        "condition": "Cartão",
+        "url": "https://www.webcontinental.com.br/fralda-pampers-confort-sec-g-com-38-unidades-003444000199/p?skuId=1146419",
+        "ean": "7500435106634",
+        "seller": "003444"
+      },
+      {
+        "store": "Drogarias Pacheco",
+        "price": 77.29,
+        "note": "Tamanho G · 38 unidades",
+        "url": "https://www.drogariaspacheco.com.br/fralda-descartavel-pampers-confort-sec-g-38-unidades/p?skuId=578185",
+        "ean": "7500435106634",
+        "seller": "1"
+      },
+      {
+        "store": "Drogaria São Paulo",
+        "price": 84.9,
+        "note": "Tamanho G · 38 unidades",
+        "url": "https://www.drogariasaopaulo.com.br/fralda-descartavel-pampers-confort-sec-g-38-unidades/p?skuId=578185",
+        "ean": "7500435106634",
+        "seller": "1"
+      }
+    ]
+  },
+  {
+    "id": "hering",
+    "cat": "roupas",
+    "name": "Camiseta Hering",
+    "photo": "assets/camiseta-hering.jpg",
+    "credit": "https://www.hering.com.br/camiseta-basica-feminina-slim-world-0241n1007s/p",
+    "search": "camiseta roupa estilo hering",
+    "detail": "Básica feminina Slim World · preta · XXG",
+    "date": "2026-12-12",
+    "offers": [
+      {
+        "store": "Hering",
+        "price": 54.99,
+        "note": "Modelo 0241N1007S · tamanho XXG",
+        "condition": "XXG",
+        "url": "https://www.hering.com.br/camiseta-basica-feminina-slim-world-0241n1007s/p?skuId=674",
+        "ean": "7909112604720",
+        "seller": "1"
+      }
+    ]
+  },
+  {
+    "id": "karsten",
+    "cat": "casa",
+    "name": "Jogo de cama Karsten Noah",
+    "photo": "assets/karsten-noah.jpg",
+    "credit": "https://www.karsten.com.br/jogo-de-cama-queen-100-algodao-noah-brancoazul-porcelana-3045856/p?idsku=246151",
+    "search": "lençol roupa de cama casa karsten",
+    "detail": "Karsten Noah · queen · branco e azul · 3 peças",
+    "date": "2026-12-12",
+    "offers": [
+      {
+        "store": "Karsten",
+        "price": 215.99,
+        "note": "Noah queen · código 3045856 · Pix",
+        "condition": "Pix",
+        "url": "https://www.karsten.com.br/jogo-de-cama-queen-100-algodao-noah-brancoazul-porcelana-3045856/p?idsku=246151",
+        "sku": "00246151"
+      }
+    ]
+  },
+  {
+    "id": "organizador",
+    "cat": "casa",
+    "name": "Kit organizador Plasútil",
+    "photo": "assets/organizador-encaixa.webp",
+    "credit": "https://www.plasutil.com.br/produtos/produto/015740-kit-organizadores-encaixa-4-pecas",
+    "search": "organizador modular outros plasutil",
+    "detail": "Plasútil enCaixa · 4 peças · cód. 015740",
+    "date": "2026-12-12",
+    "offers": [
+      {
+        "store": "Loja Plasútil",
+        "price": 46.9,
+        "note": "Kit de 4 peças · cartão",
+        "condition": "Cartão",
+        "url": "https://www.lojaplasutil.com.br/produtos/kit-4-organizador-encaixa-365-x-219-x-54-cm-4-pecas-1rn6s/",
+        "sku": "015740-116193"
+      }
+    ]
+  },
+  {
+    "id": "camera",
+    "cat": "eletronicos",
+    "name": "Câmera Canon Rebel T100",
+    "photo": "assets/closing/camera.jpg",
+    "credit": "",
+    "search": "camera fotografia DSLR Canon Rebel T100 4000D 18-55mm",
+    "detail": "DSLR EOS 4000D · lente 18–55 mm · cartão 64 GB",
+    "date": "2026-12-12",
+    "offers": [
+      {
+        "store": "Bemol",
+        "price": 3599,
+        "note": "Kit com lente de 18–55 mm e cartão de 64 GB",
+        "url": "https://www.bemol.com.br/camera-dslr-canon-rebel-t100---eos-4000d-com-lente-ef-s-18-55mm-18mp-cartao-64gb-e-acessorios-w-bi/p?skuId=182020",
+        "ean": "406813",
+        "seller": "1",
+        "condition": "Foto ilustrativa"
+      }
+    ]
+  },
+  {
+    "id": "watch",
+    "cat": "acessorios",
+    "name": "Relógio Mondaine analógico",
+    "photo": "assets/closing/watch.jpg",
+    "credit": "",
+    "search": "relogio analogico mondaine couro 99789G0MVNH2",
+    "detail": "Pulseira de couro · 99789G0MVNH2",
+    "date": "2026-12-12",
+    "offers": [
+      {
+        "store": "Webcontinental",
+        "price": 329,
+        "note": "Vendido por A Confiança Relógios · preço no cartão",
+        "condition": "Cartão · foto ilustrativa",
+        "url": "https://www.webcontinental.com.br/relogio-mondaine-masculino-analogico-couro-99789g0mvnh2-005977001372/p?skuId=4770330",
+        "ean": "7909669198970",
+        "seller": "005977"
+      }
+    ]
+  },
+  {
+    "id": "chair",
+    "cat": "casa",
+    "name": "Cadeira estofada Suellen",
+    "photo": "assets/closing/chair.jpg",
+    "credit": "",
+    "search": "cadeira jantar estofada suellen cinza madeira",
+    "detail": "Linho cinza · madeira e MDF castanho",
+    "date": "2026-12-12",
+    "offers": [
+      {
+        "store": "Webcontinental",
+        "price": 692.77,
+        "note": "Vendido por Ideal Decor · preço no cartão",
+        "condition": "Cartão · foto ilustrativa",
+        "url": "https://www.webcontinental.com.br/cadeira-de-jantar-estofada-suellen-em-madeira-e-mdf-castanho-linho-cinza-005266000408/p?skuId=4862376",
+        "ean": "7897009741163",
+        "seller": "005266"
+      }
+    ]
+  },
+  {
+    "id": "big-mac",
+    "cat": "delivery",
+    "name": "Big Mac",
+    "photo": "assets/comparison/big-mac-frame.jpg",
+    "credit": "https://www.mcdonalds.com.br/cardapio/sanduiches-de-carne-bovina/big-mac",
+    "search": "big mac sanduiche mcdonalds McDonalds McDonald’s hambúrguer lanche",
+    "detail": "McDonald’s · sanduíche avulso",
+    "date": "2026-12-12",
+    "offers": [
+      {
+        "store": "Hipermercado Davó, SP",
+        "price": 33.9,
+        "note": "McDonald’s · 99Food",
+        "url": "https://99app.com/99food/sao-paulo/mcdonalds-hipermercado-davo-avo/5764608921785076831/"
+      },
+      {
+        "store": "Marechal Tito 2, SP",
+        "price": 34.9,
+        "note": "McDonald’s · 99Food",
+        "url": "https://99app.com/99food/sao-paulo/mcdonalds-marechal-tito-2-mt2/5764609057009437722/"
+      }
+    ]
+  },
+  {
+    "id": "mcchicken",
+    "cat": "delivery",
+    "name": "McChicken",
+    "photo": "assets/comparison/mcchicken-frame.jpg",
+    "credit": "https://www.mcdonalds.com.br/cardapio/sanduiches-de-frango/mcchicken",
+    "search": "mcchicken frango sanduiche lanche McDonalds McDonald’s hambúrguer lanche",
+    "detail": "McDonald’s · McChicken",
+    "date": "2026-12-12",
+    "offers": [
+      {
+        "store": "Marechal Tito 2, SP",
+        "price": 29.9,
+        "note": "McDonald’s · 99Food",
+        "url": "https://99app.com/99food/sao-paulo/mcdonalds-marechal-tito-2-mt2/5764609057009437722/"
+      },
+      {
+        "store": "Francisco Morato, SP",
+        "price": 34.95,
+        "note": "McDonald’s · 99Food",
+        "url": "https://99app.com/99food/sao-paulo/mcdonalds-francisco-morato-frm/5764608326747557725/"
+      }
+    ]
+  },
+  {
+    "id": "quarterao",
+    "cat": "delivery",
+    "name": "Quarterão com Queijo",
+    "photo": "assets/comparison/quarterao-frame.jpg",
+    "credit": "https://www.mcdonalds.com.br/cardapio/sanduiches-de-carne-bovina/quarterao-com-queijo",
+    "search": "quarterao quarterão carne sanduiche lanche McDonalds McDonald’s hambúrguer lanche",
+    "detail": "McDonald’s · Quarterão com Queijo",
+    "date": "2026-12-12",
+    "offers": [
+      {
+        "store": "Suburbana, RJ",
+        "price": 35.9,
+        "note": "McDonald’s · 99Food",
+        "url": "https://99app.com/99food/rio-de-janeiro/mcdonalds-suburbana-sub/5764608332338564820/"
+      },
+      {
+        "store": "Hipermercado Davó, SP",
+        "price": 38.9,
+        "note": "McDonald’s · 99Food",
+        "url": "https://99app.com/99food/sao-paulo/mcdonalds-hipermercado-davo-avo/5764608921785076831/"
+      }
+    ]
+  },
+  {
+    "id": "duplo-cheddar",
+    "cat": "delivery",
+    "name": "Duplo Cheddar McMelt",
+    "photo": "assets/comparison/duplo-cheddar-mcmelt-frame.jpg",
+    "credit": "https://www.mcdonalds.com.br/cardapio/sanduiches-de-carne-bovina/duplo-cheddar-mcmelt",
+    "search": "duplo cheddar mcmelt carne lanche McDonalds McDonald’s hambúrguer lanche",
+    "detail": "McDonald’s · Duplo Cheddar McMelt",
+    "date": "2026-12-12",
+    "offers": [
+      {
+        "store": "Prado, Campinas, SP",
+        "price": 42.9,
+        "note": "McDonald’s · 99Food",
+        "url": "https://99app.com/99food/campinas/mcdonalds-prado-campinas-spc/5764608620831179990/"
+      },
+      {
+        "store": "Francisco Morato, SP",
+        "price": 49.95,
+        "note": "McDonald’s · 99Food",
+        "url": "https://99app.com/99food/sao-paulo/mcdonalds-francisco-morato-frm/5764608326747557725/"
+      }
+    ]
+  },
+  {
+    "id": "mccrispy",
+    "cat": "delivery",
+    "name": "McCrispy Chicken Deluxe",
+    "photo": "assets/comparison/mccrispy-frame.jpg",
+    "credit": "https://www.mcdonalds.com.br/cardapio/sanduiches-de-frango/mccrispy-chicken-deluxe",
+    "search": "mccrispy frango sanduiche lanche McDonalds McDonald’s hambúrguer lanche",
+    "detail": "McDonald’s · McCrispy Chicken Deluxe",
+    "date": "2026-12-12",
+    "offers": [
+      {
+        "store": "Presidente Dutra, RJ",
+        "price": 41.9,
+        "note": "McDonald’s · 99Food",
+        "url": "https://99app.com/99food/rio-de-janeiro/mcdonalds-rodovia-presidente-dutra-ddg/5764609991928184919/"
+      },
+      {
+        "store": "Av. T7, Goiânia, GO",
+        "price": 43.9,
+        "note": "McDonald’s · 99Food",
+        "url": "https://99app.com/99food/goiania/mcdonalds-avenida-t7-gt7/5764609416440319258/"
+      }
+    ]
+  },
+  {
+    "id": "mcnuggets",
+    "cat": "delivery",
+    "name": "Chicken McNuggets · 10 un.",
+    "photo": "assets/comparison/mcnuggets-frame.jpg",
+    "credit": "https://www.mcdonalds.com.br/cardapio/acompanhamentos/chicken-mcnuggets-10-unidades",
+    "search": "mcnuggets nuggets frango acompanhamento McDonalds McDonald’s hambúrguer lanche",
+    "detail": "McDonald’s · Chicken McNuggets · 10 un.",
+    "date": "2026-12-12",
+    "offers": [
+      {
+        "store": "Suburbana, RJ",
+        "price": 20.9,
+        "note": "McDonald’s · 99Food",
+        "url": "https://99app.com/99food/rio-de-janeiro/mcdonalds-suburbana-sub/5764608332338564820/"
+      },
+      {
+        "store": "Hipermercado Davó, SP",
+        "price": 20.9,
+        "note": "McDonald’s · 99Food",
+        "url": "https://99app.com/99food/sao-paulo/mcdonalds-hipermercado-davo-avo/5764608921785076831/"
+      },
+      {
+        "store": "Francisco Morato, SP",
+        "price": 24.95,
+        "note": "McDonald’s · 99Food",
+        "url": "https://99app.com/99food/sao-paulo/mcdonalds-francisco-morato-frm/5764608326747557725/"
+      }
+    ]
+  },
+  {
+    "id": "mcfritas",
+    "cat": "delivery",
+    "name": "McFritas Grande",
+    "photo": "assets/comparison/mcfritas-frame.jpg",
+    "credit": "https://www.mcdonalds.com.br/cardapio/acompanhamentos/mcfritas-grande",
+    "search": "mcfritas fritas batata acompanhamento McDonalds McDonald’s hambúrguer lanche",
+    "detail": "McDonald’s · McFritas Grande",
+    "date": "2026-12-12",
+    "offers": [
+      {
+        "store": "Suburbana, RJ",
+        "price": 17.9,
+        "note": "McDonald’s · 99Food",
+        "url": "https://99app.com/99food/rio-de-janeiro/mcdonalds-suburbana-sub/5764608332338564820/"
+      },
+      {
+        "store": "Francisco Morato, SP",
+        "price": 19.95,
+        "note": "McDonald’s · 99Food",
+        "url": "https://99app.com/99food/sao-paulo/mcdonalds-francisco-morato-frm/5764608326747557725/"
+      }
+    ]
+  },
+  {
+    "id": "big-king",
+    "cat": "delivery",
+    "name": "Big King",
+    "photo": "assets/comparison/big-king-card.jpg",
+    "credit": "https://99app.com/99food/sao-paulo/burger-king-ragueb-chofi/5764608078163742482/",
+    "search": "Burger King Big King lanche",
+    "detail": "Burger King · sanduíche avulso",
+    "date": "2026-12-12",
+    "offers": [
+      {
+        "store": "Ragueb Chofi, SP",
+        "price": 34.99,
+        "note": "Burger King · 99Food",
+        "url": "https://99app.com/99food/sao-paulo/burger-king-ragueb-chofi/5764608078163742482/"
+      },
+      {
+        "store": "GRU Kubitschek, SP",
+        "price": 34.99,
+        "note": "Burger King · 99Food",
+        "url": "https://99app.com/99food/sao-paulo/burger-king-gru-kubitschek/5764608240202288898/"
+      }
+    ]
+  },
+  {
+    "id": "chicken-jr",
+    "cat": "delivery",
+    "name": "Chicken Jr.",
+    "photo": "assets/comparison/chicken-jr-card.jpg",
+    "credit": "https://99app.com/99food/sao-paulo/burger-king-ragueb-chofi/5764608078163742482/",
+    "search": "Burger King Chicken Jr. lanche",
+    "detail": "Burger King · sanduíche avulso",
+    "date": "2026-12-12",
+    "offers": [
+      {
+        "store": "Ragueb Chofi, SP",
+        "price": 17.99,
+        "note": "Burger King · 99Food",
+        "url": "https://99app.com/99food/sao-paulo/burger-king-ragueb-chofi/5764608078163742482/"
+      },
+      {
+        "store": "GRU Kubitschek, SP",
+        "price": 17.99,
+        "note": "Burger King · 99Food",
+        "url": "https://99app.com/99food/sao-paulo/burger-king-gru-kubitschek/5764608240202288898/"
+      }
+    ]
+  },
+  {
+    "id": "frango-teriyaki",
+    "cat": "delivery",
+    "name": "Frango Teriyaki · 15 cm",
+    "photo": "assets/comparison/frango-teriyaki-card.jpg",
+    "credit": "https://99app.com/99food/pocos-de-caldas/subway-pc-centro/5764613827182988627/",
+    "search": "Subway Frango Teriyaki · 15 cm lanche",
+    "detail": "Subway · Sub do Dia",
+    "date": "2026-12-12",
+    "offers": [
+      {
+        "store": "Centro, Poços de Caldas, MG",
+        "price": 27.5,
+        "note": "Subway · 99Food",
+        "url": "https://99app.com/99food/pocos-de-caldas/subway-pc-centro/5764613827182988627/"
+      },
+      {
+        "store": "Botucatu, SP",
+        "price": 27.5,
+        "note": "Subway · 99Food",
+        "url": "https://99app.com/99food/botucatu/subway-botucatu/5764608578166719805/"
+      }
+    ]
+  },
+  {
+    "id": "italiano",
+    "cat": "delivery",
+    "name": "Italiano · 15 cm",
+    "photo": "assets/comparison/italiano-card.jpg",
+    "credit": "https://99app.com/99food/pocos-de-caldas/subway-pc-centro/5764613827182988627/",
+    "search": "Subway Italiano · 15 cm lanche",
+    "detail": "Subway · Sub do Dia",
+    "date": "2026-12-12",
+    "offers": [
+      {
+        "store": "Centro, Poços de Caldas, MG",
+        "price": 27.5,
+        "note": "Subway · 99Food",
+        "url": "https://99app.com/99food/pocos-de-caldas/subway-pc-centro/5764613827182988627/"
+      },
+      {
+        "store": "Botucatu, SP",
+        "price": 27.5,
+        "note": "Subway · 99Food",
+        "url": "https://99app.com/99food/botucatu/subway-botucatu/5764608578166719805/"
+      }
+    ]
+  },
+  {
+    "id": "frango-cream-cheese",
+    "cat": "delivery",
+    "name": "Frango defumado com cream cheese · 15 cm",
+    "photo": "assets/comparison/frango-cream-cheese-card.jpg",
+    "credit": "https://99app.com/99food/pocos-de-caldas/subway-pc-centro/5764613827182988627/",
+    "search": "Subway Frango defumado com cream cheese · 15 cm lanche",
+    "detail": "Subway · Sub do Dia",
+    "date": "2026-12-12",
+    "offers": [
+      {
+        "store": "Centro, Poços de Caldas, MG",
+        "price": 27.5,
+        "note": "Subway · 99Food",
+        "url": "https://99app.com/99food/pocos-de-caldas/subway-pc-centro/5764613827182988627/"
+      },
+      {
+        "store": "Botucatu, SP",
+        "price": 27.5,
+        "note": "Subway · 99Food",
+        "url": "https://99app.com/99food/botucatu/subway-botucatu/5764608578166719805/"
+      }
+    ]
+  }
+]

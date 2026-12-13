@@ -1,0 +1,305 @@
+.featured {
+  --light: 84 101 241;
+  --tint: 0deg;
+  position: relative;
+  isolation: isolate;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  color: white;
+  background: #11121c;
+  border-radius: 20px;
+  min-width: 0;
+  overflow: hidden;
+  padding: 22px clamp(20px, 2vw, 32px) 28px;
+}
+.stage-ps5 {
+  --light: 119 73 233;
+  --tint: 26deg;
+}
+.stage-jbl {
+  --light: 29 164 177;
+  --tint: -66deg;
+}
+.featured::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: radial-gradient(ellipse 53% 70% at 18% 62%, rgb(var(--light) / 0.85), transparent);
+}
+.price-wave {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  mask-image: linear-gradient(90deg, black 0%, #000b 33%, #0001 57%, transparent 92%);
+  filter: hue-rotate(var(--tint));
+}
+.stage-controls,
+.stage-count,
+.stage-controls button {
+  display: flex;
+  align-items: center;
+}
+.stage-controls {
+  gap: 8px;
+}
+.stage-count {
+  gap: 10px;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  margin-right: auto;
+  font-variant-numeric: tabular-nums;
+}
+.stage-count i {
+  height: 1px;
+  width: 42px;
+  background: #ffffff78;
+}
+.stage-controls button {
+  justify-content: center;
+  color: white;
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  border: 1px solid #ffffff52;
+  transition:
+    color 0.25s,
+    background 0.25s,
+    transform 0.35s;
+}
+.stage-controls button:hover,
+.stage-controls button:focus-visible {
+  background: white;
+  color: #151520;
+}
+.stage-controls button:active {
+  transform: scale(0.9);
+}
+.stage-controls button svg {
+  transition: transform 0.4s cubic-bezier(0.18, 0.74, 0.14, 1);
+}
+.stage-controls button:first-of-type:hover svg {
+  transform: translateX(-3px);
+}
+.stage-controls button:last-of-type:hover svg {
+  transform: translateX(3px);
+}
+.stage-stack {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  margin-top: 12px;
+}
+.stage-item {
+  grid-area: 1/1;
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr) 49%;
+  align-items: center;
+  gap: 12px;
+  min-height: 258px;
+}
+.stage-item[aria-hidden="true"] {
+  visibility: hidden;
+  pointer-events: none;
+}
+.stage-shot {
+  align-self: stretch;
+  position: relative;
+  perspective: 760px;
+}
+.stage-shot a {
+  display: grid;
+  position: absolute;
+  inset: -4% 0 0;
+  place-items: center;
+  transform: translate3d(var(--pan-x, 0px), var(--pan-y, 0px), 0) rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg)) rotate(-9deg);
+  transition: transform 0.55s cubic-bezier(0.19, 0.74, 0.21, 1);
+}
+.stage-shot img {
+  width: 125%;
+  max-width: none;
+  height: 100%;
+  position: absolute;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 15px #03041b60);
+  transition: scale 0.45s;
+}
+.stage-shot a:hover img {
+  scale: 1.06;
+}
+.stage-ps5 .stage-shot img {
+  width: 84%;
+  height: 88%;
+}
+.stage-ps5 .stage-shot a {
+  rotate: 6deg;
+}
+.stage-jbl .stage-shot img {
+  width: 150%;
+}
+.stage-data {
+  position: relative;
+  min-width: 0;
+}
+.stage-detail {
+  display: block;
+  color: #c6c7dc;
+  font-size: 13px;
+  margin-top: 5px;
+}
+.stage-data h2 {
+  font-size: clamp(22px, 2.05vw, 30px);
+  letter-spacing: -0.04em;
+  max-width: 13em;
+  text-wrap: balance;
+}
+.stage-data h2 svg {
+  display: inline;
+  vertical-align: baseline;
+  color: #bdbfd3;
+  transition: translate 0.35s;
+}
+.stage-data h2 a:hover svg {
+  translate: 2px -3px;
+}
+.stage-data .quotes {
+  --quote-ink: #eaeaf7;
+  --quote-best: #8ef4c1;
+  --quote-separator: #ffffff25;
+  --quote-muted: #bebfd4;
+  --quote-active: #ffffff0f;
+  --quote-tint: transparent;
+  --quote-summary: white;
+  margin: 16px 0 0;
+}
+.stage-data .quote-summary {
+  border-top: 1px solid var(--quote-separator);
+  border-radius: 0;
+  padding: 12px 0 0;
+  margin: 0;
+}
+.stage-data .quote-date {
+  text-align: left;
+}
+.featured :focus-visible {
+  outline-color: #dcd6ff;
+}
+@keyframes shot-arrive {
+  from {
+    opacity: 0.12;
+    transform: translate3d(-12%, 5%, 0) scale(0.8) rotate(-13deg);
+  }
+  72% {
+    opacity: 1;
+    transform: translate3d(0.5%, 0, 0) scale(1.015) rotate(0.8deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes details-arrive {
+  from {
+    opacity: 0.1;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stage-item[aria-hidden="false"] .stage-shot {
+    animation: shot-arrive 0.88s cubic-bezier(0.21, 0.7, 0.25, 1) both;
+  }
+  .stage-item[aria-hidden="false"] .stage-data {
+    animation: details-arrive 0.52s cubic-bezier(0.22, 0.7, 0.27, 1) both;
+  }
+  @supports (animation-timeline: view()) {
+    .featured {
+      view-timeline-name: --showcase;
+    }
+    .stage-shot img {
+      animation: stage-depth linear both;
+      animation-timeline: --showcase;
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+@keyframes stage-depth {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translate3d(-4%, 10%, 0) scale(1.19) rotate(8deg);
+  }
+}
+@media (max-width: 1000px) {
+  .featured {
+    padding: 16px 18px 20px;
+  }
+  .stage-item {
+    grid-template-columns: minmax(0, 1fr) 56%;
+    min-height: 234px;
+  }
+  .stage-data h2 {
+    font-size: 21px;
+  }
+  .stage-shot img {
+    width: 140%;
+  }
+}
+@media (max-width: 780px) {
+  .featured {
+    min-height: 306px;
+    width: 100%;
+    align-self: center;
+  }
+  .stage-item {
+    grid-template-columns: minmax(0, 1fr) 51%;
+    min-height: 212px;
+  }
+  .stage-shot img {
+    width: 119%;
+  }
+}
+@media (max-width: 500px) {
+  .featured {
+    padding: 14px 16px 18px;
+    min-height: 0;
+    border-radius: 15px;
+  }
+  .stage-item {
+    grid-template-columns: minmax(0, 1fr) 57%;
+    gap: 8px;
+  }
+  .stage-data h2 {
+    font-size: 19px;
+  }
+  .stage-detail {
+    font-size: 12px;
+  }
+  .stage-data h2 svg {
+    width: 14px;
+    height: 14px;
+  }
+  .stage-data .quotes {
+    margin-top: 10px;
+  }
+  .stage-shot img {
+    width: 137%;
+  }
+  .stage-controls button {
+    width: 36px;
+    height: 36px;
+  }
+  .stage-data .quote-summary {
+    padding-block: 8px 0;
+  }
+}

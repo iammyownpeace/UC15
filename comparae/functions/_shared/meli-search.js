@@ -1,3 +1,4 @@
+import { gtin, text, validPrice } from "./identity.js";
 import { accessToken, jsonResponse, safeMarketplaceUrl } from "./mercadolivre.js";
 
 const marketplaceHeaders = (token) => ({ authorization: `Bearer ${token}`, accept: "application/json" });
@@ -16,22 +17,7 @@ async function mapLimit(values, limit, mapper) {
   return results;
 }
 
-export async function searchMercadoLivre({ request, env }) {
-  let body;
-  try {
-    const rawBody = await request.text();
-    if (rawBody.length > 2048) return jsonResponse({ error: "invalid_query" }, 413);
-    body = JSON.parse(rawBody);
-  } catch {
-    return jsonResponse({ error: "invalid_query" }, 400);
-  }
-
-  const query = (typeof body?.q === "string" ? body.q : "").trim();
-  const cep = typeof body?.cep === "string" ? body.cep.replace(/\D/g, "") : "";
-  if (query.length < 2 || query.length > 100 || (cep && !/^\d{8}$/.test(cep))) {
-    return jsonResponse({ error: "invalid_query" }, 400);
-  }
-
+export async function searchMercadoLivre({ query, cep, env, signal: deadline }) {
   let auth = await accessToken(env);
   if (auth.error) {
     const status = auth.error === "not_configured" || auth.error === "not_connected" ? 503 : 502;
@@ -40,7 +26,9 @@ export async function searchMercadoLivre({ request, env }) {
 
   async function authorizedFetch(url) {
     if (authorizationFailure) return new Response(null, { status: 401 });
-    let response = await fetch(url, { headers: marketplaceHeaders(auth.token) });
+    const send = () =>
+      fetch(url, { headers: marketplaceHeaders(auth.token), redirect: "error", signal: deadline });
+    let response = await send();
     if (response.status === 401) {
       const refreshed = await accessToken(env, true);
       if (refreshed.error) {
@@ -48,7 +36,7 @@ export async function searchMercadoLivre({ request, env }) {
         return response;
       }
       auth = refreshed;
-      response = await fetch(url, { headers: marketplaceHeaders(auth.token) });
+      response = await send();
       if (response.status === 401) authorizationFailure = "reauthorization_required";
     }
     return response;
@@ -68,7 +56,10 @@ export async function searchMercadoLivre({ request, env }) {
     return jsonResponse({ error: "provider_unavailable" }, 502);
   }
   if (!response.ok) {
-    return jsonResponse({ error: authorizationFailure || (response.status === 403 ? "provider_denied" : "provider_error") }, 502);
+    return jsonResponse(
+      { error: authorizationFailure || (response.status === 403 ? "provider_denied" : "provider_error") },
+      502,
+    );
   }
 
   const data = await response.json().catch(() => null);
@@ -76,29 +67,49 @@ export async function searchMercadoLivre({ request, env }) {
     return jsonResponse({ error: "invalid_provider_response" }, 502);
   }
 
-  const candidates = data.results.map((item) => {
-    const url = safeMarketplaceUrl(item.permalink);
-    const price = Number(item.price);
-    const id = String(item.id || "");
-    if (!/^MLB\d+$/.test(id) || !url || item.price === null || item.price === undefined || item.price === "" || !Number.isFinite(price) || price < 0) return null;
-    return {
-      id,
-      title: String(item.title || "Produto do Mercado Livre").slice(0, 240),
-      listingPrice: price,
-      price,
-      originalPrice: null,
-      promotion: false,
-      promotionType: "",
-      currency: "BRL",
-      url,
-      seller: String(item.seller?.nickname || "").slice(0, 80),
-      store: String(item.official_store_name || "").slice(0, 80),
-      condition: item.condition === "new" || item.condition === "used" ? item.condition : "",
-      freeShipping: Boolean(item.shipping?.free_shipping),
-      shipping: null,
-      deliveredTotal: null,
-    };
-  }).filter(Boolean);
+  const candidates = data.results
+    .map((item) => {
+      const url = safeMarketplaceUrl(item.permalink);
+      const price = Number(item.price);
+      const id = String(item.id || "");
+      if (
+        !/^MLB\d+$/.test(id) ||
+        !url ||
+        item.price === null ||
+        item.price === undefined ||
+        item.price === "" ||
+        !validPrice(price) ||
+        item.currency_id !== "BRL" ||
+        item.available_quantity === 0 ||
+        !text(item.title)
+      )
+        return null;
+      const attribute = (key) => text(item.attributes?.find?.((a) => a?.id === key)?.value_name, 80);
+      return {
+        id,
+        gtin: gtin(attribute("GTIN")),
+        brand: attribute("BRAND"),
+        model: attribute("MODEL"),
+        size: attribute("SIZE"),
+        color: attribute("COLOR"),
+        available: item.available_quantity > 0 ? true : null,
+        title: String(item.title || "Produto do Mercado Livre").slice(0, 240),
+        listingPrice: price,
+        price,
+        originalPrice: null,
+        promotion: false,
+        promotionType: "",
+        currency: "BRL",
+        url,
+        seller: String(item.seller?.nickname || "").slice(0, 80),
+        store: String(item.official_store_name || "").slice(0, 80),
+        condition: item.condition === "new" || item.condition === "used" ? item.condition : "",
+        freeShipping: Boolean(item.shipping?.free_shipping),
+        shipping: null,
+        deliveredTotal: null,
+      };
+    })
+    .filter(Boolean);
 
   const enriched = await mapLimit(candidates, 4, async (item) => {
     const saleUrl = new URL(`https://api.mercadolibre.com/items/${item.id}/sale_price`);
@@ -107,11 +118,17 @@ export async function searchMercadoLivre({ request, env }) {
       const saleResponse = await authorizedFetch(saleUrl);
       if (saleResponse.ok) {
         const sale = await saleResponse.json();
-        const amount = sale.amount === null || sale.amount === undefined || sale.amount === "" ? Number.NaN : Number(sale.amount);
-        const regularAmount = sale.regular_amount === null || sale.regular_amount === undefined || sale.regular_amount === "" ? Number.NaN : Number(sale.regular_amount);
-        if (Number.isFinite(amount) && amount >= 0) {
+        const amount =
+          sale.amount === null || sale.amount === undefined || sale.amount === ""
+            ? Number.NaN
+            : Number(sale.amount);
+        const regularAmount =
+          sale.regular_amount === null || sale.regular_amount === undefined || sale.regular_amount === ""
+            ? Number.NaN
+            : Number(sale.regular_amount);
+        if (validPrice(amount) && (!sale.currency_id || sale.currency_id === "BRL")) {
           item.price = amount;
-          if (Number.isFinite(regularAmount) && regularAmount > amount) {
+          if (validPrice(regularAmount) && regularAmount > amount) {
             item.originalPrice = regularAmount;
             item.promotion = true;
             item.promotionType = String(sale.metadata?.promotion_type || "").slice(0, 40);
@@ -131,8 +148,13 @@ export async function searchMercadoLivre({ request, env }) {
           const shippingData = await shippingResponse.json();
           const options = Array.isArray(shippingData.options) ? shippingData.options : [];
           const validOptions = options.filter((option) => {
-            const cost = option.cost === null || option.cost === undefined || option.cost === "" ? Number.NaN : Number(option.cost);
-            return Number.isFinite(cost) && cost >= 0 && (!option.currency_id || option.currency_id === "BRL");
+            const cost =
+              option.cost === null || option.cost === undefined || option.cost === ""
+                ? Number.NaN
+                : Number(option.cost);
+            return (
+              Number.isFinite(cost) && cost >= 0 && (!option.currency_id || option.currency_id === "BRL")
+            );
           });
           const displayedOptions = validOptions.filter((option) => option.display !== "optional");
           const choices = displayedOptions.length ? displayedOptions : validOptions;
@@ -147,7 +169,7 @@ export async function searchMercadoLivre({ request, env }) {
               deliveryDate: String(cheapest.estimated_delivery_time?.date || "").slice(0, 40),
             };
             item.freeShipping = shippingCost === 0;
-            item.deliveredTotal = item.price + shippingCost;
+            item.deliveredTotal = Math.round((item.price + shippingCost) * 100) / 100;
           }
         }
       } catch {

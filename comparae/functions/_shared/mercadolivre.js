@@ -7,17 +7,14 @@ export function jsonResponse(data, status = 200) {
       "content-type": "application/json; charset=utf-8",
       "cache-control": "no-store",
       "x-content-type-options": "nosniff",
+      "content-security-policy": "default-src 'none'; frame-ancestors 'none'",
+      "referrer-policy": "no-referrer",
     },
   });
 }
 
 export function integrationReady(env) {
-  return Boolean(
-    env.MELI_TOKENS &&
-    env.MELI_APP_ID &&
-    env.MELI_CLIENT_SECRET &&
-    env.MELI_REDIRECT_URI,
-  );
+  return Boolean(env.MELI_TOKENS && env.MELI_APP_ID && env.MELI_CLIENT_SECRET && env.MELI_REDIRECT_URI);
 }
 
 export async function accessToken(env, forceRefresh = false) {
@@ -53,6 +50,8 @@ async function refreshToken(env, tokens) {
   try {
     response = await fetch("https://api.mercadolibre.com/oauth/token", {
       method: "POST",
+      redirect: "error",
+      signal: AbortSignal.timeout(6000),
       headers: { "content-type": "application/x-www-form-urlencoded", accept: "application/json" },
       body: form,
     });
@@ -82,7 +81,14 @@ export function safeMarketplaceUrl(value) {
   try {
     const url = new URL(value);
     if (url.protocol === "http:") url.protocol = "https:";
-    if (url.protocol !== "https:" || !/(^|\.)mercadolivre\.com\.br$/i.test(url.hostname)) return "";
+    if (
+      url.protocol !== "https:" ||
+      url.username ||
+      url.password ||
+      url.port ||
+      !/(^|\.)mercadolivre\.com\.br$/i.test(url.hostname)
+    )
+      return "";
     return url.toString();
   } catch {
     return "";

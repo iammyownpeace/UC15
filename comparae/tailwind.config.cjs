@@ -1,4 +1,4 @@
 module.exports = {
-  content: ["./closing-scene.tsx", "./components/**/*.tsx"],
+  content: ["./components/ui/closing-tiles-sphere.tsx"],
   corePlugins: { preflight: false },
 };

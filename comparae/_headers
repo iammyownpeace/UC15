@@ -1,0 +1,9 @@
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://lojawebcontinental.vteximg.com.br https://bemol.vteximg.com.br https://drogariasp.vteximg.com.br https://drogariaspacheco.vteximg.com.br https://paguemenos.vteximg.com.br https://drogariavenancio.vteximg.com.br https://cobasi.vteximg.com.br https://cea.vteximg.com.br https://rihappy.vteximg.com.br https://livrariascuritiba.vteximg.com.br; font-src 'self'; connect-src 'self' https://viacep.com.br; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Permissions-Policy: geolocation=(self), camera=(), microphone=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+

@@ -3,4 +3,6 @@
 !.dev.vars.example
 .env
 .env.*
+!.env.example
 node_modules/
+dist/

@@ -1,0 +1,122 @@
+.code-filter {
+  display: flex;
+  gap: 8px 18px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+.listing-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 20px 0 14px;
+}
+.listing-tools b {
+  margin-right: auto;
+}
+.listing-tools .select {
+  margin: 0;
+}
+.listing-title {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+.listing-title img {
+  object-fit: contain;
+  flex: none;
+  border-radius: 12px;
+}
+.listing-title img[hidden] {
+  display: none;
+}
+.live-group .listing-title h3 {
+  padding: 4px 0;
+}
+.listing-title small,
+.listing-note {
+  color: var(--muted);
+}
+.listing-note {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+.listing-filters label:not(.multi-price) {
+  flex: 1 1 145px;
+  min-width: 0;
+}
+.listing-filters select {
+  max-width: 100%;
+}
+.related-label {
+  display: block;
+  margin: 20px 0 -10px;
+  color: var(--muted);
+}
+.listing-skeleton {
+  display: grid;
+  gap: 15px;
+  margin: 18px auto;
+}
+.listing-skeleton i {
+  height: 180px;
+  display: block;
+  border-radius: 18px;
+  background: linear-gradient(105deg, #f3f2f8 36%, #fafafd 50%, #f3f2f8 64%);
+  background-size: 220% 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .listing-skeleton i {
+    animation: scan 1.25s ease-in-out infinite;
+  }
+}
+@keyframes scan {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+@media (max-width: 640px) {
+  .listing-tools {
+    gap: 7px;
+  }
+  .listing-tools b {
+    width: 100%;
+  }
+  .listing-tools .select {
+    flex: 1;
+    min-width: 0;
+  }
+  .listing-tools .select select {
+    width: 100%;
+    min-width: 0;
+  }
+  .listing-title {
+    gap: 12px;
+  }
+  .listing-title img {
+    width: 65px;
+    height: 65px;
+  }
+  .listing-title small {
+    font-size: 12px;
+  }
+  .offers-block .offer {
+    gap: 9px;
+  }
+  .offers-block .offer small {
+    font-size: 12px;
+  }
+  .offers-block .live-group {
+    padding: 6px 14px;
+  }
+  .listing-filters label:not(.multi-price) {
+    flex-basis: 120px;
+  }
+}

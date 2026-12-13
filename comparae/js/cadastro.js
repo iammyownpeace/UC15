@@ -5,16 +5,15 @@ const statusMessage = document.querySelector("#profile-status");
 const storageKey = "comparae.profile.v1";
 
 function showSavedProfile() {
-  document.querySelector(".signup-form h1").textContent = "Seu perfil.";
+  document.querySelector(".signup-form h1").textContent = "Seu perfil";
   form.querySelector("button").textContent = "Salvar alterações";
-  document.querySelector("#profile-continue").hidden = false;
 }
 
 try {
   const saved = JSON.parse(localStorage.getItem(storageKey));
-  if (saved?.name && saved?.email) {
+  if (typeof saved?.name === "string" && saved.name) {
     nameInput.value = saved.name;
-    emailInput.value = saved.email;
+    emailInput.value = typeof saved.email === "string" ? saved.email : "";
     showSavedProfile();
   }
 } catch {
@@ -22,7 +21,28 @@ try {
 }
 
 nameInput.addEventListener("input", () => nameInput.setCustomValidity(""));
-form.addEventListener("submit", event => {
+const confirmDialog = document.querySelector("#confirm");
+document.querySelector("#clear-data").addEventListener("click", () => {
+  confirmDialog.returnValue = "";
+  confirmDialog.showModal();
+});
+confirmDialog.addEventListener("close", () => {
+  if (confirmDialog.returnValue !== "clear") return;
+  try {
+    for (const key of [storageKey, "comparae.favorites.v1", "comparae.compare.v1"]) {
+      localStorage.removeItem(key);
+    }
+    sessionStorage.removeItem("comparae.recent.v1");
+    form.reset();
+    nameInput.setCustomValidity("");
+    document.querySelector(".signup-form h1").textContent = "Crie seu perfil";
+    form.querySelector("button").textContent = "Salvar perfil";
+    statusMessage.textContent = "Perfil, favoritos e seleção apagados.";
+  } catch {
+    statusMessage.textContent = "Não foi possível limpar os dados. Confira as permissões do navegador.";
+  }
+});
+form.addEventListener("submit", (event) => {
   event.preventDefault();
   const name = nameInput.value.trim();
   if (!name) {
@@ -35,6 +55,7 @@ form.addEventListener("submit", event => {
     showSavedProfile();
     statusMessage.textContent = "Perfil salvo neste navegador.";
   } catch {
-    statusMessage.textContent = "Seu navegador bloqueou o armazenamento. Permita salvar dados para concluir o cadastro.";
+    statusMessage.textContent =
+      "Seu navegador bloqueou o armazenamento. Permita salvar dados para concluir o cadastro.";
   }
 });

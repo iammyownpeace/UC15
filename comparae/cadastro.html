@@ -1,33 +1,53 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cadastro · Comparaê</title>
-  <link rel="icon" href="assets/favicon.svg">
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/cadastro.js" defer></script>
-</head>
-<body class="signup-page">
-  <header class="signup-nav">
-    <a class="wordmark" href="index.html">comparaê <img src="assets/brand-arrow.svg" width="20" height="20" alt=""></a>
-    <a href="index.html">Voltar ao comparador</a>
-  </header>
-  <main class="signup-layout">
-    <div class="signup-photo" aria-hidden="true"><img src="assets/closing/headphones.jpg" alt=""></div>
-    <section class="signup-form">
-      <h1>Crie seu perfil.</h1>
-      <p>Seu cadastro fica salvo neste navegador, neste dispositivo.</p>
-      <form id="profile-form">
-        <label for="profile-name">Nome</label>
-        <input id="profile-name" autocomplete="name" maxlength="100" required>
-        <label for="profile-email">E-mail</label>
-        <input id="profile-email" type="email" autocomplete="email" maxlength="254" required>
-        <button class="button button-primary" type="submit">Criar perfil</button>
-      </form>
-      <p role="status" id="profile-status"></p>
-      <a href="index.html#tecnologia" id="profile-continue" hidden>Ver preços comparados →</a>
-    </section>
-  </main>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meu perfil · Comparaê</title>
+    <meta name="description" content="Gerencie neste navegador seu perfil, favoritos e produtos selecionados no Comparaê." />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="assets/favicon.svg" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/cadastro.js" defer></script>
+  </head>
+  <body class="signup-page">
+    <header class="nav-shell">
+      <a class="wordmark" href="index.html"
+        ><img src="assets/favicon.svg" width="36" height="36" alt="" />comparaê</a
+      >
+      <a class="back-link" href="index.html">Voltar ao início</a>
+    </header>
+    <main class="signup-layout page-width">
+      <div class="signup-photo"><img src="assets/vitrine.webp" width="1536" height="1024" alt="" /></div>
+      <section class="signup-form">
+        <h1>Crie seu perfil</h1>
+        <p>
+          Personalize sua visita. O perfil é opcional, fica apenas neste navegador e pode ser visto por quem
+          usar este dispositivo.
+        </p>
+        <form id="profile-form">
+          <label
+            >Nome ou apelido<input id="profile-name" autocomplete="nickname" maxlength="50" required
+          /></label>
+          <label
+            >E-mail (opcional)<input id="profile-email" type="email" autocomplete="email" maxlength="254"
+          /></label>
+          <button class="button" type="submit">Salvar perfil</button>
+        </form>
+        <p role="status" id="profile-status"></p>
+        <p><a href="index.html#favoritos">Ver favoritos</a> · <a href="privacidade.html">Privacidade</a></p>
+        <button type="button" class="erase" id="clear-data">Apagar meus dados deste navegador</button>
+        <dialog id="confirm">
+          <div>
+            <h2>Apagar dados locais?</h2>
+            <p>O perfil, os favoritos e a seleção de comparação serão apagados deste navegador. As buscas recentes desta aba também serão apagadas.</p>
+            <form method="dialog">
+              <button class="secondary" value="cancel">Cancelar</button
+              ><button class="primary" value="clear">Apagar dados</button>
+            </form>
+          </div>
+        </dialog>
+      </section>
+    </main>
+  </body>
 </html>
